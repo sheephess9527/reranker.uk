@@ -331,3 +331,10 @@ Grok 刚改完首页。先读完这一份，再读 [README.md](README.md) 的 Bu
 - [x] **首页五段式均衡重构（`src/pages/index.html`、`src/i18n/home.js`）**：首屏改为左文案动作、右两阶段检索流水线图并排直看；第二屏集中铺开四大交互工具四列等高卡片；保留入门三步与任务排障入口（补入自建指南、去掉花哨 Emoji）；底部新增三列 `/news` 厂商发布与弃用速览。
 - [x] **指南索引与详情页双栏吸顶目录**：`/guides/` 新增四列交互工具专区并保留 5 篇 `ol.reading-path` 顺序；`scripts/build.mjs` 新增 `applyDocLayout()`，在宽屏（`> 1020px`）自动将全部 25 篇带 `.toc` 的中英文指南与模型评测页包装为正文 + 右侧吸顶目录双栏排版，窄屏自动回退内联目录；`/reranker-picker` 单选项升级为高亮卡片样式。
 - [x] **产物、社交卡片与日志同步**：更新 `src/pages/changelog.html`、`src/i18n/changelog.js`、`public/changelog.rss`、`CHANGELOG.md`、`README.md` 与 `docs/changes/2026-11-27-redesign.md`；重跑 `npm run og` 生成最新社交预览卡片并提交全部 `public/` 构建产物。
+
+
+## 2026-11-28 晚间巡检（保留既有改版）
+
+- [x] 同步 a7d6fa1，保留其他会话的视觉改版、简繁切换与台港浏览器识别。线上 EN/ZH 模型筛选与 zh-TW/zh-HK/zh-CN 默认模式、手动选择持久化、中文搜索实测通过。
+- [x] NVIDIA 1B 原始卡 revision 未变，仍标 2026-11-30 发布；继续暂缓，不写 hf_seen，11 月 30 日按正式证据复核。补查 19 个近期候选（18 个上轮快照未见），无达到既有标准的新收录。
+- [x] 271 自动事实通过，17 人工/历史例外另列。67 外链中 66 可达；ZeroEntropy 公告 Wayback 存档 503，保留既有临时异常/三日规则，不改历史数字或谎报全绿。详情见 docs/changes/2026-11-28-patrol.md。
