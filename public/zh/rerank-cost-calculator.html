@@ -74,7 +74,7 @@
     <article class="article container narrow">
       <div class="breadcrumb"><a href="/zh/">首页</a><span>/</span>重排序成本计算器</div>
       <h1>重排序成本计算器</h1>
-      <p class="meta">工具 · <time datetime="2026-11-22">更新于 2026 年 11 月 22 日</time></p>
+      <p class="meta">工具 · <time datetime="2026-11-29">更新于 2026 年 11 月 29 日</time></p>
       <p class="lead">托管重排序服务的计费方式各不相同。Cohere Rerank 4 最后公布的价格按<strong>检索次数</strong>计费 —— 一次检索包含一个 query 和最多 100 篇文档，超过 500 token 的文档按多篇计。Google 和 Amazon Bedrock 按<strong>查询次数</strong>收费、Pinecone 按<strong>请求次数</strong>收费，每次最多 100 篇文档，不管长短。Cohere Rerank 5、Voyage、Jina、Contextual AI 和阿里云按 <strong>token</strong> 收费（Jina 按一次请求的全部 token 计，query 加所有候选），国内以人民币计价的服务也是如此。哪家最便宜取决于你的段落长度怎么取整。填入你自己的数字试试。</p>
 
       <section class="demo-panel" aria-labelledby="calc-head">
@@ -158,8 +158,46 @@
         <p><strong>你的负载：</strong><span id="calc-billing">—</span></p>
       </div>
 
-      <h2 id="self-host">那自托管呢？</h2>
-      <p>自托管没有按调用计的价格，所以它不适合放进上面的表里 —— 你是用 GPU 账单加运维成本换掉了用量账单。只有放到你自己的量级上比较才有意义：把每月 GPU 成本除以上面的查询次数，再和表中的每次查询成本对比。每月几十万次查询以下，API 通常比一块专属 GPU 便宜；远高于这个量级后，自托管 <a href="/zh/models/qwen-reranker">Qwen3-Reranker</a> 或 <a href="/zh/models/bge-reranker">bge-reranker-v2-m3</a> 才开始划算。服务端怎么搭见我们的<a href="/zh/guides/self-host-reranker">自托管指南</a>。</p>
+      <h2 data-i18n="host.title" id="self-host">自部署成本</h2>
+      <p data-i18n="host.intro">请用实际预算替换示例，所有金额均使用所选币种。模型质量请用自己的语料单独评估。</p>
+      <section id="host-panel" data-int4-bytes="4,160">
+      <div class="demo-input-grid">
+      <div class="field"><label data-i18n="host.currency" for="host-currency">预算币种</label><select id="host-currency"><option data-i18n="host.currency-USD" value="USD">美元</option><option data-i18n="host.currency-CNY" value="CNY">人民币</option></select></div>
+      <div class="field"><label data-i18n="host.mode" for="host-mode">设备计费方式</label><select id="host-mode"><option data-i18n="host.mode-buy" value="buy">购置</option><option data-i18n="host.mode-hour" value="hour">按小时租赁</option><option data-i18n="host.mode-month" value="month">包月租赁</option></select></div>
+      <div class="field" data-group="buy"><label data-i18n="host.purchase" for="host-purchase">设备购置总价</label><input type="number" id="host-purchase" value="1200" min="0" step="any" required></div>
+      <div class="field" data-group="buy"><label data-i18n="host.years" for="host-years">折旧年限（年）</label><input type="number" id="host-years" value="3" min="0.01" step="any" required></div>
+      <div class="field" data-group="hour"><label data-i18n="host.hourly" for="host-hourly">每小时租价</label><input type="number" id="host-hourly" value="0.25" min="0" step="any" required></div>
+      <div class="field" data-group="month"><label data-i18n="host.monthly" for="host-monthly">包月租金</label><input type="number" id="host-monthly" value="182.5" min="0" step="any" required></div>
+      <div class="field"><label data-i18n="host.hours" for="host-hours">每月开机或计费小时</label><input type="number" id="host-hours" value="730" min="0" max="744" step="any" required></div>
+      <div class="field" data-group="rent"><label data-i18n="host.included" for="host-included">租金是否含电</label><select id="host-included"><option data-i18n="host.included-yes" value="yes">含电</option><option data-i18n="host.included-no" value="no">另计电费</option></select></div>
+      <div class="field"><label data-i18n="host.util" for="host-util">负载时数占比（%）</label><input type="number" id="host-util" value="25" min="0" max="100" step="any" required></div>
+      <div class="field" data-group="power"><label data-i18n="host.idle" for="host-idle">整机空闲功耗（W）</label><input type="number" id="host-idle" value="60" min="0" step="any" required></div>
+      <div class="field" data-group="power"><label data-i18n="host.load" for="host-load">整机负载功耗（W）</label><input type="number" id="host-load" value="220" min="0" step="any" required></div>
+      <div class="field" data-group="power"><label data-i18n="host.electric" for="host-electric">每度电单价</label><input type="number" id="host-electric" value="0.12" min="0" step="any" required></div>
+      <div class="field"><label data-i18n="host.ops" for="host-ops">每月运维成本</label><input type="number" id="host-ops" value="20" min="0" step="any" required></div>
+      <div class="field"><label data-i18n="host.qps" for="host-qps">目标延迟下实测每秒查询数（选填）</label><input type="number" id="host-qps" value="" min="0" step="any"></div>
+      </div>
+      <details>
+      <summary data-i18n="host.storage">预存向量与索引重建</summary>
+      <p data-i18n="host.storageHelp">仅计重排新增索引。完整索引已包含向量。已纳入预算的设备，重建时只计额外支出。</p>
+      <div class="demo-input-grid">
+      <div class="field"><label data-i18n="host.arch" for="host-arch">预存向量架构</label><select id="host-arch"><option data-i18n="host.arch-none" value="none">关闭</option><option data-i18n="host.arch-bread" value="bread">BreadBowl v1.3 int4</option><option data-i18n="host.arch-custom" value="custom">ColBERT／自定义</option></select></div>
+      <div class="field" data-group="index"><label data-i18n="host.segments" for="host-segments">语料段数</label><input type="number" id="host-segments" value="1000000" min="0" step="1" required></div>
+      <div class="field" data-group="custom"><label data-i18n="host.bytes" for="host-bytes">平均每段编码字节</label><input type="number" id="host-bytes" value="" min="0" step="any" required></div>
+      <div class="field" data-group="index"><label data-i18n="host.measured" for="host-measured">实测单副本完整索引（GiB）</label><input type="number" id="host-measured" value="" min="0" step="any"></div>
+      <div class="field" data-group="index"><label data-i18n="host.factor" for="host-factor">未实测时，完整索引与向量大小之比</label><input type="number" id="host-factor" value="" min="0" step="any"></div>
+      <div class="field" data-group="index"><label data-i18n="host.copies" for="host-copies">总副本数</label><input type="number" id="host-copies" value="1" min="1" step="1" required></div>
+      <div class="field" data-group="index"><label data-i18n="host.storageRate" for="host-storageRate">每 GiB 每月存储单价</label><input type="number" id="host-storageRate" value="" min="0" step="any"></div>
+      <div class="field" data-group="index"><label data-i18n="host.rebuild" for="host-rebuild">单次重建增量费用</label><input type="number" id="host-rebuild" value="0" min="0" step="any" required></div>
+      <div class="field" data-group="index"><label data-i18n="host.frequency" for="host-frequency">每月重建次数</label><input type="number" id="host-frequency" value="0" min="0" step="any" required></div>
+      <div class="field" data-group="index"><label data-i18n="host.downtime" for="host-downtime">重建占用的月服务小时</label><input type="number" id="host-downtime" value="0" min="0" step="any" required></div>
+      </div></details>
+      <p id="host-index"></p><p id="host-total" role="status"></p><p id="host-capacity"></p>
+      <p data-i18n="host.thresholdHelp">盈亏平衡量按相同设备、开机时数和负载占比估算。容量仅采用你在该工作负载下的实测吞吐量。</p>
+      <div class="table-wrap"><table><thead><tr>
+      <th data-i18n="host.provider">API 服务</th>
+      <th data-i18n="host.threshold">盈亏平衡月查询量</th>
+      </tr></thead><tbody id="host-rows"></tbody></table></div></section>
       <p class="muted" style="font-size:.9rem">据 Jina 自测，0.6B 的 <a href="/zh/models/jina-reranker">Jina Reranker v3.5</a> 在 BEIR 上的 nDCG@10 为 63.20*。选型时可用自己的查询验证预算内的排序效果。</p>
 
       <h2 id="assumptions">假设与来源</h2>
@@ -265,7 +303,7 @@
   </footer>
   <script src="/assets/js/main.js?v=bb0fb3d788"></script>
   <script defer src="/assets/js/zh-hant.js?v=4fb432b07a"></script>
-  <script src="/assets/js/cost-calculator.js?v=255853c423"></script>
+  <script src="/assets/js/cost-calculator.js?v=68d45095e1"></script>
   <script src="/assets/js/i18n.js?v=f86a509aa2"></script>
 </body>
 </html>

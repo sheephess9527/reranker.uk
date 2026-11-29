@@ -74,7 +74,7 @@
     <article class="article container narrow">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span>Rerank cost calculator</div>
       <h1>Rerank cost calculator</h1>
-      <p class="meta">Tool · <time datetime="2026-11-22">Updated 22 Nov 2026</time></p>
+      <p class="meta">Tool · <time datetime="2026-11-29">Updated 29 Nov 2026</time></p>
       <p class="lead">Hosted rerankers do not bill the same way. Cohere Rerank 4’s last listed rate was per <strong>search</strong> — one query plus up to 100 documents, with any document over 500 tokens counted as several. Google and Amazon Bedrock charge per <strong>query</strong> of up to 100 documents, and Pinecone per <strong>request</strong> of up to 100, whatever their length. Cohere Rerank 5, Voyage, Jina, Contextual AI and Alibaba Cloud charge per <strong>token</strong> — Jina counting one request's tokens, the query plus every candidate — and so do the yuan-priced services in mainland China. Which is cheapest depends on how your passages round. Put your own numbers in.</p>
 
       <section class="demo-panel" aria-labelledby="calc-head">
@@ -158,8 +158,46 @@
         <p><strong>Your workload:</strong> <span id="calc-billing">—</span></p>
       </div>
 
-      <h2 id="self-host">What about self-hosting?</h2>
-      <p>Self-hosting has no per-call price, so it does not belong in the table above — you trade a usage bill for a GPU bill plus operations. The comparison only becomes meaningful at your own volume: divide your monthly GPU cost by the number of queries above and compare that to the per-query figures in the table. Below a few hundred thousand queries a month an API is usually cheaper than a dedicated GPU; well above that, self-hosting a <a href="/models/qwen-reranker">Qwen3-Reranker</a> or <a href="/models/bge-reranker">bge-reranker-v2-m3</a> starts to pay off. Our <a href="/guides/self-host-reranker">self-hosting guide</a> covers the serving side.</p>
+      <h2 data-i18n="host.title" id="self-host">Self-hosting costs</h2>
+      <p data-i18n="host.intro">Replace the example budget with your own. Enter all costs in the selected currency. Compare quality separately on your own passages.</p>
+      <section id="host-panel" data-int4-bytes="4,160">
+      <div class="demo-input-grid">
+      <div class="field"><label data-i18n="host.currency" for="host-currency">Budget currency</label><select id="host-currency"><option data-i18n="host.currency-USD" value="USD">USD</option><option data-i18n="host.currency-CNY" value="CNY">CNY</option></select></div>
+      <div class="field"><label data-i18n="host.mode" for="host-mode">Equipment billing</label><select id="host-mode"><option data-i18n="host.mode-buy" value="buy">Purchase</option><option data-i18n="host.mode-hour" value="hour">Hourly rental</option><option data-i18n="host.mode-month" value="month">Monthly rental</option></select></div>
+      <div class="field" data-group="buy"><label data-i18n="host.purchase" for="host-purchase">Equipment purchase price</label><input type="number" id="host-purchase" value="1200" min="0" step="any" required></div>
+      <div class="field" data-group="buy"><label data-i18n="host.years" for="host-years">Depreciation (years)</label><input type="number" id="host-years" value="3" min="0.01" step="any" required></div>
+      <div class="field" data-group="hour"><label data-i18n="host.hourly" for="host-hourly">Rental price per hour</label><input type="number" id="host-hourly" value="0.25" min="0" step="any" required></div>
+      <div class="field" data-group="month"><label data-i18n="host.monthly" for="host-monthly">Monthly rental price</label><input type="number" id="host-monthly" value="182.5" min="0" step="any" required></div>
+      <div class="field"><label data-i18n="host.hours" for="host-hours">Powered / billed hours per month</label><input type="number" id="host-hours" value="730" min="0" max="744" step="any" required></div>
+      <div class="field" data-group="rent"><label data-i18n="host.included" for="host-included">Electricity in rental price</label><select id="host-included"><option data-i18n="host.included-yes" value="yes">Included</option><option data-i18n="host.included-no" value="no">Billed separately</option></select></div>
+      <div class="field"><label data-i18n="host.util" for="host-util">Hours under load (%)</label><input type="number" id="host-util" value="25" min="0" max="100" step="any" required></div>
+      <div class="field" data-group="power"><label data-i18n="host.idle" for="host-idle">Whole-system idle power (W)</label><input type="number" id="host-idle" value="60" min="0" step="any" required></div>
+      <div class="field" data-group="power"><label data-i18n="host.load" for="host-load">Whole-system load power (W)</label><input type="number" id="host-load" value="220" min="0" step="any" required></div>
+      <div class="field" data-group="power"><label data-i18n="host.electric" for="host-electric">Electricity price per kWh</label><input type="number" id="host-electric" value="0.12" min="0" step="any" required></div>
+      <div class="field"><label data-i18n="host.ops" for="host-ops">Monthly operations cost</label><input type="number" id="host-ops" value="20" min="0" step="any" required></div>
+      <div class="field"><label data-i18n="host.qps" for="host-qps">Measured queries/s at target latency (optional)</label><input type="number" id="host-qps" value="" min="0" step="any"></div>
+      </div>
+      <details>
+      <summary data-i18n="host.storage">Stored vectors and index rebuilds</summary>
+      <p data-i18n="host.storageHelp">Count the additional index for reranking. A complete index includes its vectors. Enter only extra rebuild charges for hardware already in the budget.</p>
+      <div class="demo-input-grid">
+      <div class="field"><label data-i18n="host.arch" for="host-arch">Stored-vector architecture</label><select id="host-arch"><option data-i18n="host.arch-none" value="none">Off</option><option data-i18n="host.arch-bread" value="bread">BreadBowl v1.3 int4</option><option data-i18n="host.arch-custom" value="custom">ColBERT / custom</option></select></div>
+      <div class="field" data-group="index"><label data-i18n="host.segments" for="host-segments">Number of passages</label><input type="number" id="host-segments" value="1000000" min="0" step="1" required></div>
+      <div class="field" data-group="custom"><label data-i18n="host.bytes" for="host-bytes">Average encoded bytes per passage</label><input type="number" id="host-bytes" value="" min="0" step="any" required></div>
+      <div class="field" data-group="index"><label data-i18n="host.measured" for="host-measured">Measured complete index per copy (GiB)</label><input type="number" id="host-measured" value="" min="0" step="any"></div>
+      <div class="field" data-group="index"><label data-i18n="host.factor" for="host-factor">Estimated index / raw vector size (if unmeasured)</label><input type="number" id="host-factor" value="" min="0" step="any"></div>
+      <div class="field" data-group="index"><label data-i18n="host.copies" for="host-copies">Total copies</label><input type="number" id="host-copies" value="1" min="1" step="1" required></div>
+      <div class="field" data-group="index"><label data-i18n="host.storageRate" for="host-storageRate">Storage price per GiB-month</label><input type="number" id="host-storageRate" value="" min="0" step="any"></div>
+      <div class="field" data-group="index"><label data-i18n="host.rebuild" for="host-rebuild">Incremental cost per rebuild</label><input type="number" id="host-rebuild" value="0" min="0" step="any" required></div>
+      <div class="field" data-group="index"><label data-i18n="host.frequency" for="host-frequency">Rebuilds per month</label><input type="number" id="host-frequency" value="0" min="0" step="any" required></div>
+      <div class="field" data-group="index"><label data-i18n="host.downtime" for="host-downtime">Monthly service hours lost to rebuilding</label><input type="number" id="host-downtime" value="0" min="0" step="any" required></div>
+      </div></details>
+      <p id="host-index"></p><p id="host-total" role="status"></p><p id="host-capacity"></p>
+      <p data-i18n="host.thresholdHelp">Break-even assumes the same hardware, hours and duty cycle at each volume. Capacity uses only your measured throughput for this workload.</p>
+      <div class="table-wrap"><table><thead><tr>
+      <th data-i18n="host.provider">API service</th>
+      <th data-i18n="host.threshold">Break-even queries per month</th>
+      </tr></thead><tbody id="host-rows"></tbody></table></div></section>
       <p class="muted" style="font-size:.9rem">For the 0.6B <a href="/models/jina-reranker">Jina Reranker v3.5</a>, Jina reports 63.20* BEIR nDCG@10. Use your own queries to check whether its quality meets your cost target.</p>
 
       <h2 id="assumptions">Assumptions and sources</h2>
@@ -265,7 +303,7 @@
   </footer>
   <script src="/assets/js/main.js?v=bb0fb3d788"></script>
   <script defer src="/assets/js/zh-hant.js?v=4fb432b07a"></script>
-  <script src="/assets/js/cost-calculator.js?v=255853c423"></script>
+  <script src="/assets/js/cost-calculator.js?v=68d45095e1"></script>
   <script src="/assets/js/i18n.js?v=f86a509aa2"></script>
 </body>
 </html>

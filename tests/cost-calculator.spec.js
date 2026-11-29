@@ -176,3 +176,76 @@ test("the Chinese page names the options in Chinese", async ({ page }) => {
   expect(cny.some((r) => r[0].includes("阿里云百炼"))).toBe(true);
   await expect(page.locator("#calc-note-cny")).toContainText("付费方案中最便宜的是");
 });
+
+for (const prefix of ["", "/zh"]) {
+  test(`self-host budget and integer break-even boundaries on ${prefix || "/"}`, async ({ page }) => {
+    await page.goto(prefix + "/rerank-cost-calculator");
+    const total = page.locator("#host-total");
+    const threshold = (name) => page.locator("#host-rows tr").filter({ hasText: name }).locator("td").last();
+    const voyage = threshold(/Voyage rerank-3(?!-lite)/);
+    const bedrock = threshold(/Amazon Rerank/);
+    const purchase = 1200 / 36 + 730 * 0.1 * 0.12 + 20;
+    async function checkBoundary(cell, cost, unit) {
+      const first = Number((await cell.innerText()).replaceAll(",", ""));
+      expect((first - 1) * unit).toBeLessThan(cost);
+      expect(first * unit).toBeGreaterThanOrEqual(cost);
+    }
+    await expect(total).toContainText("62.09");
+    await expect(total).toContainText("0.0006209");
+    await checkBoundary(voyage, purchase, 0.0005375);
+    await checkBoundary(bedrock, purchase, 0.001);
+    await page.locator("#calc-topk").fill("101");
+    await checkBoundary(bedrock, purchase, 0.002);
+    await page.locator("#calc-topk").fill("50");
+    await page.locator("#host-mode").selectOption("hour");
+    await expect(total).toContainText("202.50");
+    await checkBoundary(voyage, 202.5, 0.0005375);
+    await checkBoundary(bedrock, 202.5, 0.001);
+    await page.locator("#host-mode").selectOption("month");
+    await expect(total).toContainText("202.50");
+    await page.locator("#host-included").selectOption("no");
+    await expect(total).toContainText("211.26");
+    await page.locator("#host-util").fill("0");
+    await expect(total).toContainText("207.76");
+    await page.locator("#host-qps").fill("10");
+    await expect(voyage).toContainText(/capacity|容量不足/);
+    await page.locator("#calc-queries").fill("0");
+    await expect(total).toContainText("—");
+    await page.locator("#host-currency").selectOption("CNY");
+    await expect(page.locator("#host-rows")).not.toContainText("Voyage");
+    await expect(page.locator("#host-rows")).toContainText(/free API|免费 API/);
+    await page.locator("#host-mode").selectOption("buy");
+    await page.locator("#host-years").fill("0");
+    await expect(page.locator("#host-rows tr")).toHaveCount(0);
+    await expect(total).toContainText(/Depreciation|折旧/);
+  });
+}
+
+test("stored vectors, complete index and incremental rebuild budget", async ({ page }) => {
+  await page.goto("/rerank-cost-calculator");
+  await page.locator("#host-panel summary").click();
+  await page.locator("#host-arch").selectOption("bread");
+  const index = page.locator("#host-index");
+  await expect(index).toContainText("3.87 GiB");
+  await expect(page.locator("#host-total")).toContainText("subtotal");
+  await expect(page.locator("#host-rows tr")).toHaveCount(0);
+  await page.locator("#host-segments").fill("10000000");
+  await expect(index).toContainText("38.74 GiB");
+  await page.locator("#host-factor").fill("2");
+  await page.locator("#host-storageRate").fill("0.5");
+  await expect(index).toContainText("Estimated index per copy 77.49 GiB");
+  await page.locator("#host-measured").fill("50");
+  await page.locator("#host-copies").fill("2");
+  await page.locator("#host-rebuild").fill("12");
+  await page.locator("#host-frequency").fill("0.5");
+  await expect(index).toContainText("Measured index per copy 50.00 GiB");
+  await expect(page.locator("#host-total")).toContainText("118.09");
+  await page.locator("#host-downtime").fill("10");
+  await page.locator("#host-qps").fill("1");
+  await expect(page.locator("#host-capacity")).toContainText("648,000");
+  await page.locator("#host-arch").selectOption("custom");
+  await page.locator("#host-bytes").fill("256");
+  await expect(index).toContainText("2.38 GiB");
+  await page.locator("#host-arch").selectOption("none");
+  await expect(page.locator("#host-total")).toContainText("62.09");
+});
