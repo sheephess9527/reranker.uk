@@ -1,4 +1,10 @@
 window.I18N_PAGE = { zh: {
+  "English corpus; index rebuild acceptable": "英文语料；可以重建索引",
+  "Reduce online reranking work; extra vector storage is acceptable": "减少在线重排计算；能接受额外向量存储",
+  "<a href=\"/guides/late-interaction-rerank.html#breadbowl\">BreadBowl-Embed v1.3</a> — fixed-slot retrieval + reranking, research option": "<a href=\"/guides/late-interaction-rerank.html#breadbowl\">BreadBowl-Embed v1.3</a> —— 固定槽检索＋重排，研究方案",
+  "Custom integration; validate your hardware and serving needs": "自行集成；验证硬件和服务需求",
+  "Decision guide · ~8 min read · <time datetime=\"2026-11-29\">Updated 29 Nov 2026</time>": "决策指南 · 约 8 分钟阅读 · <time datetime=\"2026-11-29\">更新于 2026 年 11 月 29 日</time>",
+
   "In a hurry? The <a href=\"/reranker-picker.html\">reranker picker</a> asks four questions and gives you a starting point.":
     "赶时间？<a href=\"/reranker-picker.html\">选型向导</a>问四个问题，给你一个起点。",
   "The classic small models — ms-marco MiniLM, Jina v1, mxbai v1 — were trained on English only. Qwen3-Reranker (100+ languages), bge-reranker-v2-m3 and the 306M <strong>gte-multilingual-reranker-base</strong> (70+ languages) were trained for it. If your servers are in mainland China and you would rather not host a model, <strong>Alibaba Cloud Model Studio</strong> sells qwen3-rerank by the token in yuan, and <strong>SiliconFlow</strong> serves bge-reranker-v2-m3 and Qwen3-Reranker behind one endpoint; both are in the <a href=\"/models/\">models table</a> and the cost calculator’s yuan table. To download open weights in mainland China, <a href=\"https://hf-mirror.com\" rel=\"noopener noreferrer\">hf-mirror.com</a> mirrors Hugging Face. The <a href=\"/guides/rerank-in-china.html\">mainland China guide</a> compares the three routes in detail.":

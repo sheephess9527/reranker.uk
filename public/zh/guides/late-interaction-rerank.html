@@ -74,7 +74,7 @@
     <article class="article container has-toc-layout"><div class="doc-grid"><div class="doc-prose">
       <div class="breadcrumb"><a href="/zh/">首页</a><span>/</span><a href="/zh/guides/">指南</a><span>/</span>Late-interaction 重排序</div>
       <h1>Late-interaction 重排序（ColBERT 及更多）</h1>
-      <p class="meta">架构 · 约 9 分钟阅读 · <time datetime="2026-10-09">更新于 2026 年 10 月 9 日</time></p>
+      <p class="meta">架构 · 约 11 分钟阅读 · <time datetime="2026-11-29">更新于 2026 年 11 月 29 日</time></p>
       <p class="lead">并非每个检索栈都需要 <strong>cross-encoder</strong> reranker。<strong>Late-interaction</strong> 模型（如 ColBERT）在保持嵌入可缓存的同时做 token 级交互打分 —— 往往比 bi-encoder 更合适，大规模下也比完整 cross-encoder 更省。</p>
 
       <div class="toc">
@@ -84,6 +84,7 @@
           <li><a href="#vs">Cross-encoder vs late-interaction vs bi-encoder</a></li>
           <li><a href="#when-skip">何时跳过 cross-encoder rerank</a></li>
           <li><a href="#colbert">ColBERTv2 实战</a></li>
+          <li><a href="#breadbowl">BreadBowl-Embed：用固定槽检索并重排</a></li>
           <li><a href="#pick">如何选择架构</a></li>
         </ol>
       </div>
@@ -101,6 +102,7 @@
           <tbody>
             <tr><td>Bi-encoder</td><td>是（每 doc 1 向量）</td><td>极低</td><td>百万级第一阶段召回</td></tr>
             <tr><td>Late-interaction（ColBERT）</td><td>是（每 doc 多 token 向量）</td><td>低–中</td><td>第一或 1.5 阶段；偏词面精度</td></tr>
+            <tr><td><a href="#breadbowl">固定槽交互（BreadBowl，研究方案）</a></td><td>可（每篇文档预存 routing 与 value 槽）</td><td>查询编码＋存储向量交互</td><td>一个编码器完成检索与重排；需要重建索引</td></tr>
             <tr><td>Cross-encoder reranker</td><td>否</td><td>每对成本高</td><td>50–100 候选上的第二阶段</td></tr>
           </tbody>
         </table>
@@ -136,6 +138,13 @@ top50 = [candidates[i] for i in scores.argsort(descending=True)[:50].tolist()]
 # Pass top50 to bge-reranker or Cohere for final ordering</code></pre>
       <p>从 6.0 版（2026 年 8 月）起，sentence-transformers 可以通过 <code>MultiVectorEncoder</code> 直接加载 ColBERT 类模型 —— 包括 <code>colbert-ir/colbertv2.0</code> 这样的 Stanford ColBERT 检查点、PyLate 模型和 ColPali 类视觉检索模型（<a href="https://github.com/huggingface/sentence-transformers/releases/tag/v6.0.0" rel="noopener noreferrer">发布说明</a>）。我们在 2026 年 10 月用 sentence-transformers 6.2.0 实际跑过上面这段代码。像这样只对第一阶段返回的候选重新打分，完全不需要建索引；如果要直接用 ColBERT 检索整个语料库，就得建 PLAID 这类压缩索引（LightOn 的 fast-plaid），发布说明里有介绍。</p>
       <p>ColBERT 在关键词密集语料（客服 KB、法律条款、SKU）上表现好，bi-encoder 易模糊精确 token。它<em>不会</em>在我们的浏览器 Demo 里跑 —— 推理路径不同 —— 但应列入你的 <a href="/zh/models/">架构对比</a> 清单。</p>
+
+      <h2 id="breadbowl">BreadBowl-Embed：用固定槽检索并重排</h2>
+      <p><strong>适合能重建索引的英文语料研究。</strong> BreadBowl-Embed v1.3 用 0.8B 骨干将每段文本编码为 16 个固定槽，每槽包含 routing 和 value 向量。routing 用于召回候选，并作为注意力的 key 读取候选预存的 value。检索与重排仍是两个步骤，但共用一个编码器；查询时只有查询本身需要再过骨干模型。ColBERT 则用 MaxSim 匹配查询与文档的 token 向量。</p>
+      <p><strong>质量证据来自作者自测。</strong> 在完整 MS MARCO 段落语料上，作者报告：与 Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B 相比，MS MARCO dev 和 TREC DL19 的差异未达统计显著，DL20 则领先。这不能证明在其他语料上等效；更大的 Qwen3-Reranker-4B 基线在 MS MARCO dev 上领先。训练仅覆盖英文、包含 MS MARCO，且只有一个种子；TREC 的查询集较小。把分数用于自己的比较前，请先读<a href="https://huggingface.co/dotproductx/breadbowl-embed-v1.3/blob/main/paper/breadbowl-embed-v1.3.pdf" rel="noopener noreferrer">论文</a>。</p>
+      <p><strong>重排耗时不等于端到端耗时。</strong> 作者在 RTX 5090 上，用 BreadBowl 自己的候选列表和已预热的文件缓存测得重排 2.9 ms，对照 Qwen3-Reranker-0.6B 为 150 ms；交叉编码器时间由实测批吞吐量换算。另一组近似检索实验的端到端耗时为 43 ms，包含查询编码与召回。这些是作者测量，并非本站测速，也不是标准五十篇文档批次。</p>
+      <p><strong>存储与集成需要分别预算。</strong> 实测 int4 表示的两组向量合计每段 4,160 字节，不含索引结构和元数据。存储测试与近似检索测速是不同实验，上述速度没有在 int4 存储上测量。工具库尚无近似索引、元数据过滤或服务端接口，CUDA 也尚未在库中验证。它不能直接替换现有单向量索引后的打分器。</p>
+      <p><strong>能重建英文索引、愿意用存储换取更少在线重排计算时，可以试验。</strong> 需要中文、兼容现有索引或成熟服务接口时，仍优先从现有多语言 reranker 或托管 API 开始。权重采用 Apache-2.0；训练数据保留自身条款，包括 MS MARCO 的非商业研究条款。参见<a href="https://huggingface.co/dotproductx/breadbowl-embed-v1.3" rel="noopener noreferrer">原始模型卡</a>、<a href="https://github.com/BreadBowlAI/breadbowl-embed" rel="noopener noreferrer">工具库</a>及<a href="https://github.com/BreadBowlAI/breadbowl-embed/blob/main/docs/model-details-v1.3.md" rel="noopener noreferrer">评测和存储细节</a>。</p>
 
       <h2 id="pick">如何选择架构</h2>
       <div class="card" style="margin:1.2rem 0">
@@ -174,6 +183,7 @@ Unsure?
           <li><a href="#vs">Cross-encoder vs late-interaction vs bi-encoder</a></li>
           <li><a href="#when-skip">何时跳过 cross-encoder rerank</a></li>
           <li><a href="#colbert">ColBERTv2 实战</a></li>
+          <li><a href="#breadbowl">BreadBowl-Embed：用固定槽检索并重排</a></li>
           <li><a href="#pick">如何选择架构</a></li>
         </ol>
       </div></aside></div></article>

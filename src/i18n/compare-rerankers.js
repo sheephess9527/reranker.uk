@@ -1,4 +1,7 @@
 window.I18N_PAGE = { zh: {
+  "<strong>English corpus, willing to rebuild the index:</strong> <a href=\"/guides/late-interaction-rerank.html#breadbowl\">BreadBowl-Embed v1.3</a> is a research option that retrieves and reranks from stored slots with one encoder. Budget extra vector storage and check its serving limits before replacing a two-model stack.": "<strong>英文语料，且愿意重建索引：</strong><a href=\"/guides/late-interaction-rerank.html#breadbowl\">BreadBowl-Embed v1.3</a> 是用一个编码器和预存槽完成检索与重排的研究方案。替换双模型链路前，先预算额外向量存储并核对服务能力限制。",
+  "Comparison · ~7 min read · <time datetime=\"2026-11-29\">Updated 29 Nov 2026</time>": "对比 · 约 7 分钟阅读 · <time datetime=\"2026-11-29\">更新于 2026 年 11 月 29 日</time>",
+
   "MIT":
     "MIT",
   "<a href=\"https://huggingface.co/hindsight-ai/hs-rerank-1\" rel=\"noopener noreferrer\">hs-rerank-1</a>":

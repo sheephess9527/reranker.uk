@@ -74,7 +74,7 @@
     <article class="article container has-toc-layout"><div class="doc-grid"><div class="doc-prose">
       <div class="breadcrumb"><a href="/zh/">首页</a><span>/</span><a href="/zh/guides/">指南</a><span>/</span>按场景选型</div>
       <h1>哪种 reranker 适合你的场景？</h1>
-      <p class="meta">决策指南 · 约 8 分钟阅读 · <time datetime="2026-10-12">更新于 2026 年 10 月 12 日</time></p>
+      <p class="meta">决策指南 · 约 8 分钟阅读 · <time datetime="2026-11-29">更新于 2026 年 11 月 29 日</time></p>
       <p class="lead">reranker 并非一刀切。正确选择取决于<strong>语言覆盖</strong>、<strong>延迟预算</strong>、<strong>数据敏感度</strong>，以及你的查询更像<em>客服工单</em>、<em>法律条款</em>、<em>代码检索</em>还是<em>RAG 分块</em>。</p>
       <p>赶时间？<a href="/zh/reranker-picker">选型向导</a>问四个问题，给你一个起点。</p>
 
@@ -135,6 +135,7 @@
               <td><a href="/zh/models/#qwen3-vl-reranker">Qwen3-VL-Reranker</a>、<a href="/zh/models/#lighton-rerank">LightOn-rerank</a> 或 <a href="/zh/models/nvidia-rerank">NVIDIA Nemotron</a></td>
               <td>GPU</td>
             </tr>
+            <tr><td>英文语料；可以重建索引</td><td>减少在线重排计算；能接受额外向量存储</td><td><a href="/zh/guides/late-interaction-rerank#breadbowl">BreadBowl-Embed v1.3</a> —— 固定槽检索＋重排，研究方案</td><td>自行集成；验证硬件和服务需求</td></tr>
           </tbody>
         </table>
       </div>

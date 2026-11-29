@@ -2943,5 +2943,55 @@
       "protocol_id": "miracl-horizon-small-v11",
       "language_key": "zh"
     }
+  },
+  "breadbowl-embed-v1.3": {
+    "params": {
+      "value": "0.8B",
+      "source_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3",
+      "check_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3/raw/main/README.md",
+      "verified_on": "2026-11-29",
+      "source_revision": "8b80d18e1abcce4ab60356e646e99bc5380fb133",
+      "check_pattern": "A {value} backbone reads each passage once"
+    },
+    "slots": {
+      "value": 16,
+      "source_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3",
+      "check_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3/raw/main/README.md",
+      "verified_on": "2026-11-29",
+      "source_revision": "8b80d18e1abcce4ab60356e646e99bc5380fb133",
+      "check_pattern": "It encodes each passage once into {value} slots"
+    },
+    "int4_bytes": {
+      "value": "4,160",
+      "source_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3",
+      "check_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3/raw/main/README.md",
+      "verified_on": "2026-11-29",
+      "source_revision": "8b80d18e1abcce4ab60356e646e99bc5380fb133",
+      "check_pattern": "At int4: {value} bytes"
+    },
+    "rerank_ms": {
+      "value": 2.9,
+      "source_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3",
+      "check_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3/raw/main/README.md",
+      "verified_on": "2026-11-29",
+      "source_revision": "8b80d18e1abcce4ab60356e646e99bc5380fb133",
+      "check_pattern": "{value} ms against 150 ms on the same candidates"
+    },
+    "cross_encoder_ms": {
+      "value": 150,
+      "source_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3",
+      "check_url": "https://huggingface.co/dotproductx/breadbowl-embed-v1.3/raw/main/README.md",
+      "verified_on": "2026-11-29",
+      "source_revision": "8b80d18e1abcce4ab60356e646e99bc5380fb133",
+      "check_pattern": "2\\.9 ms against {value} ms on the same candidates"
+    },
+    "end_to_end_ms": {
+      "value": 43,
+      "source_url": "https://github.com/BreadBowlAI/breadbowl-embed/blob/main/docs/model-details-v1.3.md",
+      "check_url": "https://raw.githubusercontent.com/BreadBowlAI/breadbowl-embed/main/docs/model-details-v1.3.md",
+      "verified_on": "2026-11-29",
+      "source_revision": "e66d7b7301960a893acc24a51fdc96d7192d26fb",
+      "check_pattern": "a query takes {value} ms end to end"
+    }
   }
 }
