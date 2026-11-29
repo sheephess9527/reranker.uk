@@ -74,7 +74,7 @@
     <article class="article container has-toc-layout"><div class="doc-grid"><div class="doc-prose">
       <div class="breadcrumb"><a href="/zh/">首页</a><span>/</span><a href="/zh/guides/">指南</a><span>/</span>对比 reranker</div>
       <h1>2026 年最好的 reranker：Qwen3、bge、mxbai、Jina、GTE 和托管 API 横向对比</h1>
-      <p class="meta">横向对比 · 约 7 分钟阅读 · <time datetime="2026-11-10">更新于 2026 年 11 月 10 日</time></p>
+      <p class="meta">对比 · 约 7 分钟阅读 · <time datetime="2026-11-29">更新于 2026 年 11 月 29 日</time></p>
       <p class="lead">每家 reranker 厂商公布的表格里，赢的都是自己的模型，而且各家用的数据集不同，数字没法跨厂商直接对齐。本页只在分数来自<strong>同一次评测</strong>时才把它们并排放，并写明是谁跑的；没有可比数字的模型，也会直接说明。</p>
 
       <div class="toc">
@@ -96,6 +96,7 @@
         <li><strong>要小、能在 CPU 上跑、支持多语言：</strong><a href="/zh/models/bge-reranker">bge-reranker-v2-m3</a> 是通行的基线；<a href="/zh/models/gte-reranker">GTE reranker</a> 还要更小，Hindsight 的 <a href="https://huggingface.co/hindsight-ai/hs-rerank-1" rel="noopener noreferrer">hs-rerank-1</a>（MIT，114M）更小，但没有可以引用的分数。</li>
         <li><strong>没有 GPU，也不想运维：</strong>用托管 API。<a href="/zh/models/cohere-rerank">Cohere Rerank 5</a> 和 <a href="/zh/models/voyage-rerank">Voyage rerank-3</a> 是老牌选择；<a href="/zh/models/zerank">zerank-2</a> 按 token 算最便宜，但它的 API 已于 2026 年 9 月关停。</li>
         <li><strong>商用产品、想用开源权重：</strong>先看许可证。<a href="/zh/models/jina-reranker">Jina</a> 的权重是非商用的。</li>
+        <li><strong>英文语料，且愿意重建索引：</strong><a href="/zh/guides/late-interaction-rerank#breadbowl">BreadBowl-Embed v1.3</a> 是用一个编码器和预存槽完成检索与重排的研究方案。替换双模型链路前，先预算额外向量存储并核对服务能力限制。</li>
       </ul>
 
       <h2 id="rule">哪些数字能比</h2>

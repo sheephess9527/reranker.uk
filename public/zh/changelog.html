@@ -78,6 +78,10 @@
 
     <section class="section container narrow">
       <article class="changelog-entry">
+        <h2 id="2026-11-29-breadbowl">2026 年 11 月 29 日 —— 架构选型增加 BreadBowl 研究方案</h2>
+        <p>在架构指南中将 <a href="/zh/guides/late-interaction-rerank#breadbowl">BreadBowl-Embed v1.3</a> 放到 ColBERT 旁，并在对比与场景选型指南增加入口。它适合可重建索引的英文语料研究；重排阶段耗时、端到端耗时和 int4 向量存储分开说明，附原始来源及工具库、训练数据与评测限制。既有模型表的分数和延迟列未改。</p>
+      </article>
+      <article class="changelog-entry">
         <h2 id="2026-11-27-redesign">2026 年 11 月 27 日 —— 雾白皇家深蓝与柔和炭灰双主题、双栏吸顶目录与全站工具直达</h2>
         <p>告别近纯黑与蓝紫渐变配色：白天采用清爽雾白配皇家深海蓝主题，夜间升级为柔和不刺眼的炭灰蓝暗色主题，并在顶部导航新增「自动」按钮随时恢复跟随系统。重构<a href="/zh/">首页</a>版式：首屏直接并排展示两阶段重排序流水线图，第二屏集中铺开四大交互工具（<a href="/zh/demo">实时 Demo</a>、<a href="/zh/reranker-picker">选型向导</a>、<a href="/zh/rerank-cost-calculator">成本计算器</a>、<a href="/zh/ndcg-calculator">NDCG 计算器</a>），底部新增<a href="/zh/news">厂商动态</a>速览。全部指南与模型评测页在宽屏下升级为右侧吸顶目录双栏排版，顶部导航与四栏页脚补齐工具与动态直达入口。</p>
       </article>
@@ -118,12 +122,11 @@
         <h2 id="2026-11-16-quantized-link">2026 年 11 月 16 日 —— 选择 reranker 时也能规划生成模型显存</h2>
         <p>网站页脚新增 quantized.uk 显存计算器入口，用于规划 RAG 中生成模型的显存。中文页链接至中文计算器；reranker 的激活内存仍需单独核实。</p>
       </article>
-
-      <article class="changelog-entry">
+<details class="changelog-month"><summary>2026 年 11 月更早的更新（12 条）</summary><article class="changelog-entry">
         <h2 id="2026-11-14-search-recovery">2026 年 11 月 14 日 —— 搜索失败可重试，手机菜单支持键盘操作</h2>
         <p>搜索现在会区分加载失败与没有匹配结果，修改搜索词或重新打开面板即可重试。手机菜单支持按 Escape 关闭，点击菜单外部或将键盘焦点移出菜单也会关闭；打开搜索时同样会收起菜单。</p>
       </article>
-<details class="changelog-month"><summary>2026 年 11 月更早的更新（11 条）</summary><article class="changelog-entry">
+<article class="changelog-entry">
         <h2 id="2026-11-14-filters">2026 年 11 月 14 日 —— 按输入类型和许可证筛选、Jina 的价格，以及中文侧补上的两处缺口</h2>
         <ul class="feature-list">
           <li><strong><a href="/zh/models/">模型对比表</a>多了两个筛选</strong> —— 一个是按模型打分的输入类型（<em>仅文本</em>，或<em>文本 + 图片</em>：Qwen3-VL-Reranker、LightOn-rerank、Nemotron-3.5-Rerank-8B、llama-nemotron-rerank-vl-1b-v2，以及阿里云托管的 qwen3-vl-rerank），一个是按开源权重的许可证：把 Apache 2.0 / MIT / OpenMDW 的行与 Jina v3.5、v3 和 Contextual AI 的 CC BY-NC 权重区分开。纯托管行在两个许可证下都不出现，因为托管 API 没有可授权的权重。LightOn 那一行现在两个架构筛选都能命中 —— 它既能逐点也能列表式排序，过去只出现在 cross-encoder 下</li>
@@ -648,6 +651,8 @@
           <li>部署于 Cloudflare Workers（静态资源）</li>
         </ul>
       </article></details>
+
+
 
       
 

@@ -78,6 +78,10 @@
 
     <section class="section container narrow">
       <article class="changelog-entry">
+        <h2 id="2026-11-29-breadbowl">29 Nov 2026 — BreadBowl research option in architecture selection</h2>
+        <p>Added <a href="/guides/late-interaction-rerank#breadbowl">BreadBowl-Embed v1.3</a> beside ColBERT in the architecture guide, with entry points in the comparison and scenario guides. It is a research option for English corpora that can be re-indexed. Rerank-only timing, end-to-end timing and int4 vector storage are kept separate, with original sources and toolkit, training-data and evaluation limits. Existing model-table scores and latency columns are unchanged.</p>
+      </article>
+      <article class="changelog-entry">
         <h2 id="2026-11-27-redesign">27 Nov 2026 — Fog-white &amp; dimmed-slate themes, two-column reading layout, and direct tool access</h2>
         <p>Replaced the near-black indigo palette with a glare-free fog-white and deep-sapphire light theme alongside a dimmed-slate dark theme, with an Auto control in the header to return to your system setting. The <a href="/">homepage</a> now puts the two-stage pipeline diagram in the first screen next to a four-tool bench (<a href="/demo">live demo</a>, <a href="/reranker-picker">reranker picker</a>, <a href="/rerank-cost-calculator">cost calculator</a> and <a href="/ndcg-calculator">NDCG calculator</a>) and recent <a href="/news">vendor news</a>. Every guide and model review now keeps a sticky table of contents in a second column on wide screens, and the header and four-column footer link directly to the picker, cost calculator and news feed.</p>
       </article>
@@ -118,12 +122,11 @@
         <h2 id="2026-11-16-quantized-link">16 Nov 2026 — LLM memory planning alongside reranker selection</h2>
         <p>The site footer links to quantized.uk’s VRAM calculator for the LLM in a RAG pipeline. Chinese pages link to its Chinese calculator. Reranker activation memory still needs a separate check.</p>
       </article>
-
-      <article class="changelog-entry">
+<details class="changelog-month"><summary>Earlier in November 2026 (12 entries)</summary><article class="changelog-entry">
         <h2 id="2026-11-14-search-recovery">14 Nov 2026 — Search recovery and keyboard-friendly mobile navigation</h2>
         <p>Search now distinguishes a loading failure from an empty result and retries when you edit the query or reopen the panel. The mobile menu closes with Escape, a click outside, or keyboard focus moving away; opening search closes it too.</p>
       </article>
-<details class="changelog-month"><summary>Earlier in November 2026 (11 entries)</summary><article class="changelog-entry">
+<article class="changelog-entry">
         <h2 id="2026-11-14-filters">14 Nov 2026 — Filters for input and licence, Jina's price, and two Chinese-side gaps</h2>
         <ul class="feature-list">
           <li><strong>Two more filters on the <a href="/models/">models table</a></strong> — one for what a model ranks (<em>text only</em>, or <em>text + images</em>: Qwen3-VL-Reranker, LightOn-rerank, Nemotron-3.5-Rerank-8B, llama-nemotron-rerank-vl-1b-v2, and Alibaba Cloud's hosted qwen3-vl-rerank), one for what an open-weights licence allows, which separates the Apache 2.0 / MIT / OpenMDW rows from Jina v3.5, v3 and Contextual AI's CC BY-NC weights. Hosted-only rows answer neither licence, because a hosted API has no weights to licence. LightOn's row also answers both architecture filters now — it reranks pointwise or listwise, and only appeared under cross-encoder</li>
@@ -648,6 +651,8 @@
           <li>Deployed on Cloudflare Workers (static assets)</li>
         </ul>
       </article></details>
+
+
 
       
 

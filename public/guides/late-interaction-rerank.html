@@ -74,7 +74,7 @@
     <article class="article container has-toc-layout"><div class="doc-grid"><div class="doc-prose">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>Late-interaction reranking</div>
       <h1>Late-interaction reranking (ColBERT &amp; beyond)</h1>
-      <p class="meta">Architecture · ~9 min read · <time datetime="2026-10-09">Updated 9 Oct 2026</time></p>
+      <p class="meta">Architecture · ~11 min read · <time datetime="2026-11-29">Updated 29 Nov 2026</time></p>
       <p class="lead">Not every retrieval stack needs a <strong>cross-encoder</strong> reranker. <strong>Late-interaction</strong> models such as ColBERT score query–document pairs with token-level interactions while keeping embeddings cacheable — often a better fit than bi-encoders <em>and</em> cheaper than full cross-encoders at scale.</p>
 
       <div class="toc">
@@ -84,6 +84,7 @@
           <li><a href="#vs">Cross-encoder vs late-interaction vs bi-encoder</a></li>
           <li><a href="#when-skip">When to skip cross-encoder rerank</a></li>
           <li><a href="#colbert">ColBERTv2 in practice</a></li>
+          <li><a href="#breadbowl">BreadBowl-Embed: fixed slots for retrieval and reranking</a></li>
           <li><a href="#pick">How to pick an architecture</a></li>
         </ol>
       </div>
@@ -101,6 +102,7 @@
           <tbody>
             <tr><td>Bi-encoder</td><td>Yes (1 vector/doc)</td><td>Very low</td><td>Stage-1 recall over millions</td></tr>
             <tr><td>Late-interaction (ColBERT)</td><td>Yes (token vectors/doc)</td><td>Low–medium</td><td>Stage-1 or stage-1.5; lexical-ish precision</td></tr>
+            <tr><td><a href="#breadbowl">Fixed-slot interaction (BreadBowl, research)</a></td><td>Yes (routing + value slots/doc)</td><td>Query encoding + stored-vector interaction</td><td>Retrieval and reranking with one encoder; rebuild the index</td></tr>
             <tr><td>Cross-encoder reranker</td><td>No</td><td>High per pair</td><td>Stage-2 on 50–100 candidates</td></tr>
           </tbody>
         </table>
@@ -136,6 +138,13 @@ top50 = [candidates[i] for i in scores.argsort(descending=True)[:50].tolist()]
 # Pass top50 to bge-reranker or Cohere for final ordering</code></pre>
       <p>Since version 6.0 (August 2026), sentence-transformers loads ColBERT-style models directly — Stanford ColBERT checkpoints like <code>colbert-ir/colbertv2.0</code>, PyLate models and ColPali-style visual retrievers — through <code>MultiVectorEncoder</code> (<a href="https://github.com/huggingface/sentence-transformers/releases/tag/v6.0.0" rel="noopener noreferrer">release notes</a>). We ran the snippet above on sentence-transformers 6.2.0 in October 2026. Used this way, rescoring what your first stage returns, it needs no index at all; to search a whole corpus with ColBERT itself you would build a compressed index such as PLAID (LightOn’s fast-plaid), as the release notes explain.</p>
       <p>ColBERT shines on keyword-heavy corpora (support KBs, legal clauses, SKUs) where bi-encoders blur exact tokens. It does <em>not</em> run in our browser demo — different inference path — but belongs on your <a href="/models/">architecture comparison</a> checklist.</p>
+
+      <h2 id="breadbowl">BreadBowl-Embed: fixed slots for retrieval and reranking</h2>
+      <p><strong>Research option for English corpora you can re-index.</strong> BreadBowl-Embed v1.3 uses a 0.8B backbone to encode each passage into 16 fixed slots, each with a routing vector and a value vector. Routing finds candidates and acts as the attention key for reading their stored values. Retrieval and reranking remain separate steps, but share one encoder; only the query needs a new backbone pass. ColBERT instead matches query and document token vectors with MaxSim.</p>
+      <p><strong>Quality evidence is the publisher’s own experiment.</strong> On the full MS MARCO passage corpus, the authors report no statistically significant difference from Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B on MS MARCO dev and TREC DL19, and a lead on DL20. This does not establish equivalence on other corpora. Their larger Qwen3-Reranker-4B baseline leads on MS MARCO dev. Training is English-only, includes MS MARCO, and uses one seed; the TREC query sets are small. Read the <a href="https://huggingface.co/dotproductx/breadbowl-embed-v1.3/blob/main/paper/breadbowl-embed-v1.3.pdf" rel="noopener noreferrer">paper</a> before importing any score into your own comparison.</p>
+      <p><strong>Rerank time is not end-to-end time.</strong> The authors report 2.9 ms versus 150 ms for Qwen3-Reranker-0.6B on BreadBowl’s own candidate lists on an RTX 5090, with a warm file cache; the cross-encoder time is derived from measured batch throughput. A separate approximate-search experiment reports 43 ms end to end, including query encoding and retrieval. These are publisher measurements, not this site’s latency tests or a standard batch of fifty documents.</p>
+      <p><strong>Budget storage and integration separately.</strong> The measured int4 representation uses 4,160 bytes per passage for both vector sets, excluding index structures and metadata. That storage test is separate from the approximate-search latency experiment; the quoted speed was not measured on the int4 store. The toolkit has no approximate index, metadata filtering or server, and CUDA has not been validated in it. This is not a drop-in scorer for an existing single-vector index.</p>
+      <p><strong>Try it when you can rebuild an English index and trade storage for less online reranking work.</strong> Keep an established multilingual reranker or hosted API as the starting point when you need Chinese, existing-index compatibility or a mature serving interface. Weights are Apache-2.0; training data keeps its own terms, including MS MARCO’s non-commercial research terms. See the <a href="https://huggingface.co/dotproductx/breadbowl-embed-v1.3" rel="noopener noreferrer">original model card</a>, <a href="https://github.com/BreadBowlAI/breadbowl-embed" rel="noopener noreferrer">toolkit</a> and <a href="https://github.com/BreadBowlAI/breadbowl-embed/blob/main/docs/model-details-v1.3.md" rel="noopener noreferrer">evaluation and storage details</a>.</p>
 
       <h2 id="pick">How to pick an architecture</h2>
       <div class="card" style="margin:1.2rem 0">
@@ -174,6 +183,7 @@ Unsure?
           <li><a href="#vs">Cross-encoder vs late-interaction vs bi-encoder</a></li>
           <li><a href="#when-skip">When to skip cross-encoder rerank</a></li>
           <li><a href="#colbert">ColBERTv2 in practice</a></li>
+          <li><a href="#breadbowl">BreadBowl-Embed: fixed slots for retrieval and reranking</a></li>
           <li><a href="#pick">How to pick an architecture</a></li>
         </ol>
       </div></aside></div></article>

@@ -2,7 +2,7 @@
     <article class="article container narrow">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>Compare rerankers</div>
       <h1>Best reranker in 2026: Qwen3, bge, mxbai, Jina, GTE and the hosted APIs compared</h1>
-      <p class="meta">Comparison · ~7 min read · <time datetime="2026-11-10">Updated 10 Nov 2026</time></p>
+      <p class="meta">Comparison · ~7 min read · <time datetime="2026-11-29">Updated 29 Nov 2026</time></p>
       <p class="lead">Every reranker vendor publishes a table in which its own model wins, and the tables use different datasets, so the numbers cannot be lined up across vendors. This page only sets scores side by side when they come from <strong>one run</strong>, says whose run it was, and says plainly which models have no number that can be compared.</p>
 
       <div class="toc">
@@ -24,6 +24,7 @@
         <li><strong>Small, CPU-friendly, multilingual:</strong> <a href="/models/bge-reranker.html">bge-reranker-v2-m3</a> is the standard baseline; the <a href="/models/gte-reranker.html">GTE rerankers</a> are smaller still, and Hindsight’s <a href="https://huggingface.co/hindsight-ai/hs-rerank-1" rel="noopener noreferrer">hs-rerank-1</a> (MIT, {{fact:hs-rerank-1.params}}) is smaller again but comes with no scores we can quote.</li>
         <li><strong>No GPU and no ops:</strong> a hosted API. <a href="/models/cohere-rerank.html">Cohere Rerank 5</a> and <a href="/models/voyage-rerank.html">Voyage rerank-3</a> are the established ones; <a href="/models/zerank.html">zerank-2</a> was the cheapest per token, but its API closed in September 2026.</li>
         <li><strong>Commercial product, open weights:</strong> check the licence first. <a href="/models/jina-reranker.html">Jina’s</a> weights are non-commercial.</li>
+        <li><strong>English corpus, willing to rebuild the index:</strong> <a href="/guides/late-interaction-rerank.html#breadbowl">BreadBowl-Embed v1.3</a> is a research option that retrieves and reranks from stored slots with one encoder. Budget extra vector storage and check its serving limits before replacing a two-model stack.</li>
       </ul>
 
       <h2 id="rule">Which numbers can be compared</h2>

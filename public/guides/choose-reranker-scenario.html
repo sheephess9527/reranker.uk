@@ -74,7 +74,7 @@
     <article class="article container has-toc-layout"><div class="doc-grid"><div class="doc-prose">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>Choose by scenario</div>
       <h1>Which reranker fits your scenario?</h1>
-      <p class="meta">Decision guide · ~8 min read · <time datetime="2026-10-12">Updated 12 Oct 2026</time></p>
+      <p class="meta">Decision guide · ~8 min read · <time datetime="2026-11-29">Updated 29 Nov 2026</time></p>
       <p class="lead">Rerankers are not one-size-fits-all. The right choice depends on <strong>language coverage</strong>, <strong>latency budget</strong>, <strong>data sensitivity</strong>, and whether your queries look more like <em>support tickets</em>, <em>legal clauses</em>, <em>code search</em>, or <em>RAG chunks</em>.</p>
       <p>In a hurry? The <a href="/reranker-picker">reranker picker</a> asks four questions and gives you a starting point.</p>
 
@@ -135,6 +135,7 @@
               <td><a href="/models/#qwen3-vl-reranker">Qwen3-VL-Reranker</a>, <a href="/models/#lighton-rerank">LightOn-rerank</a> or <a href="/models/nvidia-rerank">NVIDIA Nemotron</a></td>
               <td>GPU</td>
             </tr>
+            <tr><td>English corpus; index rebuild acceptable</td><td>Reduce online reranking work; extra vector storage is acceptable</td><td><a href="/guides/late-interaction-rerank#breadbowl">BreadBowl-Embed v1.3</a> — fixed-slot retrieval + reranking, research option</td><td>Custom integration; validate your hardware and serving needs</td></tr>
           </tbody>
         </table>
       </div>
