@@ -1,4 +1,5 @@
 window.I18N_PAGE = { zh: {
+  "Estimate equipment, power and index costs and compare each API in the <a href=\"/rerank-cost-calculator.html#self-host\">self-hosting calculator</a>.": "在<a href=\"/rerank-cost-calculator.html#self-host\">自部署成本计算器</a>中估算设备、电费及索引成本，并逐家对比 API。",
   "Horizon-Labs small for multilingual CPU search":
     "Horizon-Labs small：多语言 CPU 检索候选",
   "Another multilingual CPU candidate is <a href=\"https://huggingface.co/Horizon-Labs/multilingual-reranker-small\" rel=\"noopener noreferrer\">Horizon-Labs multilingual-reranker-small</a>: {{fact:horizon-multilingual-reranker-small.params}}, Apache 2.0, distilled from Qwen3-Reranker-4B with ONNX exports. It was trained with {{fact:horizon-multilingual-reranker-small.trained_pair_tokens}} tokens per query-and-passage pair; do not substitute the base encoder’s architectural context limit for that training length. It is not added to this site’s browser demo.":

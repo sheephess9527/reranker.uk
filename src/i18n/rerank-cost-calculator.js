@@ -1,4 +1,46 @@
-window.I18N_PAGE = { zh: {
+window.I18N_PAGE = { keys: {
+  "host.title": "自部署成本",
+  "host.intro": "请用实际预算替换示例，所有金额均使用所选币种。模型质量请用自己的语料单独评估。",
+  "host.currency-USD": "美元",
+  "host.currency-CNY": "人民币",
+  "host.currency": "预算币种",
+  "host.mode-buy": "购置",
+  "host.mode-hour": "按小时租赁",
+  "host.mode-month": "包月租赁",
+  "host.mode": "设备计费方式",
+  "host.purchase": "设备购置总价",
+  "host.years": "折旧年限（年）",
+  "host.hourly": "每小时租价",
+  "host.monthly": "包月租金",
+  "host.hours": "每月开机或计费小时",
+  "host.included-yes": "含电",
+  "host.included-no": "另计电费",
+  "host.included": "租金是否含电",
+  "host.util": "负载时数占比（%）",
+  "host.idle": "整机空闲功耗（W）",
+  "host.load": "整机负载功耗（W）",
+  "host.electric": "每度电单价",
+  "host.ops": "每月运维成本",
+  "host.qps": "目标延迟下实测每秒查询数（选填）",
+  "host.storage": "预存向量与索引重建",
+  "host.storageHelp": "仅计重排新增索引。完整索引已包含向量。已纳入预算的设备，重建时只计额外支出。",
+  "host.arch-none": "关闭",
+  "host.arch-bread": "BreadBowl v1.3 int4",
+  "host.arch-custom": "ColBERT／自定义",
+  "host.arch": "预存向量架构",
+  "host.segments": "语料段数",
+  "host.bytes": "平均每段编码字节",
+  "host.measured": "实测单副本完整索引（GiB）",
+  "host.factor": "未实测时，完整索引与向量大小之比",
+  "host.copies": "总副本数",
+  "host.storageRate": "每 GiB 每月存储单价",
+  "host.rebuild": "单次重建增量费用",
+  "host.frequency": "每月重建次数",
+  "host.downtime": "重建占用的月服务小时",
+  "host.thresholdHelp": "盈亏平衡量按相同设备、开机时数和负载占比估算。容量仅采用你在该工作负载下的实测吞吐量。",
+  "host.provider": "API 服务",
+  "host.threshold": "盈亏平衡月查询量"
+}, zh: {
   "Rerank 5 removes the rounding: Cohere bill it per token, at the same list prices as Voyage — ${{fact:cohere-rerank-5.pro_usd_per_m}} per 1M tokens for Pro against ${{fact:voyage-rerank-3.price_per_m_tokens}} for rerank-3, and ${{fact:cohere-rerank-5.fast_usd_per_m}} for Fast against ${{fact:voyage-rerank-3-lite.price_per_m_tokens}} for rerank-3-lite. Cohere don’t say how the query is counted, so the calculator counts it as Voyage does, and the two pairs come out level. Choose between them on quality, not price.":
     "Rerank 5 没有这种取整：Cohere 按 token 计费，标价和 Voyage 一样 —— Pro 每 100 万 token ${{fact:cohere-rerank-5.pro_usd_per_m}}，rerank-3 是 ${{fact:voyage-rerank-3.price_per_m_tokens}}；Fast 是 ${{fact:cohere-rerank-5.fast_usd_per_m}}，rerank-3-lite 是 ${{fact:voyage-rerank-3-lite.price_per_m_tokens}}。Cohere 没说明查询怎么计入，计算器按 Voyage 的方式算，于是这两组价格完全持平。在它们之间选，看效果，不看价格。",
   "<strong>Cohere Rerank 5</strong> — ${{fact:cohere-rerank-5.pro_usd_per_m}} per 1M tokens (Pro) and ${{fact:cohere-rerank-5.fast_usd_per_m}} (Fast), from <a href=\"https://cohere.com/pricing\" rel=\"noopener noreferrer\">cohere.com/pricing</a>. Cohere don’t say how a rerank request’s tokens are counted; this page counts them like Voyage’s, the query once per document.":
@@ -11,8 +53,8 @@ window.I18N_PAGE = { zh: {
     "<strong>Amazon Bedrock：Amazon Rerank 1.0</strong> —— 每 1,000 次查询 ${{fact:amazon-bedrock-rerank.amazon_rerank_usd_per_1000_queries}}；一次查询最多 {{fact:amazon-bedrock-rerank.docs_per_query}} 个文档，超出部分算作新的查询（<a href=\"https://aws.amazon.com/bedrock/pricing/\" rel=\"noopener noreferrer\">Bedrock 价格</a>）。Bedrock 上的 Cohere Rerank 3.5 没有计入：同一页面一边说每个文档最多 500 token，一边说超过 512 token 才拆分，两个数字对不上。",
   "<strong>Pinecone</strong> — bge-reranker-v2-m3 and the {{fact:pinecone-rerank.v0_status}} pinecone-rerank-v0 at ${{fact:pinecone-rerank.usd_per_1000_requests}} per 1,000 requests on the paid plans; a request takes up to {{fact:pinecone-rerank.v0_max_docs}} documents, so more need further requests (<a href=\"https://www.pinecone.io/pricing/\" rel=\"noopener noreferrer\">Pinecone pricing</a>). The included free requests aren’t applied, and cohere-rerank-4-fast is left out because Pinecone doesn’t define the “rerank unit” it bills it in.":
     "<strong>Pinecone</strong> —— 付费套餐里 bge-reranker-v2-m3 和已弃用的 pinecone-rerank-v0 都是每 1,000 次请求 ${{fact:pinecone-rerank.usd_per_1000_requests}}；一次请求最多 {{fact:pinecone-rerank.v0_max_docs}} 个文档，更多就要多发请求（<a href=\"https://www.pinecone.io/pricing/\" rel=\"noopener noreferrer\">Pinecone 价格</a>）。没有计入套餐自带的免费请求；cohere-rerank-4-fast 没有计入，因为 Pinecone 没说明它计费用的“rerank 单位”是什么。",
-  "Tool · <time datetime=\"2026-11-22\">Updated 22 Nov 2026</time>":
-    "工具 · <time datetime=\"2026-11-22\">更新于 2026 年 11 月 22 日</time>",
+  "Tool · <time datetime=\"2026-11-29\">Updated 29 Nov 2026</time>":
+    "工具 · <time datetime=\"2026-11-29\">更新于 2026 年 11 月 29 日</time>",
   "<time datetime=\"2026-10-09\">Updated 9 Oct 2026</time>":
     "<time datetime=\"2026-10-09\">更新于 2026 年 10 月 9 日</time>",
   "Hosted rerankers do not bill the same way. Cohere Rerank 4’s last listed rate was per <strong>search</strong> — one query plus up to {{fact:cohere-rerank.docs_per_search}} documents, with any document over {{fact:cohere-rerank.billing_chunk_tokens}} tokens counted as several. Google and Amazon Bedrock charge per <strong>query</strong> of up to 100 documents, and Pinecone per <strong>request</strong> of up to 100, whatever their length. Cohere Rerank 5, Voyage, Jina, Contextual AI and Alibaba Cloud charge per <strong>token</strong> — Jina counting one request's tokens, the query plus every candidate — and so do the yuan-priced services in mainland China. Which is cheapest depends on how your passages round. Put your own numbers in.":
@@ -81,8 +123,6 @@ window.I18N_PAGE = { zh: {
     "<strong>盈亏平衡点：</strong><span id=\"calc-breakeven\">—</span>",
 
   "What about self-hosting?": "那自托管呢？",
-  "Self-hosting has no per-call price, so it does not belong in the table above — you trade a usage bill for a GPU bill plus operations. The comparison only becomes meaningful at your own volume: divide your monthly GPU cost by the number of queries above and compare that to the per-query figures in the table. Below a few hundred thousand queries a month an API is usually cheaper than a dedicated GPU; well above that, self-hosting a <a href=\"/models/qwen-reranker.html\">Qwen3-Reranker</a> or <a href=\"/models/bge-reranker.html\">bge-reranker-v2-m3</a> starts to pay off. Our <a href=\"/guides/self-host-reranker.html\">self-hosting guide</a> covers the serving side.":
-    "自托管没有按调用计的价格，所以它不适合放进上面的表里 —— 你是用 GPU 账单加运维成本换掉了用量账单。只有放到你自己的量级上比较才有意义：把每月 GPU 成本除以上面的查询次数，再和表中的每次查询成本对比。每月几十万次查询以下，API 通常比一块专属 GPU 便宜；远高于这个量级后，自托管 <a href=\"/models/qwen-reranker.html\">Qwen3-Reranker</a> 或 <a href=\"/models/bge-reranker.html\">bge-reranker-v2-m3</a> 才开始划算。服务端怎么搭见我们的<a href=\"/guides/self-host-reranker.html\">自托管指南</a>。",
   "For the 0.6B <a href=\"/models/jina-reranker.html\">Jina Reranker v3.5</a>, Jina reports {{fact:jina-reranker-v3.5.beir}} BEIR nDCG@10. Use your own queries to check whether its quality meets your cost target.":
     "据 Jina 自测，0.6B 的 <a href=\"/models/jina-reranker.html\">Jina Reranker v3.5</a> 在 BEIR 上的 nDCG@10 为 {{fact:jina-reranker-v3.5.beir}}。选型时可用自己的查询验证预算内的排序效果。",
 

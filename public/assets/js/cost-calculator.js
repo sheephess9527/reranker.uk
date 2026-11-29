@@ -330,9 +330,125 @@
     return cheapest;
   }
 
+  const host = document.getElementById("host-panel");
+  const field = (name) => document.getElementById("host-" + name);
+  const value = (name) => field(name).value;
+  const amount = (name) => field(name).valueAsNumber;
+
+  function renderHost(w) {
+    if (!host) return;
+    const mode = value("mode");
+    const arch = value("arch");
+    const indexed = arch !== "none";
+    const power = mode === "buy" || value("included") === "no";
+    const groups = { [mode]: true, rent: mode !== "buy", power, index: indexed, custom: arch === "custom" };
+    for (const group of host.querySelectorAll("[data-group]")) {
+      group.hidden = !groups[group.dataset.group];
+      group.querySelector("input, select").disabled = group.hidden;
+    }
+    // A measured complete index replaces the optional multiplier.
+    field("factor").disabled = !indexed || value("measured") !== "";
+    const currency = value("currency");
+    const locale = zh() ? "zh-CN" : "en-US";
+    const cash = (n, digits = 2) => n.toLocaleString(locale, {
+      style: "currency", currency, minimumFractionDigits: digits, maximumFractionDigits: digits,
+    });
+    const show = (id, message) => { field(id).textContent = message; };
+    const rows = field("rows");
+    rows.replaceChildren();
+    show("capacity", "");
+    show("index", "");
+    const invalid = (key, en, cn) => {
+      field(key).setCustomValidity(L(en, cn));
+    };
+    invalid("load", "", "");
+    invalid("downtime", "", "");
+    if (power && amount("load") < amount("idle")) {
+      invalid("load", "Load power must be at least idle power.", "负载功耗须大于或等于空闲功耗。");
+    }
+    if (indexed && amount("downtime") > amount("hours")) {
+      invalid("downtime", "Lost service hours exceed powered hours.", "重建占用时数超过开机时数。");
+    }
+
+    // Storage rates may be unknown even when the raw vector size is known.
+    const bad = host.querySelector("input:enabled:invalid");
+    if (bad) {
+      show("total", bad.labels[0].textContent + " — " + (bad.validity.customError ? bad.validationMessage : L("Enter a valid value within the field limits.", "请输入符合该字段范围的有效数值。")));
+      return;
+    }
+    const hours = amount("hours");
+    const duty = amount("util") / 100;
+    const hardware = mode === "buy" ? amount("purchase") / (12 * amount("years"))
+      : mode === "hour" ? hours * amount("hourly") : amount("monthly");
+    const kWh = power ? hours * (amount("idle") + duty * (amount("load") - amount("idle"))) / 1000 : 0;
+    const electricity = power ? kWh * amount("electric") : 0;
+    let total = hardware + electricity + amount("ops");
+    let complete = true;
+    if (indexed) {
+      const bytes = arch === "bread" ? Number(host.dataset.int4Bytes.replaceAll(",", "")) : amount("bytes");
+      const raw = amount("segments") * bytes / 2 ** 30;
+      const measured = value("measured") !== "";
+      const size = measured ? amount("measured") : raw * amount("factor");
+      const billedGiB = size * amount("copies");
+      const storage = billedGiB * amount("storageRate");
+      const rebuild = amount("frequency") * amount("rebuild");
+      complete = Number.isFinite(storage);
+      total += (complete ? storage : 0) + rebuild;
+      const unknown = L("unknown", "待填写");
+      const indexSize = Number.isFinite(size) ? size.toFixed(2) + " GiB" : unknown;
+      show("index", [
+        L("Raw vectors", "原始向量") + " " + raw.toFixed(2) + " GiB",
+        (measured ? L("Measured index per copy", "实测单副本索引") : L("Estimated index per copy", "估算单副本索引")) + " " + indexSize,
+        L("Storage/month", "月存储费") + " " + (complete ? cash(storage) : unknown),
+        L("Rebuilds/month (cost)", "月重建费用") + " " + cash(rebuild),
+      ].join(" · "));
+    }
+    if (!Number.isFinite(total)) {
+      show("total", L("Budget exceeds numeric range.", "预算超过可计算范围。"));
+      return;
+    }
+    const title = complete ? L("Monthly total", "月总成本") : L("Known monthly subtotal", "已知月成本小计");
+    show("total", [
+      title + " " + cash(total),
+      L("Equipment", "设备") + " " + cash(hardware),
+      L("Electricity", "电费") + " " + cash(electricity),
+      L("Operations", "运维") + " " + cash(amount("ops")),
+      L("Per query", "平均单次") + " " + (complete && w.queries ? cash(total / w.queries, 7) : "—"),
+    ].join(" · "));
+    const measuredQps = value("qps") !== "";
+    const servingHours = hours - (indexed ? amount("downtime") : 0);
+    const capacity = Math.floor(servingHours * 3600 * duty * amount("qps"));
+    const insufficient = L("Exceeds capacity", "当前配置容量不足");
+    show("capacity", measuredQps
+      ? L("Estimated monthly capacity", "估算月容量") + " " + fmtInt(capacity) + (w.queries > capacity ? " · " + insufficient : "")
+      : L("Capacity unverified", "容量未验证"));
+    if (!complete) return;
+    for (const o of currency === "USD" ? OPTIONS : OPTIONS_CNY) {
+      if (o.historical) continue;
+      const unit = o.cost({ ...w, queries: 1 }, o);
+      let result;
+      if ((o.id === "alibaba-intl" && w.passageTokens > 4000) || (o.id === "alibaba-cn" && w.passageTokens > 30000)) {
+        result = L("Passage length exceeds limit", "段落长度超出限制");
+      } else if (unit === 0) {
+        result = total === 0 ? L("Equal at every volume", "任意查询量均持平") : L("No break-even (free API)", "免费 API，无盈亏平衡点");
+      } else {
+        const floor = Math.floor(total / unit);
+        // Check the adjacent integer at full precision before rounding up.
+        const threshold = o.cost({ ...w, queries: floor }, o) >= total ? floor : floor + 1;
+        result = Number.isSafeInteger(threshold) ? fmtInt(threshold) : L("Outside numeric range", "超出计算范围");
+        if (measuredQps && threshold > capacity) result += " · " + insufficient;
+        if (o.id === "alibaba-cn" && w.passageTokens > 4000) result += " · qwen3.7-text-rerank";
+      }
+      const row = rows.insertRow();
+      row.insertCell().textContent = L(o.nameEn, o.nameZh);
+      row.insertCell().textContent = result;
+    }
+  }
+
   function render() {
     if (!els.rows) return;
     const w = readWorkload();
+    renderHost(w);
 
     const cheapest = fillTable(els.rows, OPTIONS, w, money);
     if (cheapest && w.queries > 0) {
@@ -395,6 +511,7 @@
     }
   }
 
+  host?.addEventListener("input", render);
   [els.queries, els.topk, els.passage, els.queryTokens].forEach((el) => {
     if (el) el.addEventListener("input", render);
   });

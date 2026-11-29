@@ -96,6 +96,7 @@ def rerank(body: dict):
       <p>You don’t have to write the service yourself: Hugging Face’s <a href="https://github.com/huggingface/text-embeddings-inference" rel="noopener noreferrer">Text Embeddings Inference</a> and <a href="https://github.com/michaelfeil/infinity" rel="noopener noreferrer">Infinity</a> both serve cross-encoders behind a rerank endpoint — the <a href="https://huggingface.co/Alibaba-NLP/gte-multilingual-reranker-base" rel="noopener noreferrer">gte-multilingual-reranker-base card</a> shows the Docker commands for each. Check that your model is on the server’s supported list first.</p>
       <p>For ONNX export and C++ runtimes, see the model cards on Hugging Face. For browser-only experiments, try our <a href="/demo.html?s=techdocs">in-browser demo</a> with the xsmall ONNX builds.</p>
 
+      <p>Estimate equipment, power and index costs and compare each API in the <a href="/rerank-cost-calculator.html#self-host">self-hosting calculator</a>.</p>
       <h2 id="ops">Ops checklist</h2>
       <ul>
         <li><strong>GPU:</strong> worth it once you rerank more than a few dozen passages per query. Measure p50 / p95 on your own hardware before sizing — model cards rarely publish latency, and we don’t quote figures we haven’t measured.</li>

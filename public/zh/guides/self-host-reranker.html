@@ -168,6 +168,7 @@ def rerank(body: dict):
       <p>服务不一定要自己写：Hugging Face 的 <a href="https://github.com/huggingface/text-embeddings-inference" rel="noopener noreferrer">Text Embeddings Inference</a> 和 <a href="https://github.com/michaelfeil/infinity" rel="noopener noreferrer">Infinity</a> 都能把 cross-encoder 部署成 rerank 接口 —— <a href="https://huggingface.co/Alibaba-NLP/gte-multilingual-reranker-base" rel="noopener noreferrer">gte-multilingual-reranker-base 的模型卡</a>里有两者的 Docker 命令。先确认你的模型在服务端的支持列表里。</p>
       <p>ONNX 导出与 C++ 运行时见 Hugging Face 模型卡。仅浏览器实验可用我们的 <a href="/zh/demo?s=techdocs">在线 Demo</a>（xsmall ONNX 构建）。</p>
 
+      <p>在<a href="/zh/rerank-cost-calculator#self-host">自部署成本计算器</a>中估算设备、电费及索引成本，并逐家对比 API。</p>
       <h2 id="ops">运维清单</h2>
       <ul>
         <li><strong>GPU：</strong>每次查询要重排几十段以上时就值得上 GPU。确定配置前，请在你自己的硬件上实测 p50 / p95 —— 模型卡很少公布延迟，我们也不引用自己没测过的数字。</li>
