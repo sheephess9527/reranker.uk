@@ -80,6 +80,10 @@
       <p class="callout"><strong>How this page is kept.</strong> Every morning a script checks Hugging Face and each vendor’s model, pricing and deprecation pages for changes. A person reads the vendor’s own page before anything is written here, and figures are re-checked against it daily. Follow it by <a href="/news.rss">RSS</a>.</p>
 
       <article class="changelog-entry">
+        <h2 id="2026-11-30-nemotron-1b">30 Nov 2026 — NVIDIA adds Nemotron-3.5 1B and 8B NVFP4 weights</h2>
+        <p>NVIDIA’s <a href="https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16" rel="noopener noreferrer">model card</a> dates the new Nemotron-3.5-Rerank-1B-BF16 to 30 November: 1.55B parameters, 32,768 tokens, text and page-image inputs, OpenMDW-1.1. NVIDIA also published an <a href="https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-NVFP4" rel="noopener noreferrer">official NVFP4 variant of the existing 8B</a>. The <a href="/models/nvidia-rerank#nemotron-1b">NVIDIA guide</a> separates these from the older llama-nemotron models and labels the publisher’s evaluation protocol.</p>
+      </article>
+      <article class="changelog-entry">
         <h2 id="2026-11-11-sentence-transformers">11 Nov 2026 — sentence-transformers 6.3.0</h2>
         <p>The library most people use to run open rerankers shipped 6.3.0. The release is mostly about multi-vector (ColBERT-style) training; nothing changes for scoring with <code>CrossEncoder</code>. We ran this site’s self-hosting quick start, the GTE and mxbai examples and the ColBERT snippet on it, unchanged.</p>
         <p class="muted">Source: <a href="https://github.com/UKPLab/sentence-transformers/releases/tag/v6.3.0" rel="noopener noreferrer">release notes</a>. On this site: <a href="/guides/self-host-reranker">self-hosting guide</a>.</p>

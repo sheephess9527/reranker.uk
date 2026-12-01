@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" >
   <meta name="viewport" content="width=device-width, initial-scale=1.0" >
-  <title>NVIDIA Nemotron 重排序模型：Nemotron-3.5-Rerank-8B 与 llama-nemotron | reranker.uk</title>
-  <meta name="description" content="NVIDIA 重排序模型评测（2026 年 10 月）：处理文本和页面图片的 Nemotron-3.5-Rerank-8B、llama-nemotron-rerank-vl-1b-v2，以及 1B 和 500M 文本重排序模型。许可证、NVIDIA 自己公布的分数及其出处，以及 sentence-transformers、vLLM 和 NIM 的用法。" >
+  <title>NVIDIA Nemotron 重排序：Nemotron-3.5 1B、8B 与 llama-nemotron | reranker.uk</title>
+  <meta name="description" content="NVIDIA Nemotron-3.5 1B 与 8B 文本及页面图片重排序、官方 8B NVFP4 权重及旧 llama-nemotron。许可证、厂商评测协议、部署方式和限制。" >
   <link rel="canonical" href="https://reranker.uk/zh/models/nvidia-rerank" >
   <link rel="alternate" hreflang="en" href="https://reranker.uk/models/nvidia-rerank" >
   <link rel="alternate" hreflang="zh-Hans" href="https://reranker.uk/zh/models/nvidia-rerank" >
@@ -17,23 +17,23 @@
   <link rel="manifest" href="/site.webmanifest" >
   <link rel="alternate" type="application/rss+xml" title="reranker.uk changelog" href="https://reranker.uk/changelog.rss" >
   <meta property="og:type" content="article" >
-  <meta property="og:title" content="NVIDIA Nemotron 重排序模型：Nemotron-3.5-Rerank-8B 与 llama-nemotron | reranker.uk" >
-  <meta property="og:description" content="NVIDIA 重排序模型评测（2026 年 10 月）：处理文本和页面图片的 Nemotron-3.5-Rerank-8B、llama-nemotron-rerank-vl-1b-v2，以及 1B 和 500M 文本重排序模型。许可证、NVIDIA 自己公布的分数及其出处，以及 sentence-transformers、vLLM 和 NIM 的用法。" >
+  <meta property="og:title" content="NVIDIA Nemotron 重排序：Nemotron-3.5 1B、8B 与 llama-nemotron | reranker.uk" >
+  <meta property="og:description" content="NVIDIA Nemotron-3.5 1B 与 8B 文本及页面图片重排序、官方 8B NVFP4 权重及旧 llama-nemotron。许可证、厂商评测协议、部署方式和限制。" >
   <meta property="og:url" content="https://reranker.uk/zh/models/nvidia-rerank" >
   <meta property="og:site_name" content="reranker.uk" >
   <meta property="og:locale" content="zh_CN" >
   <meta property="og:locale:alternate" content="en_GB" >
   <meta name="twitter:card" content="summary_large_image" >
-  <meta property="og:image" content="https://reranker.uk/assets/og/zh/models/nvidia-rerank.jpg?v=4148a09912" >
+  <meta property="og:image" content="https://reranker.uk/assets/og/zh/models/nvidia-rerank.jpg?v=827fefb2b6" >
   <meta property="og:image:width" content="1200" >
   <meta property="og:image:height" content="630" >
-  <meta property="og:image:alt" content="NVIDIA Nemotron 重排序模型：Nemotron-3.5-Rerank-8B 与 llama-nemotron | reranker.uk" >
-  <meta name="twitter:image" content="https://reranker.uk/assets/og/zh/models/nvidia-rerank.jpg?v=4148a09912" >
+  <meta property="og:image:alt" content="NVIDIA Nemotron 重排序：Nemotron-3.5 1B、8B 与 llama-nemotron | reranker.uk" >
+  <meta name="twitter:image" content="https://reranker.uk/assets/og/zh/models/nvidia-rerank.jpg?v=827fefb2b6" >
   <script>var t=null;try{t=localStorage.getItem("rr_theme");}catch(e){}if(t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light";</script>
   <link rel="preload" href="/assets/css/style.css?v=867a1699b1" as="style" >
   <link rel="stylesheet" href="/assets/css/style.css?v=867a1699b1" >
   <!-- seo:jsonld -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://reranker.uk/zh/"},{"@type":"ListItem","position":2,"name":"模型对比","item":"https://reranker.uk/zh/models/"},{"@type":"ListItem","position":3,"name":"NVIDIA Nemotron 重排序模型：Nemotron-3.5-Rerank-8B 与 llama-nemotron","item":"https://reranker.uk/zh/models/nvidia-rerank"}]},{"@type":"Article","headline":"NVIDIA Nemotron 重排序模型：Nemotron-3.5-Rerank-8B 与 llama-nemotron","description":"NVIDIA 重排序模型评测（2026 年 10 月）：处理文本和页面图片的 Nemotron-3.5-Rerank-8B、llama-nemotron-rerank-vl-1b-v2，以及 1B 和 500M 文本重排序模型。许可证、NVIDIA 自己公布的分数及其出处，以及 sentence-transformers、vLLM 和 NIM 的用法。","image":"https://reranker.uk/assets/img/og-cover.png","inLanguage":"zh-Hans","datePublished":"2026-10-23","dateModified":"2026-11-01","author":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/zh/"},"publisher":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/zh/","logo":{"@type":"ImageObject","url":"https://reranker.uk/assets/img/icon-512.png"}},"isPartOf":{"@type":"WebSite","name":"reranker.uk","url":"https://reranker.uk/zh/"},"mainEntityOfPage":"https://reranker.uk/zh/models/nvidia-rerank","about":{"@type":"Thing","name":"NVIDIA Nemotron reranker models"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://reranker.uk/zh/"},{"@type":"ListItem","position":2,"name":"模型对比","item":"https://reranker.uk/zh/models/"},{"@type":"ListItem","position":3,"name":"NVIDIA Nemotron 重排序：Nemotron-3.5 1B、8B 与 llama-nemotron","item":"https://reranker.uk/zh/models/nvidia-rerank"}]},{"@type":"Article","headline":"NVIDIA Nemotron 重排序：Nemotron-3.5 1B、8B 与 llama-nemotron","description":"NVIDIA Nemotron-3.5 1B 与 8B 文本及页面图片重排序、官方 8B NVFP4 权重及旧 llama-nemotron。许可证、厂商评测协议、部署方式和限制。","image":"https://reranker.uk/assets/img/og-cover.png","inLanguage":"zh-Hans","datePublished":"2026-10-23","dateModified":"2026-12-01","author":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/zh/"},"publisher":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/zh/","logo":{"@type":"ImageObject","url":"https://reranker.uk/assets/img/icon-512.png"}},"isPartOf":{"@type":"WebSite","name":"reranker.uk","url":"https://reranker.uk/zh/"},"mainEntityOfPage":"https://reranker.uk/zh/models/nvidia-rerank","about":{"@type":"Thing","name":"NVIDIA Nemotron reranker models"}}]}</script>
 
 </head>
 <body>
@@ -74,28 +74,30 @@
     <article class="article container has-toc-layout"><div class="doc-grid"><div class="doc-prose">
       <div class="breadcrumb"><a href="/zh/">首页</a><span>/</span><a href="/zh/models/">模型</a><span>/</span>NVIDIA Nemotron 重排序模型</div>
       <h1>NVIDIA Nemotron 重排序模型</h1>
-      <p class="meta">开放权重 + NIM · NVIDIA · <time datetime="2026-11-01">更新于 2026 年 11 月 1 日</time></p>
+      <p class="meta">开放权重 + NIM · NVIDIA · <time datetime="2026-12-01">更新于 2026 年 12 月 1 日</time></p>
       <div class="tag-row" style="margin-bottom:1.2rem"><span class="pill good">可商用</span><span class="pill info">文本和页面图片</span><span class="pill">需要 GPU</span></div>
-      <p class="lead">NVIDIA 提供四个可商用的重排序模型，其中三个公开权重。最新的 <strong>Nemotron-3.5-Rerank-8B</strong>（2026 年 10 月 20 日）用一个 8.38B 参数的模型给文本、页面图片或两者一起打分，上下文 32,768 token。更早的 <strong>llama-nemotron</strong> 系列小得多：一个 1.7B 的视觉语言重排序模型，以及 1B 和 500M 两个文本重排序模型，三者都以 NVIDIA NIM 容器提供。</p>
+      <p class="lead">NVIDIA 的 Nemotron-3.5 系列新增 <strong>Nemotron-3.5-Rerank-1B-BF16</strong>，模型卡标注发布于 2026 年 11 月 30 日。名称表示体量档位，实际参数量按模型卡为 1.55B。它与较大的 8B 一样，可对文本、页面图片或两者组合打分。旧 llama-nemotron 文本与视觉语言模型仍是不同模型，许可证和评测协议也不同。</p>
 
       <div class="toc">
         <strong>本页目录</strong>
         <ol>
-          <li><a href="#models">四个模型</a></li>
+          <li><a href="#models">模型与权重格式</a></li>
           <li><a href="#scores">分数，以及是谁测的</a></li>
+          <li><a href="#nemotron-1b">Nemotron-3.5-Rerank-1B：厂商自测结果</a></li>
           <li><a href="#usage">快速上手</a></li>
           <li><a href="#when">什么时候选 NVIDIA</a></li>
           <li><a href="#pros-cons">优缺点</a></li>
         </ol>
       </div>
 
-      <h2 id="models">四个模型</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="四个模型">
+      <h2 id="models">模型与权重格式</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="模型与权重格式">
         <table>
           <thead>
             <tr><th>模型</th><th>规模</th><th>输入</th><th>上下文</th><th>许可证</th></tr>
           </thead>
           <tbody>
+            <tr><td><code>nvidia/Nemotron-3.5-Rerank-1B-BF16</code></td><td>1.55B</td><td>文本、页面图片，或两者一起</td><td>32,768 token</td><td>OpenMDW-1.1</td></tr>
             <tr><td><code>nvidia/Nemotron-3.5-Rerank-8B-BF16</code></td><td>8.38B，基于 Ministral-3-8B</td><td>文本、页面图片，或两者一起</td><td>32,768 token</td><td>OpenMDW-1.1</td></tr>
             <tr><td><code>nvidia/llama-nemotron-rerank-vl-1b-v2</code></td><td>约 1.7B，基于 Llama 3.2 1B 加 SigLIP 2 视觉编码器</td><td>文本、页面图片，或两者一起</td><td>NIM 中 8,192 token</td><td>NVIDIA Open Model License</td></tr>
             <tr><td><code>nvidia/llama-nemotron-rerank-1b-v2</code></td><td>1B，基于 Llama 3.2 1B</td><td>文本，评测过 26 种语言</td><td>8,192 token</td><td>OpenMDW-1.1</td></tr>
@@ -103,7 +105,7 @@
           </tbody>
         </table>
       </div>
-      <p>四个都是交叉编码器，对每个查询–文档对输出一个原始 logit：越高越相关，但它不是概率。OpenMDW 许可证允许商用；视觉语言模型用的 NVIDIA Open Model License 也允许，另外还要遵守 Llama 3.2 许可证。500M 没有 Hugging Face 模型卡，只以 NIM 提供。NVIDIA 还通过 Baseten、DeepInfra、FriendliAI 和 OpenRouter 提供 8B；从 NIM 2.4 版起，它也有了 NIM 容器 <code>nemotron-rerank</code>。这个 NIM 默认把每个查询–段落对限制在 10,240 token，设置 <code>NIM_PIPELINE_MAX_SEQ_LEN</code> 才能用满模型的 32,768。三个 llama-nemotron 模型仍留在 NIM 2.3 版。</p>
+      <p>这些都是交叉编码器，对每个查询–文档对输出一个原始 logit：越高越相关，但它不是概率。OpenMDW 许可证允许商用；旧 llama-nemotron 视觉语言模型用的 NVIDIA Open Model License 也允许，另外还要遵守 Llama 3.2 许可证。500M 没有 Hugging Face 模型卡，只以 NIM 提供。NVIDIA 还通过 Baseten、DeepInfra、FriendliAI 和 OpenRouter 提供 8B；从 NIM 2.4 版起，它也有了 NIM 容器 <code>nemotron-rerank</code>。这个 NIM 默认把每个查询–段落对限制在 10,240 token，设置 <code>NIM_PIPELINE_MAX_SEQ_LEN</code> 才能用满模型的 32,768。三个 llama-nemotron 模型仍留在 NIM 2.3 版。</p>
 
       <h2 id="scores">分数，以及是谁测的</h2>
       <h3>Nemotron-3.5-Rerank-8B</h3>
@@ -141,6 +143,13 @@
       <h3>llama-nemotron-rerank-1b-v2</h3>
       <p>NVIDIA 只在自家的「向量召回 + 重排序」流程里报告这个模型，而且用的是 Recall@5 而不是 NDCG。对 llama-nemotron-embed-1b-v2 召回的候选重排后，NQ、HotpotQA、FiQA 和 TechQA 上的平均值从 68.60% 提到 73.64%。同一流程在 NVIDIA 抽样的多语言 MIRACL 上是 65.80%，在跨语言的 MLQA 上是 86.83%。这些都不能和 BEIR NDCG@10 比，所以<a href="/zh/models/">模型对比表</a>里不列。</p>
 
+      <h2 id="nemotron-1b">Nemotron-3.5-Rerank-1B：厂商自测结果</h2>
+      <p>1B 模型卡报告了 34 种语言的文本评测和 18 种语言的图片评测，包含中文。这表示评测覆盖范围，不保证每种支持语言的质量相同。输出是原始相关性 logit，不是概率。</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Nemotron-3.5-Rerank-1B：厂商自测结果"><table><thead><tr><th>模型</th><th>ViDoRe V3，页面图片</th><th>ViDoRe V3，文本</th><th>ViDoRe V3，图片 + 文本</th><th>MIRACL-VISION</th></tr></thead><tbody><tr><td>Nemotron-3.5-Rerank-1B-BF16</td><td>63.50</td><td>64.66</td><td>64.79</td><td>72.17</td></tr></tbody></table></div>
+      <p class="muted">NVIDIA 模型卡自测：nDCG@10，采用 0–100 刻度，对 Nemotron-3.5-Embed-1B-BF16 的前 50 个候选重排。1B 图片长边为 1,120 像素。ViDoRe V3 的各输入方式是不同结果；此处 MIRACL-VISION 使用图片输入。这些不是 BEIR 均分，也不能与不同候选池的结果直接比较。来源：<a href="https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16" rel="noopener noreferrer">1B 原始模型卡</a>。</p>
+      <p>新 1B 模型卡提供 Transformers、Sentence Transformers 推理及 vLLM 服务示例。示例使用 CUDA 和自定义模型代码，运行前请核对原始配置。本站未对它做延迟或显存测试。权重可用不代表已有托管 API 报价，也不能据此推断该新检查点支持 NIM。</p>
+      <p>NVIDIA 同时于 11 月 30 日发布 <a href="https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-NVFP4" rel="noopener noreferrer">Nemotron-3.5-Rerank-8B-NVFP4</a>：这是现有 8B BF16 模型的官方 compressed-tensors 量化版本，采用 OpenMDW-1.1。模型卡指定 Blackwell 硬件和 vLLM。它是权重格式选项，不另计为独立新模型，也不保证质量、显存或速度保持不变。</p>
+
       <h2 id="usage">快速上手</h2>
       <h3>用 sentence-transformers 跑 Nemotron-3.5-Rerank-8B</h3>
       <pre tabindex="0"><code>pip install "sentence-transformers[image]" "transformers==5.20.0"
@@ -168,7 +177,7 @@ rankings = model.rank(query, documents, batch_size=1)</code></pre>
 
       <h2 id="when">什么时候选 NVIDIA</h2>
       <ul>
-        <li><strong>适合：</strong>你要重排 PDF 页面、幻灯片或扫描件（可能还带着提取出的文本），并且需要可商用的许可证：有 GPU 就用 Nemotron-3.5-Rerank-8B，没有就用 llama-nemotron-rerank-vl-1b-v2。</li>
+        <li><strong>适合：</strong>需要可商用许可证，对 PDF 页面、幻灯片或扫描件重排。在自己的页面与 GPU 预算上比较新 Nemotron-3.5 1B 和较大的 8B；旧 llama-nemotron 视觉语言模型是另一款独立选项。</li>
         <li><strong>适合：</strong>你已经在用 NVIDIA NIM，想要一个能直接放进同一套部署的重排序模型。</li>
         <li><strong>适合：</strong>用小模型做多语言文本：1B 文本重排序模型评测过 26 种语言，支持 8,192 token。</li>
         <li><strong>可能不适合：</strong>只能用 CPU 部署，或者需要和 BEIR 分数对比。可以看看 <a href="/zh/models/bge-reranker">bge-reranker</a> 或 <a href="/zh/models/gte-reranker">GTE 重排序模型</a>。</li>
@@ -213,8 +222,9 @@ rankings = model.rank(query, documents, batch_size=1)</code></pre>
     </div><aside class="doc-aside" aria-label="本页目录"><div class="toc">
         <strong>本页目录</strong>
         <ol>
-          <li><a href="#models">四个模型</a></li>
+          <li><a href="#models">模型与权重格式</a></li>
           <li><a href="#scores">分数，以及是谁测的</a></li>
+          <li><a href="#nemotron-1b">Nemotron-3.5-Rerank-1B：厂商自测结果</a></li>
           <li><a href="#usage">快速上手</a></li>
           <li><a href="#when">什么时候选 NVIDIA</a></li>
           <li><a href="#pros-cons">优缺点</a></li>

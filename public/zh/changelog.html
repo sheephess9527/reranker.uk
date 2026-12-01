@@ -78,6 +78,10 @@
 
     <section class="section container narrow">
       <article class="changelog-entry">
+        <h2 id="2026-12-01-nemotron-1b">2026 年 12 月 1 日 —— 收录 Nemotron-3.5 1B 与官方 8B 量化说明</h2>
+        <p>将 <a href="/zh/models/nvidia-rerank#nemotron-1b">Nemotron-3.5-Rerank-1B</a> 收录到模型对比与 NVIDIA 指南，参数量、上下文、语言覆盖及不同输入方式的 ViDoRe/MIRACL-VISION 结果均有来源。补充官方 8B NVFP4 权重格式和部署限制。中英文及厂商动态同步；不推断延迟、API 报价或 BEIR 分数。</p>
+      </article>
+      <article class="changelog-entry">
         <h2 id="2026-11-29-breadbowl">2026 年 11 月 29 日 —— 架构选型增加 BreadBowl 研究方案</h2>
         <p>在架构指南中将 <a href="/zh/guides/late-interaction-rerank#breadbowl">BreadBowl-Embed v1.3</a> 放到 ColBERT 旁，并在对比与场景选型指南增加入口。它适合可重建索引的英文语料研究；重排阶段耗时、端到端耗时和 int4 向量存储分开说明，附原始来源及工具库、训练数据与评测限制。既有模型表的分数和延迟列未改。</p>
       </article>
@@ -118,11 +122,11 @@
         <h2 id="2026-11-16-ettin-catchup">2026 年 11 月 16 日 —— 补录小型英文 CPU 重排序模型</h2>
         <p><a href="/zh/models/#ettin-reranker-17m-v1">ettin-reranker-17m-v1</a> 已加入模型对比表和<a href="/zh/guides/self-host-reranker#ettin">自建指南</a>。这是补上历史遗漏，不是新发布：官方公告发表于 2026 年 5 月。参数规模与输入上限均有来源，没有从 NanoBEIR 推算完整 BEIR 分数；hs-rerank-1 的描述也从最小 CPU 模型改为紧凑的多语言选择。</p>
       </article>
-      <article class="changelog-entry">
+<details class="changelog-month"><summary>2026 年 11 月更早的更新（13 条）</summary><article class="changelog-entry">
         <h2 id="2026-11-16-quantized-link">2026 年 11 月 16 日 —— 选择 reranker 时也能规划生成模型显存</h2>
         <p>网站页脚新增 quantized.uk 显存计算器入口，用于规划 RAG 中生成模型的显存。中文页链接至中文计算器；reranker 的激活内存仍需单独核实。</p>
       </article>
-<details class="changelog-month"><summary>2026 年 11 月更早的更新（12 条）</summary><article class="changelog-entry">
+<article class="changelog-entry">
         <h2 id="2026-11-14-search-recovery">2026 年 11 月 14 日 —— 搜索失败可重试，手机菜单支持键盘操作</h2>
         <p>搜索现在会区分加载失败与没有匹配结果，修改搜索词或重新打开面板即可重试。手机菜单支持按 Escape 关闭，点击菜单外部或将键盘焦点移出菜单也会关闭；打开搜索时同样会收起菜单。</p>
       </article>
@@ -651,6 +655,7 @@
           <li>部署于 Cloudflare Workers（静态资源）</li>
         </ul>
       </article></details>
+
 
 
 

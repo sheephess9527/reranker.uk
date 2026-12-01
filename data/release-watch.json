@@ -56,7 +56,9 @@
     "Asteromorph/AsteroRank-Lepton",
     "airun-ai/GlanceRAG-MiMo-9B-Reranker",
     "cross-encoder/ettin-reranker-17m-v1",
-    "Horizon-Labs/multilingual-reranker-small"
+    "Horizon-Labs/multilingual-reranker-small",
+    "nvidia/Nemotron-3.5-Rerank-1B-BF16",
+    "nvidia/Nemotron-3.5-Rerank-8B-NVFP4"
   ],
   "pages": [
     {
