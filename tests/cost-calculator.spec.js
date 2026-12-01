@@ -10,7 +10,7 @@ import { test, expect } from "@playwright/test";
 const rows = (page, id) =>
   page.$$eval(`#${id} tr`, (trs) => trs.map((tr) => [...tr.cells].map((c) => c.innerText.trim())));
 
-test("every vendor is priced, in the right table", async ({ page }) => {
+test("each vendor shows a price or an explicit coverage limitation", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/rerank-cost-calculator");
@@ -29,14 +29,14 @@ test("every vendor is priced, in the right table", async ({ page }) => {
       "Voyage rerank-3-lite",
       "ZeroEntropy zerank-2 (API closed)",
       "Amazon Bedrock, Amazon Rerank 1.0",
-      "Pinecone bge-reranker-v2-m3 / pinecone-rerank-v0 (deprecated)",
+      "Pinecone bge-reranker-v2-m3",
       "Contextual AI Rerank v2",
       "Contextual AI Rerank v2-mini",
     ].sort()
   );
   expect(cny).toHaveLength(3);
-  for (const r of usd) expect(r[3]).toMatch(/^\$[\d,.]+$/);
-  for (const r of cny) expect(r[3]).toMatch(/^¥[\d,.]+$/);
+  for (const r of usd) expect(r[3]).toMatch(/^(?:\$[\d,.]+|—)$/);
+  for (const r of cny) expect(r[3]).toMatch(/^(?:¥[\d,.]+|—)$/);
   await expect(page.locator("#calc-note-cny")).toContainText("Cheapest paid option");
   expect(errors).toEqual([]);
 });
@@ -64,7 +64,7 @@ for (const locale of [
     const winner = usd.filter({ has: page.getByText(locale.badge, { exact: true }) });
 
     await expect(historical).toHaveCount(3);
-    await expect(historical.filter({ hasText: "ZeroEntropy" }).locator("td").last()).toHaveText("$26.88");
+    await expect(historical.filter({ hasText: "ZeroEntropy" }).locator("td").last()).toHaveText("—");
     await expect(winner).toHaveCount(1);
     await expect(winner).not.toContainText(locale.historical);
     await expect(usd.first().locator(".pill")).toHaveText(locale.badge);
@@ -167,7 +167,7 @@ test("long passages warn about qwen3-rerank's 4,000-token limit", async ({ page 
   await page.goto("/rerank-cost-calculator");
   await expect(page.locator("#calc-note-cny")).not.toContainText("4,000");
   await page.fill("#calc-passage", "4500");
-  await expect(page.locator("#calc-note-cny")).toContainText("4,000");
+  await expect(page.locator("#calc-rows-cny")).toContainText("qwen3.7 only");
 });
 
 test("the Chinese page names the options in Chinese", async ({ page }) => {
@@ -213,7 +213,7 @@ for (const prefix of ["", "/zh"]) {
     await expect(total).toContainText("—");
     await page.locator("#host-currency").selectOption("CNY");
     await expect(page.locator("#host-rows")).not.toContainText("Voyage");
-    await expect(page.locator("#host-rows")).toContainText(/free API|免费 API/);
+    await expect(page.locator("#host-rows")).toContainText(/Unverified|待核实/);
     await page.locator("#host-mode").selectOption("buy");
     await page.locator("#host-years").fill("0");
     await expect(page.locator("#host-rows tr")).toHaveCount(0);
@@ -249,3 +249,46 @@ test("stored vectors, complete index and incremental rebuild budget", async ({ p
   await page.locator("#host-arch").selectOption("none");
   await expect(page.locator("#host-total")).toContainText("62.09");
 });
+
+for (const prefix of ["", "/zh"]) {
+  test(`coverage in all comparison views on ${prefix || "/"}`, async ({ page }) => {
+    await page.goto(prefix + "/rerank-cost-calculator");
+    async function workload(n, d, q) {
+      for (const [id, value] of [["topk", n], ["passage", d], ["query-tokens", q]]) {
+        await page.locator("#calc-" + id).fill(String(value));
+      }
+    }
+    const row = (name) => page.locator("#calc-rows tr, #calc-rows-cny tr").filter({ hasText: name }).first();
+    await workload(100, 2000, 15);
+    for (const [name, state] of [["Jina", "truncate"], ["Google", "unknown"], ["Pinecone", "reject"]]) {
+      await expect(row(name)).toHaveAttribute("data-state", state);
+      await expect(row(name).locator("td").last()).toHaveText("—");
+      const reason = (await row(name).locator("td").nth(1).innerText()).split("\n").pop();
+      await expect(page.locator("#host-rows tr").filter({ hasText: name })).toContainText(reason);
+    }
+    await expect(page.locator("#host-rows tr").filter({ hasText: "Voyage rerank-3-lite" })).toContainText("15,408");
+    await expect(row("Voyage rerank-3-lite").locator("td").last()).toHaveText("$403.00");
+    await expect(page.locator("#calc-note")).not.toContainText(/Jina|Google|Pinecone/);
+    await expect(row(/qwen3-rerank.*(international|国际)/)).toHaveAttribute("data-state", "batch");
+    for (const [name, n, d, q, state] of [
+      ["Jina", 16, 8191, 16, "full"], ["Jina", 16, 8191, 17, "truncate"],
+      ["Jina", 1, 8192, 1, "full"], ["Jina", 1, 8193, 1, "truncate"],
+      ["Google", 200, 1024, 15, "full"], ["Google", 201, 1024, 15, "batch"],
+      ["Google", 1, 1025, 15, "unknown"], ["Pinecone", 1, 1023, 1, "full"],
+      ["Pinecone", 1, 1024, 1, "reject"], ["Voyage", 1000, 599, 1, "full"],
+      ["Voyage", 1000, 600, 1, "batch"], ["Voyage", 1001, 10, 1, "batch"],
+      ["Voyage", 1, 24000, 8000, "full"], ["Voyage", 1, 24000, 8001, "truncate"],
+      ["Cohere Rerank 5", 1, 4096, 1, "full"], ["Cohere Rerank 5", 10001, 10, 1, "batch"],
+      ["Cohere Rerank 5", 1, 4097, 1, "truncate"], ["Amazon", 1, 511, 1, "full"], ["Amazon", 1, 512, 1, "unknown"],
+      [/qwen3-rerank.*(international|国际)/, 1, 4001, 15, "reject"],
+      [/qwen3.7.*(Beijing|北京)/, 1, 30001, 15, "reject"],
+    ]) {
+      await workload(n, d, q);
+      await expect(row(name)).toHaveAttribute("data-state", state);
+    }
+    await workload(1, 140000, 9000);
+    await expect(page.locator("#calc-note")).toContainText(/No comparable|暂无可比/);
+    await expect(page.locator("#calc-note-cny")).toContainText(/No comparable|暂无可比/);
+    await expect(page.locator("#calc-rows .pill, #calc-rows-cny .pill")).toHaveCount(0);
+  });
+}

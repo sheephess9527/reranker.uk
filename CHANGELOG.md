@@ -3,6 +3,24 @@
 Repository and tooling changes. Site-facing data updates live on the public
 changelog page (src/pages/changelog.html).
 
+## 2026-12-01
+
+- Cost calculator: both languages use one per-query feasibility assessment for monthly quotes, cheapest badges, paid CNY recommendations and self-host break-even. Client batches have a separate price when the billing rule is known. A missing quote is never zero. Self-host equipment, electricity, indexing, rebuilding and capacity formulas are unchanged.
+- Calculations assume equally long passages with the supplied token estimates. A production corpus needs its actual token-length distribution. The comparison uses default truncation settings and a single ranking of all candidates. Separate calls can require merging scores. No live API or quality measurements.
+
+| Endpoint checked | Workload and billing basis |
+| --- | --- |
+| [Jina v3.5](https://jina.ai/reranker/) | 131,072 shared tokens, automatic truncation, no separate document-count cap. [Model-specific request schema](https://github.com/jina-ai/meta-prompt/blob/main/api-docs/api.md) sets 8,192 tokens per document for v3.5. Count the query once. Never merge split lists into a purported full-list quote. |
+| [Google standalone Ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) | Version 004 processes long records in segments. The final truncation cutoff is unspecified. The [RPC](https://docs.cloud.google.com/python/docs/reference/discoveryengine/latest/google.cloud.discoveryengine_v1.types.RankRequest) accepts 200 records, [list pricing](https://cloud.google.com/generative-ai-app-builder/pricing) counts each started 100. Long queries above the documented record window are conservatively marked unverified. |
+| [Voyage 3 and 3-lite](https://docs.voyageai.com/docs/reranker) | 8,000 query, 32,000 per pair, 1,000 candidates, 600,000 pair tokens per call. Truncation defaults on. Token billing repeats the query for each candidate. |
+| [Cohere 5 and 4](https://docs.cohere.com/v2/docs/reranking-best-practices) | v5 defaults to 4,096 tokens per document and accepts 10,000 documents. Query lengths beyond the 2,048 guidance are unverified. The calculator estimates token charges using its existing repeated-query assumption. v4 default one processing chunk, 32,764 usable pair tokens, up to 16,384 query tokens. Its historical 500-token billing chunks and 100-chunk search units are distinct from processing chunks. |
+| [Alibaba Singapore](https://www.alibabacloud.com/help/en/model-studio/text-rerank-api) and [Beijing](https://help.aliyun.com/zh/model-studio/text-rerank-api) | 500 candidates. Qwen3 has a 4,000 per-item limit and a 120,000 repeated-query token budget. Beijing's 3.7 supports 30,000 per item, while its generic query parameter says 4,000; larger queries remain unverified. Its 120,000 request target is recommended. Preserve model identity when only 3.7 fits. |
+| [Bedrock Amazon Rerank](https://aws.amazon.com/bedrock/pricing/) | 100 billable chunks per search unit. The reranking pricing note counts 512 tokens including the query. [Rerank API](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Rerank.html) accepts 1,000 sources. With multiple chunks per document, actual chunk counts determine the bill; suppress a quote based only on the number of source documents. |
+| [Pinecone BGE](https://docs.pinecone.io/models/bge-reranker-v2-m3) | 100 candidates per request, 1,024 tokens per pair. NONE rejects oversize pairs by default; END truncates them. Current BGE applicability is separate from deprecated v0, which [most projects cannot access](https://sdk.pinecone.io/python/reference/pinecone.html). |
+| [SiliconFlow BGE, both tiers](https://docs.siliconflow.cn/docs/api/rerank-post) | Takes the highest chunk score; default maximum 1,024 chunks per document, optional 0–80 token overlap. The checked endpoint does not establish the complete text coverage and request budget needed for a comparable price. |
+| [Contextual v2 and mini](https://docs.contextual.ai/api-reference/rerank/rerank) | Hosted request schema lists both models and requires at least one document. Per-item, total and truncation limits insufficiently specified. Do not substitute open-weight limits. |
+| ZeroEntropy | Hosted endpoint closed according to the archived source record in data/models.json. No current workload quote. |
+
 ## 2026-11-27
 
 - Full site visual & layout redesign: replaced pitch-black + indigo gradient tokens with **B4-3 Fog-White Royal Deep Sapphire (`#f5f7fa` / `#1e40af`)** light theme and **B1 GitHub Dark Dimmed (`#1c2128` / `#22272e` / `#58a6ff`)** night theme, plus `#theme-auto` in the header to clear stored overrides and follow `prefers-color-scheme`.

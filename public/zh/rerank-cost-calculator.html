@@ -108,6 +108,7 @@
       <h2 id="results">每月成本</h2>
       <p>历史报价列在美元表的底部，仅供参考。最低成本估算只采用当前公开报价。</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="按上面填写的用量，估算各厂商每月的重排序费用">
+        <p data-i18n="api.coverage">按各篇等长、所填 token 数估算。客户端分批的价格对应各批分别排序。最低价和盈亏平衡只比较单请求可覆盖全文的方案。横线表示缺少可用报价。</p>
         <table id="calc-table" data-contextual-v2-per-m="0.05" data-contextual-mini-per-m="0.02" data-zeroentropy-per-m="0.025" data-bedrock-amazon-per-k-queries="1.00" data-bedrock-docs-per-query="100" data-pinecone-per-k-requests="2" data-pinecone-docs-per-request="100" data-docs-per-search="100" data-chunk-tokens="500" data-cohere5-pro-per-m="0.05" data-cohere5-fast-per-m="0.02" data-cohere-pro-per-search="0.0025" data-cohere-fast-per-search="0.002" data-voyage-per-m="0.05" data-voyage-lite-per-m="0.02" data-jina-per-m="0.05" data-google-per-k-queries="1.00" data-alibaba-intl-per-m="0.1" data-alibaba-cn-per-m="0.5" data-siliconflow-pro-per-m="0.07">
           <caption class="sr-only">按上面填写的用量，估算各厂商每月的重排序费用</caption>
           <thead>
@@ -205,12 +206,12 @@
         <li><strong>Cohere Rerank 4</strong> —— 每次检索 $0.0025（Pro）和 $0.002（Fast）。一次检索 = 一个 query 加最多 100 篇文档；按 Cohere 价格 FAQ，文档连同 query 超过 500 token 就会被拆分，每一块算一篇文档。这是 Cohere 最后公布的价格（每千次检索 $2.50 和 $2）：2026 年 10 月 21 日公布 Rerank 5 价格时，它的<a href="https://cohere.com/pricing" rel="noopener noreferrer">价格页</a>不再列出 Rerank 4，不过 Rerank 4 仍在提供服务。</li>
         <li><strong>Voyage rerank-3</strong> —— 每百万 token $0.05，<code>rerank-3-lite</code> 为 $0.02。计费 token = query 按每篇文档各算一次，再加上你发送的全部文档 token —— 所以 50 个候选意味着 query 被计费 50 次。旧版 <code>rerank-2.5</code> 及其 <code>-lite</code> 的单价相同。这里没有计入免费 token 和 Batch API 折扣 —— 哪些模型适用，见 <a href="/zh/models/voyage-rerank">Voyage 专页</a>。</li>
         <li><strong>Jina Reranker v3.5</strong> —— 每 100 万 token $0.05，取自 Jina 的模型发现接口（<a href="https://api.jina.ai/v1/models" rel="noopener noreferrer">api.jina.ai/v1/models</a>），它把 <code>jina-ai/jina-reranker-v3.5</code> 的单价按「每个 token」列出；jina.ai 自己的页面不写数字，只卖预付的 token 包。Jina 对 Reranker API 用量口径的说明是「输入请求里的 token 数」，而 v3.5 把 query 和全部候选放进同一个上下文窗口，所以本页按每次请求只算一遍 query，而不是每篇文档算一遍。新 key 附赠的试用 token 未计入。</li>
-        <li><strong>Google Vertex AI 排序</strong> —— 每 1,000 次查询 $1.00；一次查询最多 100 篇文档，每多 100 篇算一次查询（<a href="https://cloud.google.com/generative-ai-app-builder/pricing" rel="noopener noreferrer">Google 价格页</a>）。段落长短不影响价格，但模型每条记录只读 1,024 token。</li>
+        <li><strong>Google Vertex AI 排序</strong> —— 每 1,000 次查询 $1.00；每个计费查询单位覆盖 100 篇文档，每多 100 篇算一次查询（<a href="https://cloud.google.com/generative-ai-app-builder/pricing" rel="noopener noreferrer">Google 价格页</a>）。004 版本对超过 1,024 token 的记录进行分段，极长时可能截断。每请求最多 200 条记录。</li>
         <li><strong>阿里云百炼</strong> —— qwen3-rerank 国际版每百万输入 token $0.1，北京地域 ¥0.5，qwen3.7-text-rerank 在北京地域同价（<a href="https://help.aliyun.com/zh/model-studio/model-pricing" rel="noopener noreferrer">价格页</a>）。阿里云按输入 token 计费，单次请求上限按 query token × 文档数 + 文档 token 总和计算，所以本页和 Voyage 用同一种方式数 token。qwen3-rerank 遇到单篇超过 4,000 token 的文档会直接报错，不会截断。</li>
         <li><strong>硅基流动</strong> —— 价格页上 bge-reranker-v2-m3 免费，Pro 版每百万 token ¥0.07（<a href="https://siliconflow.cn/pricing" rel="noopener noreferrer">价格页</a>）。硅基流动没有说明重排序怎么数 token，本页假定与阿里云、Voyage 的算法相同。它同时提供的 Qwen3-Reranker 在价格页上没有标价。</li>
         <li><strong>ZeroEntropy zerank-2</strong> —— 每 100 万 token $0.025，这是它最后一次公布的价格。ZeroEntropy 并入 Notion 后已于 2026 年 9 月 4 日关停 API，这个价格已经买不到；这一行保留在表里，是为了不悄悄改掉对比。想自托管同一个模型，权重在 <a href="https://huggingface.co/zeroentropy/zerank-2-reranker" rel="noopener noreferrer">Hugging Face</a> 上，Apache 2.0。</li>
         <li><strong>Contextual AI Rerank API</strong> —— v2 每 100 万 token $0.05，v2-mini $0.02（<a href="https://contextual.ai/pricing" rel="noopener noreferrer">Contextual 价格</a>）。和 ZeroEntropy 一样按每个文档都算一遍查询来计；Contextual 没有说明他们怎么计。</li>
-        <li><strong>Amazon Bedrock：Amazon Rerank 1.0</strong> —— 每 1,000 次查询 $1.00；一次查询最多 100 个文档，超出部分算作新的查询（<a href="https://aws.amazon.com/bedrock/pricing/" rel="noopener noreferrer">Bedrock 价格</a>）。Bedrock 上的 Cohere Rerank 3.5 没有计入：同一页面一边说每个文档最多 500 token，一边说超过 512 token 才拆分，两个数字对不上。</li>
+        <li><strong>Amazon Bedrock：Amazon Rerank 1.0</strong> —— 每 1,000 次查询 $1.00；每 100 个计费块算一个查询单位，每块最多 512 token（含查询）（<a href="https://aws.amazon.com/bedrock/pricing/" rel="noopener noreferrer">Bedrock 价格</a>）。Bedrock 上的 Cohere Rerank 3.5 没有计入：同一页面一边说每个文档最多 500 token，一边说超过 512 token 才拆分，两个数字对不上。</li>
         <li><strong>Pinecone</strong> —— 付费套餐里 bge-reranker-v2-m3 和已弃用的 pinecone-rerank-v0 都是每 1,000 次请求 $2；一次请求最多 100 个文档，更多就要多发请求（<a href="https://www.pinecone.io/pricing/" rel="noopener noreferrer">Pinecone 价格</a>）。没有计入套餐自带的免费请求；cohere-rerank-4-fast 没有计入，因为 Pinecone 没说明它计费用的“rerank 单位”是什么。</li>
         <li><strong>Cohere Rerank 5</strong> —— 每 100 万 token $0.05（Pro）和 $0.02（Fast），取自 <a href="https://cohere.com/pricing" rel="noopener noreferrer">cohere.com/pricing</a>。Cohere 没有说明一次重排请求的 token 怎么计；本页按 Voyage 的方式算，即每个文档都把查询算一遍。</li>
         <li>token 数为近似值 —— 各家分词方式不同，本页是用你填的平均值相乘，而非对真实文本做分词。</li>
@@ -303,7 +304,7 @@
   </footer>
   <script src="/assets/js/main.js?v=bb0fb3d788"></script>
   <script defer src="/assets/js/zh-hant.js?v=4fb432b07a"></script>
-  <script src="/assets/js/cost-calculator.js?v=68d45095e1"></script>
+  <script src="/assets/js/cost-calculator.js?v=2bab14faa2"></script>
   <script src="/assets/js/i18n.js?v=f86a509aa2"></script>
 </body>
 </html>
