@@ -28,6 +28,10 @@ window.I18N_PAGE = {
     "models.tableCaption": "重排序模型对比：架构、类型、适用场景、支持语言、延迟、价格与评测证据",
   },
   zh: {
+    "Released 30 Nov 2026: {{fact:nemotron-3.5-rerank-1b.params}}, text, page images or both; {{fact:nemotron-3.5-rerank-1b.context_tokens}} tokens, OpenMDW-1.1": "发布于 2026 年 11 月 30 日：{{fact:nemotron-3.5-rerank-1b.params}}，文本、页面图片或两者组合；{{fact:nemotron-3.5-rerank-1b.context_tokens}} token，OpenMDW-1.1",
+    "{{fact:nemotron-3.5-rerank-1b.text_languages}} text / {{fact:nemotron-3.5-rerank-1b.image_languages}} image languages evaluated": "文本评测 {{fact:nemotron-3.5-rerank-1b.text_languages}} 种 / 图片评测 {{fact:nemotron-3.5-rerank-1b.image_languages}} 种语言",
+    "NVIDIA report ViDoRe V3 and MIRACL-VISION, not BEIR. See the model page for input modes and the candidate protocol.": "NVIDIA 公布的是 ViDoRe V3 与 MIRACL-VISION，不是 BEIR。输入方式和候选协议见模型详情页。",
+
   "<a href=\"/guides/self-host-reranker.html#horizon-small\">Horizon-Labs small</a>":
     "<a href=\"/guides/self-host-reranker.html#horizon-small\">Horizon-Labs small</a>",
   "{{fact:horizon-multilingual-reranker-small.params}} mmBERT-small distilled from Qwen3-Reranker-4B; trained on {{fact:horizon-multilingual-reranker-small.trained_pair_tokens}}-token pairs, with CPU and ONNX options. Publisher MIRACL dev results are in-domain, not full BEIR.":

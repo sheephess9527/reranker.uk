@@ -2993,5 +2993,91 @@
       "source_revision": "e66d7b7301960a893acc24a51fdc96d7192d26fb",
       "check_pattern": "a query takes {value} ms end to end"
     }
+  },
+  "nemotron-3.5-rerank-1b": {
+    "params": {
+      "value": "1.55B",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "Number of Model Parameters:\\*\\* {value}"
+    },
+    "context_tokens": {
+      "value": "32,768",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "The maximum context length is {value} tokens"
+    },
+    "text_languages": {
+      "value": 34,
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "For text retrieval, the model was evaluated across {value} languages"
+    },
+    "image_languages": {
+      "value": 18,
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "For image retrieval, it was evaluated across {value} languages"
+    },
+    "candidate_k": {
+      "value": 50,
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "Both models reranked the top {value} candidates retrieved by"
+    },
+    "image_edge": {
+      "value": "1,120",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "default image `longest_edge` set to {value} pixels"
+    },
+    "vidore_v3_image": {
+      "value": "63.50",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "Nemotron-3\\.5-Rerank-1B-BF16 {value} [\\d.]+ [\\d.]+ [\\d.]+",
+      "note": "Publisher nDCG@10 (0–100); top 50 Nemotron-3.5-Embed-1B-BF16 candidates, longest image edge 1,120 pixels. ViDoRe V3 image/text/image+text are separate; MIRACL-VISION image input. Not BEIR."
+    },
+    "vidore_v3_text": {
+      "value": "64.66",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "Nemotron-3\\.5-Rerank-1B-BF16 [\\d.]+ {value} [\\d.]+ [\\d.]+",
+      "note": "Publisher nDCG@10 (0–100); top 50 Nemotron-3.5-Embed-1B-BF16 candidates, longest image edge 1,120 pixels. ViDoRe V3 image/text/image+text are separate; MIRACL-VISION image input. Not BEIR."
+    },
+    "vidore_v3_image_text": {
+      "value": "64.79",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "Nemotron-3\\.5-Rerank-1B-BF16 [\\d.]+ [\\d.]+ {value} [\\d.]+",
+      "note": "Publisher nDCG@10 (0–100); top 50 Nemotron-3.5-Embed-1B-BF16 candidates, longest image edge 1,120 pixels. ViDoRe V3 image/text/image+text are separate; MIRACL-VISION image input. Not BEIR."
+    },
+    "miracl_vision": {
+      "value": "72.17",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "check_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16/raw/main/README.md",
+      "source_revision": "3beced21c39e9b7749480654af0a73fa9b343d4d",
+      "verified_on": "2026-12-01",
+      "check_pattern": "Nemotron-3\\.5-Rerank-1B-BF16 [\\d.]+ [\\d.]+ [\\d.]+ {value}",
+      "note": "Publisher nDCG@10 (0–100); top 50 Nemotron-3.5-Embed-1B-BF16 candidates, longest image edge 1,120 pixels. ViDoRe V3 image/text/image+text are separate; MIRACL-VISION image input. Not BEIR."
+    }
   }
 }

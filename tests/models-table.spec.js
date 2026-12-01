@@ -54,7 +54,7 @@ for (const [path, lang] of [["/models/", "en"], ["/zh/models/", "zh"]]) {
     const total = (await visible(page)).length;
     expect(total).toBeGreaterThan(30);
 
-    // Text + images: the five rows that also take page images or video.
+    // Text + images: the six rows that also take page images or video.
     await page.selectOption("#models-input-filter", "multimodal");
     const multimodal = await visible(page);
     expect(multimodal.sort()).toEqual(
@@ -63,6 +63,7 @@ for (const [path, lang] of [["/models/", "en"], ["/zh/models/", "zh"]]) {
         "lighton-rerank",
         "llama-nemotron-rerank-vl-1b-v2",
         "nemotron-3.5-rerank-8b",
+        "nemotron-3.5-rerank-1b",
         "qwen3-vl-reranker",
       ].sort()
     );
@@ -94,7 +95,7 @@ for (const [path, lang] of [["/models/", "en"], ["/zh/models/", "zh"]]) {
     // The two filters combine rather than override each other.
     await page.selectOption("#models-input-filter", "multimodal");
     expect((await visible(page)).sort()).toEqual(
-      ["lighton-rerank", "llama-nemotron-rerank-vl-1b-v2", "nemotron-3.5-rerank-8b", "qwen3-vl-reranker"].sort()
+      ["lighton-rerank", "llama-nemotron-rerank-vl-1b-v2", "nemotron-3.5-rerank-1b", "nemotron-3.5-rerank-8b", "qwen3-vl-reranker"].sort()
     );
   });
 }
@@ -136,7 +137,7 @@ for (const [path, lang] of [["/models/", "en"], ["/zh/models/", "zh"]]) {
     const task = page.locator("#models-task-filter");
     const language = page.locator("#models-language-filter");
     const count = page.locator("#models-count");
-    expect(await visible(page)).toHaveLength(39);
+    expect(await visible(page)).toHaveLength(40);
     await expect(task).toHaveAccessibleName(lang === "zh" ? "基准任务" : "Benchmark task");
     await expect(language).toHaveAccessibleName(lang === "zh" ? "评测语言" : "Evaluation language");
     await task.selectOption("mteb-r");
@@ -176,7 +177,7 @@ for (const [path, lang] of [["/models/", "en"], ["/zh/models/", "zh"]]) {
     await page.selectOption("#models-license-filter", "noncommercial");
     expect(await visible(page)).toEqual([]);
     await page.locator("#models-clear-filters").click();
-    expect(await visible(page)).toHaveLength(39);
+    expect(await visible(page)).toHaveLength(40);
     await task.selectOption("cmteb-rerank");
     await expect(page.locator("#models-benchmark-help a")).toHaveAttribute(
       "href", lang === "zh" ? "/zh/models/bge-reranker#cmteb-directions" : "/models/bge-reranker#cmteb-directions",
@@ -236,7 +237,24 @@ for (const locale of ["", "/zh"]) {
     await page.selectOption("#models-task-filter", "beir");
     expect(await visible(page)).toEqual([]);
     await page.locator("#models-clear-filters").click();
-    expect(await visible(page)).toHaveLength(39);
+    expect(await visible(page)).toHaveLength(40);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+for (const locale of ["", "/zh"]) {
+  test(`new Nemotron 3.5 1B stays distinct from the old text-only 1B (${locale || "en"})`, async ({ page }) => {
+    await page.goto(locale + "/models/");
+    await page.locator("#models-filter").fill("nemotron");
+    await page.selectOption("#models-input-filter", "multimodal");
+    const row = page.locator('[data-name="nemotron-3.5-rerank-1b"]');
+    await expect(row).toBeVisible();
+    await expect(row).toContainText("1.55B");
+    await expect(row).toContainText("32,768");
+    await expect(page.locator('[data-name="llama-nemotron-rerank-1b-v2"]')).toBeHidden();
+    await row.locator("th a").click();
+    await expect(page).toHaveURL(new RegExp(locale + "/models/nvidia-rerank#nemotron-1b$"));
+    await expect(page.locator("#nemotron-1b + p + .table-wrap")).toContainText("63.50");
+    await expect(page.locator("#nemotron-1b + p + .table-wrap")).toContainText("72.17");
   });
 }

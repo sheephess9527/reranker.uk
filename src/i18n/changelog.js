@@ -1,4 +1,7 @@
 window.I18N_PAGE = { zh: {
+  "1 Dec 2026 — Add Nemotron-3.5 1B and document official 8B quantization": "2026 年 12 月 1 日 —— 收录 Nemotron-3.5 1B 与官方 8B 量化说明",
+  "Added <a href=\"/models/nvidia-rerank.html#nemotron-1b\">Nemotron-3.5-Rerank-1B</a> to the model comparison and NVIDIA guide, with sourced size, context, language coverage and separate ViDoRe/MIRACL-VISION input results. Documented the official 8B NVFP4 weight format and deployment limits. English, Chinese and vendor news are synchronized; no latency, API rate or BEIR score is inferred.": "将 <a href=\"/models/nvidia-rerank.html#nemotron-1b\">Nemotron-3.5-Rerank-1B</a> 收录到模型对比与 NVIDIA 指南，参数量、上下文、语言覆盖及不同输入方式的 ViDoRe/MIRACL-VISION 结果均有来源。补充官方 8B NVFP4 权重格式和部署限制。中英文及厂商动态同步；不推断延迟、API 报价或 BEIR 分数。",
+
   "29 Nov 2026 — BreadBowl research option in architecture selection": "2026 年 11 月 29 日 —— 架构选型增加 BreadBowl 研究方案",
   "Added <a href=\"/guides/late-interaction-rerank.html#breadbowl\">BreadBowl-Embed v1.3</a> beside ColBERT in the architecture guide, with entry points in the comparison and scenario guides. It is a research option for English corpora that can be re-indexed. Rerank-only timing, end-to-end timing and int4 vector storage are kept separate, with original sources and toolkit, training-data and evaluation limits. Existing model-table scores and latency columns are unchanged.": "在架构指南中将 <a href=\"/guides/late-interaction-rerank.html#breadbowl\">BreadBowl-Embed v1.3</a> 放到 ColBERT 旁，并在对比与场景选型指南增加入口。它适合可重建索引的英文语料研究；重排阶段耗时、端到端耗时和 int4 向量存储分开说明，附原始来源及工具库、训练数据与评测限制。既有模型表的分数和延迟列未改。",
 
