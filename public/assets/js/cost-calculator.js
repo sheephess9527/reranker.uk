@@ -104,8 +104,8 @@
       id: "google",
       nameEn: "Google Vertex AI ranking",
       nameZh: "Google Vertex AI 排序",
-      unitEn: "per query (≤100 docs)",
-      unitZh: "按查询（每次 ≤100 篇）",
+      unitEn: "per billing unit",
+      unitZh: "按计费单位",
       href: "/models/#vertex-ai-ranking",
       price: fact("googlePerKQueries"),
       cost: (w, o) => (googleQueries(w) / 1000) * o.price,
@@ -160,8 +160,8 @@
       id: "bedrock-amazon",
       nameEn: "Amazon Bedrock, Amazon Rerank 1.0",
       nameZh: "Amazon Bedrock：Amazon Rerank 1.0",
-      unitEn: "per query (≤100 docs)",
-      unitZh: "按查询（每次 ≤100 篇）",
+      unitEn: "per billing unit",
+      unitZh: "按计费单位",
       href: "/models/#amazon-bedrock",
       price: fact("bedrockAmazonPerKQueries"),
       cost: (w, o) => (perHundred(w, fact("bedrockDocsPerQuery")) / 1000) * o.price,
@@ -169,8 +169,8 @@
     },
     {
       id: "pinecone",
-      nameEn: "Pinecone bge-reranker-v2-m3 / pinecone-rerank-v0 (deprecated)",
-      nameZh: "Pinecone：bge-reranker-v2-m3 / pinecone-rerank-v0（已弃用）",
+      nameEn: "Pinecone bge-reranker-v2-m3",
+      nameZh: "Pinecone：bge-reranker-v2-m3",
       unitEn: "per request (≤100 docs)",
       unitZh: "按请求（每次 ≤100 篇）",
       href: "/guides/rerank-vector-database#pinecone",
@@ -306,23 +306,94 @@
   const esc = (s) =>
     String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  /** Sorts current rates first and returns the cheapest current estimate. */
-  function fillTable(tbody, options, w, fmt) {
-    const priced = options.map((o) => ({ o, cost: o.cost(w, o) })).sort((a, b) =>
-      Number(!!a.o.historical) - Number(!!b.o.historical) || a.cost - b.cost
-    );
-    const cheapest = priced.find(({ o }) => !o.historical);
+  // Limits apply to one logical query. Passage/query lengths are estimates
+  // for equally long inputs, not measurements of the longest actual passage.
+  function assess(o, w) {
+    const { queryTokens: q, passageTokens: d, topk: n } = w;
+    const pair = q + d;
+    const full = L("Full input", "完整输入");
+    const result = (state, label, priced = false) => ({ state, label, priced });
+    const batch = (size, detail = "") => n > size
+      ? result("batch", L("Client batches: ", "客户端分批：") + fmtInt(Math.ceil(n / size)) + detail, true)
+      : result("full", full + detail, true);
+    const truncated = (detail) => result("truncate", L("Truncation: ", "需要截断：") + detail);
+    const unknown = (detail) => result("unknown", L("Unverified: ", "待核实：") + detail);
+    const rejected = (detail) => result("reject", L("Cannot process: ", "无法处理：") + detail);
+    switch (o.id) {
+      case "jina":
+        if (d > 8192) return truncated(L("8,192 per document", "每篇 8,192"));
+        return q + n * d > 131072
+          ? truncated(L("131,072 shared tokens; splitting changes listwise ranking", "共享窗口 131,072 token；拆批会改变整表排序"))
+          : batch(Infinity);
+      case "voyage":
+      case "voyage-lite":
+        if (q > 8000 || pair > 32000) return truncated(L("8,000 query / 32,000 per pair", "查询 8,000／每对 32,000"));
+        return batch(Math.min(1000, Math.floor(600000 / pair)));
+      case "cohere5-pro":
+      case "cohere5-fast":
+        if (d > 4096) return truncated(L("default 4,096 per document", "默认每篇 4,096"));
+        if (q > 2048) return unknown(L("query outside published guidance", "查询超出文档指引范围"));
+        return batch(10000);
+      case "cohere-pro":
+      case "cohere-fast":
+        if (q > 16384 || pair > 32764) return truncated(L("default single chunk", "默认单块"));
+        return batch(10000);
+      case "google":
+        if (q > 1024) return unknown(L("long-query coverage unspecified", "长查询覆盖范围未公布"));
+        if (d > 1024) return unknown(L("long records are segmented; the truncation cutoff is unpublished",
+          "长记录分段；官方未公布最终截断阈值"));
+        return batch(200);
+      case "alibaba-cn":
+      case "alibaba-intl": {
+        const beijing = o.id === "alibaba-cn";
+        const extended = beijing && d > 4000;
+        if (q > 4000 && beijing && q <= 30000 && d <= 30000)
+          return unknown(L("query limits differ across endpoint specifications", "查询上限在不同接口说明中有差异"));
+        if (q > 4000 || d > (beijing ? 30000 : 4000))
+          return rejected(L("query or document exceeds endpoint limit", "查询或单篇文档超出接口上限"));
+        const detail = extended ? L(" · qwen3.7 only; target 120,000/request", " · 仅 qwen3.7；按建议值 120,000 分配") : " · qwen3-rerank";
+        return batch(Math.min(500, Math.floor(120000 / pair)), detail);
+      }
+      case "pinecone":
+        if (pair > 1024) return rejected(L("BGE rejects by default; END truncates at 1,024",
+          "BGE 默认拒绝；END 模式在 1,024 截断"));
+        return batch(100);
+      case "bedrock-amazon":
+        if (pair > 512) return unknown(L("512-token chunks; long-input billing needs a chunk count",
+          "按 512 token 分块；长输入费用需确认实际块数"));
+        return batch(1000);
+      case "zeroentropy":
+        return rejected(L("hosted API closed", "托管 API 已关停"));
+      case "siliconflow-pro":
+      case "siliconflow-free":
+        return unknown(L("internal chunks; request and coverage limits unverified", "内部分块；请求及全文覆盖上限待核实"));
+      default:
+        return unknown(L("hosted request limits unverified", "托管接口请求限制待核实"));
+    }
+  }
+
+  function quote(options, w) {
+    return options.map((o) => {
+      const assessment = assess(o, w);
+      return { o, ...assessment, comparable: assessment.state === "full" && !o.historical,
+        cost: assessment.priced ? o.cost(w, o) : null };
+    }).sort((a, b) => Number(!!a.o.historical) - Number(!!b.o.historical)
+      || Number(b.comparable) - Number(a.comparable) || (a.cost ?? Infinity) - (b.cost ?? Infinity));
+  }
+
+  function fillTable(tbody, priced, w, fmt) {
+    const cheapest = priced.find((row) => row.comparable);
     if (tbody) {
       tbody.innerHTML = priced
-        .map(({ o, cost }) => {
+        .map(({ o, cost, label, state }) => {
           const best = o.id === cheapest?.o.id && w.queries > 0;
-          return `<tr>
+          return `<tr data-state="${state}">
           <td><a href="${L(o.href, `/zh${o.href}`)}">${esc(L(o.nameEn, o.nameZh))}</a>${
             best ? ` <span class="pill good">${esc(L("cheapest", "最便宜"))}</span>` : ""
           }</td>
-          <td>${esc(L(o.unitEn, o.unitZh))}</td>
-          <td class="mono">${esc(o.volume(w))}</td>
-          <td class="mono"><strong>${esc(fmt(cost))}</strong></td>
+          <td>${esc(L(o.unitEn, o.unitZh))}<br>${esc(label)}</td>
+          <td class="mono">${cost === null ? "—" : esc(o.volume(w))}</td>
+          <td class="mono"><strong>${cost === null ? "—" : esc(fmt(cost))}</strong></td>
         </tr>`;
         })
         .join("");
@@ -335,7 +406,7 @@
   const value = (name) => field(name).value;
   const amount = (name) => field(name).valueAsNumber;
 
-  function renderHost(w) {
+  function renderHost(w, usd, cny) {
     if (!host) return;
     const mode = value("mode");
     const arch = value("arch");
@@ -423,12 +494,12 @@
       ? L("Estimated monthly capacity", "估算月容量") + " " + fmtInt(capacity) + (w.queries > capacity ? " · " + insufficient : "")
       : L("Capacity unverified", "容量未验证"));
     if (!complete) return;
-    for (const o of currency === "USD" ? OPTIONS : OPTIONS_CNY) {
+    for (const { o, comparable, label } of currency === "USD" ? usd : cny) {
       if (o.historical) continue;
-      const unit = o.cost({ ...w, queries: 1 }, o);
+      const unit = comparable ? o.cost({ ...w, queries: 1 }, o) : null;
       let result;
-      if ((o.id === "alibaba-intl" && w.passageTokens > 4000) || (o.id === "alibaba-cn" && w.passageTokens > 30000)) {
-        result = L("Passage length exceeds limit", "段落长度超出限制");
+      if (!comparable) {
+        result = label;
       } else if (unit === 0) {
         result = total === 0 ? L("Equal at every volume", "任意查询量均持平") : L("No break-even (free API)", "免费 API，无盈亏平衡点");
       } else {
@@ -437,7 +508,7 @@
         const threshold = o.cost({ ...w, queries: floor }, o) >= total ? floor : floor + 1;
         result = Number.isSafeInteger(threshold) ? fmtInt(threshold) : L("Outside numeric range", "超出计算范围");
         if (measuredQps && threshold > capacity) result += " · " + insufficient;
-        if (o.id === "alibaba-cn" && w.passageTokens > 4000) result += " · qwen3.7-text-rerank";
+        if (o.id === "alibaba-cn") result += " · " + label;
       }
       const row = rows.insertRow();
       row.insertCell().textContent = L(o.nameEn, o.nameZh);
@@ -448,9 +519,11 @@
   function render() {
     if (!els.rows) return;
     const w = readWorkload();
-    renderHost(w);
+    const usd = quote(OPTIONS, w);
+    const cny = quote(OPTIONS_CNY, w);
+    renderHost(w, usd, cny);
 
-    const cheapest = fillTable(els.rows, OPTIONS, w, money);
+    const cheapest = fillTable(els.rows, usd, w, money);
     if (cheapest && w.queries > 0) {
       const perQuery = cheapest.cost / w.queries;
       els.note.textContent = L(
@@ -462,33 +535,26 @@
         )}。未计入免费额度与批量折扣。`
       );
     } else {
-      els.note.textContent = "";
+      els.note.textContent = w.queries ? L("No comparable USD estimate.", "暂无可比美元报价。") : "";
     }
 
     if (OPTIONS_CNY.length) {
-      fillTable(els.rowsCny, OPTIONS_CNY, w, yuan);
-      const cheapestPaid = OPTIONS_CNY.filter((o) => o.price > 0)
-        .map((o) => ({ o, cost: o.cost(w, o) }))
-        .sort((a, b) => a.cost - b.cost)[0];
-      const tooLong = w.passageTokens > 4000;
-      if (els.noteCny && cheapestPaid) {
-        els.noteCny.textContent = L(
-          `Cheapest paid option: ${cheapestPaid.o.nameEn} at ${yuan(cheapestPaid.cost)} a month. Free quotas are not applied.` +
-            (tooLong ? " qwen3-rerank rejects passages over 4,000 tokens; qwen3.7-text-rerank takes up to 30,000." : ""),
-          `付费方案中最便宜的是 ${cheapestPaid.o.nameZh}，每月约 ${yuan(cheapestPaid.cost)}。未计入免费额度。` +
-            (tooLong ? "qwen3-rerank 遇到超过 4,000 token 的段落会直接报错；qwen3.7-text-rerank 最多可接收 30,000 token。" : "")
-        );
-      }
+      fillTable(els.rowsCny, cny, w, yuan);
+      const paid = cny.find((row) => row.comparable && row.o.price > 0);
+      if (els.noteCny) els.noteCny.textContent = !w.queries ? "" : paid ? L(
+        `Cheapest paid option: ${paid.o.nameEn} · ${paid.label} · ${yuan(paid.cost)}/month.`,
+        `付费方案中最便宜的是 ${paid.o.nameZh} · ${paid.label} · ${yuan(paid.cost)}/月。`
+      ) : L("No comparable paid CNY estimate.", "暂无可比人民币付费报价。");
     }
 
     if (els.summary) {
       els.summary.textContent = L(
         `${fmtInt(w.queries)} queries × ${fmtInt(w.topk)} candidates = ${fmtInt(
           w.queries * w.topk
-        )} passages scored, ${fmtTokens(tokens(w))} sent.`,
+        )} candidate passages; pairwise input estimate: ${fmtTokens(tokens(w))}.`,
         `${fmtInt(w.queries)} 次查询 × ${fmtInt(w.topk)} 个候选 = 打分 ${fmtInt(
           w.queries * w.topk
-        )} 段，共发送 ${fmtTokens(tokens(w))}。`
+        )} 段，按查询逐篇重复计约 ${fmtTokens(tokens(w))}。`
       );
     }
 
@@ -501,12 +567,12 @@
           docs === 1 ? "" : "s"
         } (one per ${fmtInt(CHUNK_TOKENS)} tokens started), so you pay for ${fmtInt(
           docs * CHUNK_TOKENS
-        )} tokens' worth and use ${used}% of it. Per-token vendors, Cohere Rerank 5 included, bill the ${fmtInt(perCand)} you send.`,
+        )} tokens' worth and use ${used}% of it. Voyage counts the query once per candidate.`,
         `每个候选连同 query 共 ${fmtInt(perCand)} token。Cohere Rerank 4 按每满 ${fmtInt(
           CHUNK_TOKENS
         )} token（不足也算）计一篇，所以算作 ${fmtInt(docs)} 篇文档，相当于为 ${fmtInt(
           docs * CHUNK_TOKENS
-        )} token 付费，实际只用了其中 ${used}%。按 token 计费的厂商（包括 Cohere Rerank 5）只按你发送的 ${fmtInt(perCand)} token 计费。`
+        )} token 付费，实际只用了其中 ${used}%。Voyage 对每个候选各计一次查询 token。`
       );
     }
   }
