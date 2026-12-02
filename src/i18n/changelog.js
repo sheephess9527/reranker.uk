@@ -1,4 +1,6 @@
 window.I18N_PAGE = { zh: {
+  "2 Dec 2026 — Share model comparison filters": "2026 年 12 月 2 日 —— 分享模型对比表的筛选条件",
+  "Copy the model table URL to share its dropdown filters. The Chinese table now opens the demo in Chinese.": "复制模型表网址即可分享下拉框中的筛选条件。现在从中文模型表进入演示也会保留中文界面。",
   "1 Dec 2026 — Add Nemotron-3.5 1B and document official 8B quantization": "2026 年 12 月 1 日 —— 收录 Nemotron-3.5 1B 与官方 8B 量化说明",
   "Added <a href=\"/models/nvidia-rerank.html#nemotron-1b\">Nemotron-3.5-Rerank-1B</a> to the model comparison and NVIDIA guide, with sourced size, context, language coverage and separate ViDoRe/MIRACL-VISION input results. Documented the official 8B NVFP4 weight format and deployment limits. English, Chinese and vendor news are synchronized; no latency, API rate or BEIR score is inferred.": "将 <a href=\"/models/nvidia-rerank.html#nemotron-1b\">Nemotron-3.5-Rerank-1B</a> 收录到模型对比与 NVIDIA 指南，参数量、上下文、语言覆盖及不同输入方式的 ViDoRe/MIRACL-VISION 结果均有来源。补充官方 8B NVFP4 权重格式和部署限制。中英文及厂商动态同步；不推断延迟、API 报价或 BEIR 分数。",
 

@@ -258,3 +258,22 @@ for (const locale of ["", "/zh"]) {
     await expect(page.locator("#nemotron-1b + p + .table-wrap")).toContainText("72.17");
   });
 }
+
+test("a shared comparison restores filters and keeps Chinese demo links", async ({ page }) => {
+  await page.goto("/zh/models/?ref=guide&type=unknown#models-table");
+  await expect(page.locator("#models-type-filter")).toHaveValue("all");
+  await expect(page.locator(".demo-link-cell a").first()).toHaveAttribute("href", /^\/zh\/demo\?m=/);
+  await page.selectOption("#models-input-filter", "multimodal");
+  await page.selectOption("#models-license-filter", "commercial");
+  const shortlist = await visible(page);
+  expect(shortlist.length).toBeGreaterThan(0);
+  const shared = page.url();
+  await page.goto("about:blank");
+  await page.goto(shared);
+  expect(await visible(page)).toEqual(shortlist);
+  await page.selectOption("#models-license-filter", "noncommercial");
+  await page.locator("#models-filter").fill("nothing matches");
+  await page.locator("#models-clear-filters").click();
+  expect(new URL(page.url()).search).toBe("?ref=guide");
+  expect(new URL(page.url()).hash).toBe("#models-table");
+});

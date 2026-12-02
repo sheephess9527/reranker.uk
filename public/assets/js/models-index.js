@@ -28,7 +28,26 @@
       results: Array.from(row.querySelectorAll("[data-benchmark-task]")),
     }];
   }));
-  const filters = [typeFilter, archFilter, inputFilter, licenseFilter, taskFilter, languageFilter];
+  const filters = Object.entries({
+    type: typeFilter, arch: archFilter, input: inputFilter,
+    license: licenseFilter, task: taskFilter, language: languageFilter,
+  });
+  const initialParams = new URLSearchParams(location.search);
+  for (const [key, select] of filters) {
+    const value = initialParams.get(key);
+    if (select && Array.from(select.options).some(option => option.value === value)) {
+      select.value = value;
+    }
+  }
+
+  function updateFilterUrl() {
+    const url = new URL(location.href);
+    for (const [key, select] of filters) {
+      if (select && select.value !== "all") url.searchParams.set(key, select.value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state, "", url);
+  }
   const filterGroup = document.getElementById("benchmark-filters");
   if (filterGroup) filterGroup.hidden = false;
 
@@ -135,10 +154,14 @@
   });
 
   if (filterInput) filterInput.addEventListener("input", applyFilters);
-  filters.forEach((filter) => filter?.addEventListener("change", applyFilters));
+  filters.forEach(([, filter]) => filter?.addEventListener("change", () => {
+    applyFilters();
+    updateFilterUrl();
+  }));
   clearFilters?.addEventListener("click", () => {
     if (filterInput) filterInput.value = "";
-    filters.forEach((filter) => { if (filter) filter.value = "all"; });
+    filters.forEach(([, filter]) => { if (filter) filter.value = "all"; });
+    updateFilterUrl();
     applyFilters();
   });
 
@@ -149,7 +172,7 @@
     if (!cell) return;
     const m = DEMO_MODELS[slug];
     const a = document.createElement("a");
-    a.href = `/demo?m=${encodeURIComponent(m)}`;
+    a.href = `${isZh() ? "/zh" : ""}/demo?m=${encodeURIComponent(m)}`;
     a.className = "btn btn-ghost btn-sm";
     a.textContent = L("Try in demo", "在 Demo 中试用");
     cell.appendChild(a);
