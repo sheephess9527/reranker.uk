@@ -2,12 +2,13 @@
     <article class="article container narrow">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span>Evaluate rerankers</div>
       <h1>How to evaluate rerankers</h1>
-      <p class="meta">Evaluation · ~8 min read · <time datetime="2026-06-23">Updated 23 Jun 2026</time></p>
+      <p class="meta">Evaluation · ~8 min read · <time datetime="2026-12-02">Updated 2 Dec 2026</time></p>
       <p class="lead">Public BEIR scores are a starting point, not a verdict. A reranker that wins on English news may flop on your support tickets. You need a <strong>small labelled set of real queries</strong> and two metrics: <strong>NDCG@k</strong> (ranking quality) and <strong>MRR</strong> (is the best answer near the top?).</p>
 
       <div class="toc">
         <strong>On this page</strong>
         <ol>
+          <li><a href="#chinese-kb">Does a Chinese support knowledge base benefit from reranking?</a></li>
           <li><a href="#dataset">Build a labelled query set</a></li>
           <li><a href="#metrics">Metrics that matter</a></li>
           <li><a href="#protocol">Evaluation protocol</a></li>
@@ -15,6 +16,13 @@
           <li><a href="#compare">Comparing rerankers</a></li>
         </ol>
       </div>
+
+      <h2 id="chinese-kb">Does a Chinese support knowledge base benefit from reranking?</h2>
+      <p>We wrote 12 short Chinese support passages and eight queries, each with one labelled answer. A character-bigram BM25 baseline retrieved five passages. BGE reranked exactly those five. The first answer was correct for 5/8 queries before reranking and 6/8 afterwards. MRR@5 rose from 0.681 to 0.813. This is a worked example with invented tickets and a lexical baseline.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Query</th><th scope="col">BM25 rank</th><th scope="col">Rank after BGE</th></tr></thead><tbody><tr><th scope="row" lang="zh">发票抬头开错了怎么办</th><td>1</td><td>1</td></tr><tr><th scope="row" lang="zh">以后别再每个月从我卡里扣钱了</th><td>4</td><td>2</td></tr><tr><th scope="row" lang="zh">同一笔订单付了两次怎么退一笔</th><td>5</td><td>1</td></tr><tr><th scope="row" lang="zh">手机不见了收不到登录验证码</th><td>1</td><td>1</td></tr><tr><th scope="row" lang="zh">E429</th><td>1</td><td>1</td></tr><tr><th scope="row" lang="zh">下载团队成员名单</th><td>1</td><td>1</td></tr><tr><th scope="row" lang="zh">怎样让新员工进工作区</th><td>—</td><td>—</td></tr><tr><th scope="row" lang="zh">去哪里拿电子票据的 PDF</th><td>1</td><td>1</td></tr></tbody></table></div>
+      <p>The refund answer rose from fifth to first. The cancellation query improved but still surfaced a refund first. The invitation passage never entered the pool (—). BM25 used document order to break ties, including zero-score ties, so some candidates entered by chance. Five queries already had the right first answer; none fell in this run.</p>
+      <p>On an AMD EPYC 9V74 CPU with two inference threads, the median added time was 70.3 ms across eight queries after one warm-up. Timing includes tokenizing five pairs, ONNX inference and sorting. Retrieval and model loading are excluded. Local inference incurred no API fee; CPU time still has a cost. Use your own traffic, hardware rate and throughput in the <a href="/rerank-cost-calculator.html">cost calculator</a>.</p>
+      <p>To repeat the run, use the <a href="https://github.com/sheephess9527/reranker.uk/blob/main/examples/chinese-kb-rerank.py">script with passages, labels and setup instructions</a> and the <a href="https://huggingface.co/Xenova/bge-reranker-base/tree/280bcc27a84e0b898c251e06fddb25171bd9b101">pinned BGE ONNX conversion</a>. For a deployment decision, replace the examples with real queries and your current retriever. Check missed candidates first, then weigh recovered answers against added latency.</p>
 
       <h2 id="dataset">Build a labelled query set</h2>
       <p>Pull 30–100 real queries from logs (anonymised). For each query, mark which document IDs are <em>relevant</em> (binary is enough to start). Store as JSON:</p>

@@ -32,7 +32,7 @@
   <script>var t=null;try{t=localStorage.getItem("rr_theme");}catch(e){}if(t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light";</script>
   <link rel="preload" href="/assets/css/style.css?v=867a1699b1" as="style" >
   <link rel="stylesheet" href="/assets/css/style.css?v=867a1699b1" >
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何评测 reranker — NDCG、MRR 与标注查询","datePublished":"2026-06-23","dateModified":"2026-06-23","author":{"@type":"Organization","name":"reranker.uk"},"mainEntityOfPage":"https://reranker.uk/zh/guides/evaluate-reranker","description":"评测重排序模型的实用指南：构建标注查询集、衡量 NDCG@k 与 MRR、对比重排前后效果，并对流水线变更做回归测试。","inLanguage":"zh-Hans"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何评测 reranker — NDCG、MRR 与标注查询","datePublished":"2026-06-23","dateModified":"2026-12-02","author":{"@type":"Organization","name":"reranker.uk"},"mainEntityOfPage":"https://reranker.uk/zh/guides/evaluate-reranker","description":"评测重排序模型的实用指南：构建标注查询集、衡量 NDCG@k 与 MRR、对比重排前后效果，并对流水线变更做回归测试。","inLanguage":"zh-Hans"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://reranker.uk/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://reranker.uk/zh/guides/"},{"@type":"ListItem","position":3,"name":"如何评测 reranker","item":"https://reranker.uk/zh/guides/evaluate-reranker"}]}</script>
 
 </head>
@@ -74,12 +74,13 @@
     <article class="article container has-toc-layout"><div class="doc-grid"><div class="doc-prose">
       <div class="breadcrumb"><a href="/zh/">首页</a><span>/</span><a href="/zh/guides/">指南</a><span>/</span>评测 reranker</div>
       <h1>如何评测 reranker</h1>
-      <p class="meta">评测 · 约 8 分钟阅读 · <time datetime="2026-06-23">更新于 2026 年 6 月 23 日</time></p>
+      <p class="meta">评测 · 约 8 分钟阅读 · <time datetime="2026-12-02">更新于 2026 年 12 月 2 日</time></p>
       <p class="lead">公开 BEIR 分数只是起点，不是定论。英文新闻上领先的 reranker 在你的客服工单上可能翻车。你需要<strong>一小套真实查询的标注集</strong>和两个指标：<strong>NDCG@k</strong>（排序质量）与 <strong>MRR</strong>（最佳答案是否靠前）。</p>
 
       <div class="toc">
         <strong>本页目录</strong>
         <ol>
+          <li><a href="#chinese-kb">中文客服知识库，值得加重排序吗？</a></li>
           <li><a href="#dataset">构建标注查询集</a></li>
           <li><a href="#metrics">关键指标</a></li>
           <li><a href="#protocol">评测流程</a></li>
@@ -87,6 +88,13 @@
           <li><a href="#compare">对比 reranker</a></li>
         </ol>
       </div>
+
+      <h2 id="chinese-kb">中文客服知识库，值得加重排序吗？</h2>
+      <p>我们自拟了 12 段中文客服文档和 8 条查询，每条标注一个正确答案。先用字二元组 BM25 取前五，再让 BGE 对相同的五段文本重排。首条命中从 5/8 变成 6/8，MRR@5 从 0.681 升至 0.813。这是基于自拟工单和词法检索的小样本演示。</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="中文客服知识库，值得加重排序吗？"><table><thead><tr><th scope="col">查询原文</th><th scope="col">BM25 名次</th><th scope="col">BGE 重排后名次</th></tr></thead><tbody><tr><th scope="row" lang="zh">发票抬头开错了怎么办</th><td>1</td><td>1</td></tr><tr><th scope="row" lang="zh">以后别再每个月从我卡里扣钱了</th><td>4</td><td>2</td></tr><tr><th scope="row" lang="zh">同一笔订单付了两次怎么退一笔</th><td>5</td><td>1</td></tr><tr><th scope="row" lang="zh">手机不见了收不到登录验证码</th><td>1</td><td>1</td></tr><tr><th scope="row" lang="zh">E429</th><td>1</td><td>1</td></tr><tr><th scope="row" lang="zh">下载团队成员名单</th><td>1</td><td>1</td></tr><tr><th scope="row" lang="zh">怎样让新员工进工作区</th><td>—</td><td>—</td></tr><tr><th scope="row" lang="zh">去哪里拿电子票据的 PDF</th><td>1</td><td>1</td></tr></tbody></table></div>
+      <p>退款答案从第五升到第一；取消续费虽然升到第二，排第一的仍是退款。邀请员工的文档根本没进入候选集（—）。BM25 遇到同分按文档原顺序取舍，包括零分并列，因此有些文档只是碰巧入围。原先首条就命中的五条都保持第一，这次没有名次下降的样例。</p>
+      <p>AMD EPYC 9V74 CPU 使用两个推理线程，预热一次后，八条查询新增耗时的中位数为 70.3 毫秒。计时包括五对文本的分词、ONNX 推理与排序，检索和模型加载另计。本地推理没有 API 调用费，仍会占用 CPU。可用自己的流量、机器单价和吞吐量代入<a href="/zh/rerank-cost-calculator">成本计算器</a>。</p>
+      <p>复跑可用<a href="https://github.com/sheephess9527/reranker.uk/blob/main/examples/chinese-kb-rerank.py">含文档、标注及安装说明的脚本</a>和<a href="https://huggingface.co/Xenova/bge-reranker-base/tree/280bcc27a84e0b898c251e06fddb25171bd9b101">固定版本的 BGE ONNX 转换权重</a>。决定是否上线时，把样例换成真实查询，并使用现有检索器。先看正确文档有没有入围，再衡量新增命中与延迟。</p>
 
       <h2 id="dataset">构建标注查询集</h2>
       <p>从日志抽取 30–100 条真实查询（脱敏）。每条标记哪些文档 ID <em>相关</em>（二值标注即可起步）。存为 JSON：</p>
@@ -153,6 +161,7 @@ for name, run in [("retrieve", run_before), ("rerank", run_after)]:
     </div><aside class="doc-aside" aria-label="本页目录"><div class="toc">
         <strong>本页目录</strong>
         <ol>
+          <li><a href="#chinese-kb">中文客服知识库，值得加重排序吗？</a></li>
           <li><a href="#dataset">构建标注查询集</a></li>
           <li><a href="#metrics">关键指标</a></li>
           <li><a href="#protocol">评测流程</a></li>

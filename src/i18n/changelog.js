@@ -1,4 +1,7 @@
 window.I18N_PAGE = { zh: {
+  "2 Dec 2026 — Chinese support retrieval experiment": "2026 年 12 月 2 日 —— 中文客服检索对照实验",
+  "The evaluation guide includes all eight query outcomes, the BM25 baseline, reranking time and a reproducible CPU script.": "评测指南新增八条查询的逐条结果、BM25 基线、重排耗时及可复跑的 CPU 脚本。",
+
   "2 Dec 2026 — Compare a shortlist of models": "2026 年 12 月 2 日 —— 并排对比候选模型",
   "Select up to three candidates to compare deployment, inputs and pricing. Shared evaluation protocols have sourced scores. Other evaluations list their datasets and candidate pools.": "最多可选择三个候选，对比部署、输入与价格。同一评测协议下的分数附有来源，其他评测可展开查看数据集与候选集。",
   "2 Dec 2026 — Share model comparison filters": "2026 年 12 月 2 日 —— 分享模型对比表的筛选条件",
