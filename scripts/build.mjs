@@ -217,7 +217,7 @@ function renderBenchmarkEvidence(root, zh, pageDict) {
       const comparable = protocol.comparable ? "" : '<p>' +
         label("Comparison protocol not fully documented.", "可比协议未完整披露。") + '</p>';
       return '<li data-benchmark-task="' + escXml(task) + '" data-eval-language="' + escXml(fact.language_key) +
-        '" data-benchmark-protocol="' + escXml(fact.protocol_id) + '">' +
+        '" data-benchmark-protocol="' + escXml(fact.protocol_id) + '"' + (protocol.comparable ? ' data-comparable' : '') + '>' +
         '<p class="benchmark-score">' + escXml(headline) + '</p><dl>' + metadata + '</dl>' + comparable + source + '</li>';
     });
     const summary = modelIds.length ? [...taskNames.values()].join(" · ") : firstScore;
