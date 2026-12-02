@@ -277,3 +277,27 @@ test("a shared comparison restores filters and keeps Chinese demo links", async 
   expect(new URL(page.url()).search).toBe("?ref=guide");
   expect(new URL(page.url()).hash).toBe("#models-table");
 });
+
+for (const path of ["/models/", "/zh/models/"]) {
+  test("shortlist shares only aligned scores on " + path, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    const boxes = page.locator(".compare-candidate");
+    const panel = page.locator("#candidate-comparison");
+    await boxes.nth(0).check();
+    await boxes.nth(1).check();
+    await expect(panel.locator(".benchmark-score").first()).toContainText("69.76");
+    await expect(panel.locator(".benchmark-score").nth(1)).toContainText("69.02");
+    await boxes.nth(2).check();
+    await expect(boxes.nth(3)).toBeDisabled();
+    await page.reload();
+    await expect(panel.locator("button")).toHaveCount(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto(path + "?compare=qwen3-reranker-4b&compare=nemotron-3.5-rerank-1b");
+    await expect(panel.locator("button")).toHaveCount(2);
+    await expect(panel.locator(".benchmark-score")).toHaveCount(0);
+    await expect(panel.locator("details").first()).toContainText("Qwen3-Embedding-0.6B");
+    await panel.locator("button").first().click();
+    await expect(panel.locator("table")).toHaveCount(0);
+  });
+}

@@ -245,6 +245,148 @@
     }
   }
 
+  function setupComparison() {
+    const panel = document.getElementById("candidate-comparison");
+    const selected = new Set();
+    const controls = new Map();
+    const nameOf = row => row.cells[0].querySelector("a")?.textContent || row.dataset.name;
+    const saved = new URL(location.href).searchParams.getAll("compare");
+    for (const slug of saved) {
+      const row = rows.find(item => item.dataset.name === slug);
+      if (row && selected.size < 3) selected.add(row);
+    }
+
+    function change(row, checked) {
+      if (checked && selected.size < 3) selected.add(row);
+      else selected.delete(row);
+      const url = new URL(location.href);
+      url.searchParams.delete("compare");
+      for (const item of selected) url.searchParams.append("compare", item.dataset.name);
+      history.replaceState(history.state, "", url);
+      render();
+    }
+
+    for (const row of rows) {
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.className = "compare-candidate";
+      box.setAttribute("aria-label", L("Compare ", "对比 ") + nameOf(row));
+      box.addEventListener("change", () => change(row, box.checked));
+      row.cells[0].prepend(box);
+      controls.set(row, box);
+    }
+
+    function render() {
+      for (const [row, box] of controls) {
+        box.checked = selected.has(row);
+        box.disabled = !box.checked && selected.size === 3;
+      }
+      panel.hidden = false;
+      panel.replaceChildren();
+      const heading = document.createElement("h2");
+      heading.textContent = L("Compare candidates", "对比候选模型") + " (" + selected.size + "/3)";
+      heading.tabIndex = -1;
+      panel.append(heading);
+      if (selected.size < 2) {
+        const hint = document.createElement("p");
+        hint.textContent = L("Select two or three model names using the checkboxes in the table.", "在模型表里勾选两到三个候选，即可并排对比。");
+        panel.append(hint);
+      }
+      for (const row of selected) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn btn-ghost btn-sm";
+        remove.textContent = L("Remove ", "移除 ") + nameOf(row);
+        remove.addEventListener("click", () => {
+          change(row, false);
+          panel.querySelector("h2").focus();
+        });
+        panel.append(remove);
+      }
+      if (selected.size < 2) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      wrap.tabIndex = 0;
+      const grid = document.createElement("table");
+      grid.setAttribute("aria-label", L("Selected model comparison", "已选模型对比"));
+      wrap.append(grid);
+      panel.append(wrap);
+      const header = grid.createTHead().insertRow();
+      const body = grid.createTBody();
+      function headerCell(tr, title, scope) {
+        const cell = document.createElement("th");
+        cell.scope = scope;
+        cell.textContent = title;
+        tr.append(cell);
+      }
+      headerCell(header, L("Compare", "对比项"), "col");
+      for (const row of selected) headerCell(header, nameOf(row), "col");
+
+      function addField(title, fill) {
+        const tr = body.insertRow();
+        headerCell(tr, title, "row");
+        for (const row of selected) fill(tr.insertCell(), row);
+      }
+      addField(L("Input", "输入"), (cell, row) => {
+        cell.textContent = row.dataset.modal === "1" ? L("Text + images", "文本和图像") : L("Text", "文本");
+      });
+      addField(L("Licence / access", "许可与访问方式"), (cell, row) => {
+        for (const node of row.cells[2].childNodes) cell.append(node.cloneNode(true));
+      });
+      for (const [index, title] of [[5, L("Deployment / latency", "部署与延迟")], [6, L("Pricing", "价格")]]) {
+        addField(title, (cell, row) => { cell.textContent = row.cells[index].textContent.trim(); });
+      }
+      const groups = new Map();
+      for (const row of selected) {
+        for (const result of evidenceByRow.get(row).results) {
+          if (!result.hasAttribute("data-comparable")) continue;
+          const key = result.dataset.benchmarkProtocol + "/" + result.dataset.evalLanguage;
+          if (!groups.has(key)) groups.set(key, new Map());
+          const entries = groups.get(key);
+          if (!entries.has(row)) entries.set(row, []);
+          entries.get(row).push(result);
+        }
+      }
+      let shared = false;
+      for (const entries of groups.values()) {
+        if (entries.size < 2) continue;
+        shared = true;
+        addField(L("Same protocol", "相同评测协议"), (cell, row) => {
+          cell.textContent = "—";
+          if (!entries.has(row)) return;
+          cell.replaceChildren();
+          for (const result of entries.get(row)) {
+            cell.append(result.querySelector(".benchmark-score").cloneNode(true), result.querySelector("a").cloneNode(true));
+          }
+        });
+      }
+      if (!shared) {
+        const note = document.createElement("p");
+        note.textContent = L("These candidates have no shared, documented evaluation protocol in the table.", "表中这些候选没有共同且可比的评测协议。");
+        wrap.before(note);
+      }
+      addField(L("Datasets and candidate pools", "数据集与候选集"), (cell, row) => {
+        const results = evidenceByRow.get(row).results;
+        for (const result of results) {
+          const detail = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = result.querySelector("dd").textContent + " · " + result.dataset.evalLanguage;
+          detail.append(summary, result.querySelector("dl").cloneNode(true), result.querySelector("a").cloneNode(true));
+          cell.append(detail);
+        }
+        if (!results.length) {
+          cell.textContent = L("See model details for available evidence. ", "可用证据见模型详情。");
+          const link = row.cells[0].querySelector("a");
+          if (link) cell.append(link.cloneNode(true));
+        }
+      });
+    }
+    render();
+  }
+
+  setupComparison();
+
   translateFilterUI();
   applyFilters();
 

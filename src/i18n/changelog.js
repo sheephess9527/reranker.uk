@@ -1,4 +1,6 @@
 window.I18N_PAGE = { zh: {
+  "2 Dec 2026 — Compare a shortlist of models": "2026 年 12 月 2 日 —— 并排对比候选模型",
+  "Select up to three candidates to compare deployment, inputs and pricing. Shared evaluation protocols have sourced scores. Other evaluations list their datasets and candidate pools.": "最多可选择三个候选，对比部署、输入与价格。同一评测协议下的分数附有来源，其他评测可展开查看数据集与候选集。",
   "2 Dec 2026 — Share model comparison filters": "2026 年 12 月 2 日 —— 分享模型对比表的筛选条件",
   "Copy the model table URL to share its dropdown filters. The Chinese table now opens the demo in Chinese.": "复制模型表网址即可分享下拉框中的筛选条件。现在从中文模型表进入演示也会保留中文界面。",
   "1 Dec 2026 — Add Nemotron-3.5 1B and document official 8B quantization": "2026 年 12 月 1 日 —— 收录 Nemotron-3.5 1B 与官方 8B 量化说明",
