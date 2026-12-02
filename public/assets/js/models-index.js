@@ -331,6 +331,14 @@
       addField(L("Input", "输入"), (cell, row) => {
         cell.textContent = row.dataset.modal === "1" ? L("Text + images", "文本和图像") : L("Text", "文本");
       });
+      const delivery = {
+        open: L("Self-hosted weights", "自行部署权重"),
+        api: L("Hosted API", "托管 API"),
+        browser: L("Runs in the browser", "可在浏览器运行"),
+      };
+      addField(L("Deployment options", "部署方式"), (cell, row) => {
+        cell.textContent = row.dataset.type.split(/\s+/).map(type => delivery[type] || type).join(" / ");
+      });
       addField(L("Licence / access", "许可与访问方式"), (cell, row) => {
         for (const node of row.cells[2].childNodes) cell.append(node.cloneNode(true));
       });
