@@ -1,4 +1,14 @@
 window.I18N_PAGE = { zh: {
+  "Does a Chinese support knowledge base benefit from reranking?": "中文客服知识库，值得加重排序吗？",
+  "We wrote 12 short Chinese support passages and eight queries, each with one labelled answer. A character-bigram BM25 baseline retrieved five passages. BGE reranked exactly those five. The first answer was correct for 5/8 queries before reranking and 6/8 afterwards. MRR@5 rose from 0.681 to 0.813. This is a worked example with invented tickets and a lexical baseline.": "我们自拟了 12 段中文客服文档和 8 条查询，每条标注一个正确答案。先用字二元组 BM25 取前五，再让 BGE 对相同的五段文本重排。首条命中从 5/8 变成 6/8，MRR@5 从 0.681 升至 0.813。这是基于自拟工单和词法检索的小样本演示。",
+  "Query": "查询原文",
+  "BM25 rank": "BM25 名次",
+  "Rank after BGE": "BGE 重排后名次",
+  "The refund answer rose from fifth to first. The cancellation query improved but still surfaced a refund first. The invitation passage never entered the pool (—). BM25 used document order to break ties, including zero-score ties, so some candidates entered by chance. Five queries already had the right first answer; none fell in this run.": "退款答案从第五升到第一；取消续费虽然升到第二，排第一的仍是退款。邀请员工的文档根本没进入候选集（—）。BM25 遇到同分按文档原顺序取舍，包括零分并列，因此有些文档只是碰巧入围。原先首条就命中的五条都保持第一，这次没有名次下降的样例。",
+  "On an AMD EPYC 9V74 CPU with two inference threads, the median added time was 70.3 ms across eight queries after one warm-up. Timing includes tokenizing five pairs, ONNX inference and sorting. Retrieval and model loading are excluded. Local inference incurred no API fee; CPU time still has a cost. Use your own traffic, hardware rate and throughput in the <a href=\"/rerank-cost-calculator.html\">cost calculator</a>.": "AMD EPYC 9V74 CPU 使用两个推理线程，预热一次后，八条查询新增耗时的中位数为 70.3 毫秒。计时包括五对文本的分词、ONNX 推理与排序，检索和模型加载另计。本地推理没有 API 调用费，仍会占用 CPU。可用自己的流量、机器单价和吞吐量代入<a href=\"/rerank-cost-calculator.html\">成本计算器</a>。",
+  "To repeat the run, use the <a href=\"https://github.com/sheephess9527/reranker.uk/blob/main/examples/chinese-kb-rerank.py\">script with passages, labels and setup instructions</a> and the <a href=\"https://huggingface.co/Xenova/bge-reranker-base/tree/280bcc27a84e0b898c251e06fddb25171bd9b101\">pinned BGE ONNX conversion</a>. For a deployment decision, replace the examples with real queries and your current retriever. Check missed candidates first, then weigh recovered answers against added latency.": "复跑可用<a href=\"https://github.com/sheephess9527/reranker.uk/blob/main/examples/chinese-kb-rerank.py\">含文档、标注及安装说明的脚本</a>和<a href=\"https://huggingface.co/Xenova/bge-reranker-base/tree/280bcc27a84e0b898c251e06fddb25171bd9b101\">固定版本的 BGE ONNX 转换权重</a>。决定是否上线时，把样例换成真实查询，并使用现有检索器。先看正确文档有没有入围，再衡量新增命中与延迟。",
+  "<a href=\"#chinese-kb\">Does a Chinese support knowledge base benefit from reranking?</a>": "<a href=\"#chinese-kb\">中文客服知识库，值得加重排序吗？</a>",
+
   "Want a number without installing anything? The <a href=\"/ndcg-calculator.html\">NDCG and MRR calculator</a> takes the labels before and after reranking and works out NDCG@k, MRR and Hit@1 in your browser.":
     "不想装任何东西就想要一个数字？<a href=\"/ndcg-calculator.html\">NDCG 与 MRR 计算器</a>接收重排序前后的标签，在浏览器里算出 NDCG@k、MRR 和 Hit@1。",
   "_title": "如何评测 reranker — NDCG、MRR 与标注查询 | reranker.uk",
@@ -6,7 +16,7 @@ window.I18N_PAGE = { zh: {
 
   "<a href=\"/\">Home</a><span>/</span><a href=\"/guides/\">Guides</a><span>/</span>Evaluate rerankers": "<a href=\"/\">首页</a><span>/</span><a href=\"/guides/\">指南</a><span>/</span>评测 reranker",
   "How to evaluate rerankers": "如何评测 reranker",
-  "Evaluation · ~8 min read · <time datetime=\"2026-06-23\">Updated 23 Jun 2026</time>": "评测 · 约 8 分钟阅读 · <time datetime=\"2026-06-23\">更新于 2026 年 6 月 23 日</time>",
+  "Evaluation · ~8 min read · <time datetime=\"2026-12-02\">Updated 2 Dec 2026</time>": "评测 · 约 8 分钟阅读 · <time datetime=\"2026-12-02\">更新于 2026 年 12 月 2 日</time>",
   "Public BEIR scores are a starting point, not a verdict. A reranker that wins on English news may flop on your support tickets. You need a <strong>small labelled set of real queries</strong> and two metrics: <strong>NDCG@k</strong> (ranking quality) and <strong>MRR</strong> (is the best answer near the top?).": "公开 BEIR 分数只是起点，不是定论。英文新闻上领先的 reranker 在你的客服工单上可能翻车。你需要<strong>一小套真实查询的标注集</strong>和两个指标：<strong>NDCG@k</strong>（排序质量）与 <strong>MRR</strong>（最佳答案是否靠前）。",
 
   "On this page": "本页目录",

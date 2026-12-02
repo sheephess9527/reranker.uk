@@ -1,4 +1,6 @@
 window.I18N_PAGE = { zh: {
+  "<a href=\"/guides/evaluate-reranker.html#chinese-kb\">See which Chinese support queries improved after reranking</a>.": "<a href=\"/guides/evaluate-reranker.html#chinese-kb\">查看中文客服查询实测，哪些问题加重排后能找到更好的答案</a>。",
+
   "_title": "在国内做重排序 —— 阿里云百炼、硅基流动还是自己部署 | reranker.uk",
   "_desc": "在国内给检索加上重排序：阿里云百炼（qwen3-rerank）、硅基流动（托管 bge-reranker-v2-m3 和 Qwen3-Reranker），或者通过 hf-mirror 和魔搭下载模型自己部署 —— 人民币价格、中文评测分数和代码。",
 
