@@ -5,8 +5,15 @@
     <link>https://reranker.uk/changelog</link>
     <description>Release notes for reranker.uk — demo features, guides, and site improvements.</description>
     <language>en-gb</language>
-    <lastBuildDate>Tue, 01 Dec 2026 11:29:32 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://reranker.uk/changelog.rss" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2 Dec 2026 — Share model comparison filters</title>
+      <link>https://reranker.uk/changelog#2026-12-02-model-filters</link>
+      <guid isPermaLink="true">https://reranker.uk/changelog#2026-12-02-model-filters</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Copy the model table URL to share its dropdown filters. The Chinese table now opens the demo in Chinese.</description>
+    </item>
     <item>
       <title>1 Dec 2026 — Add Nemotron-3.5 1B and document official 8B quantization</title>
       <link>https://reranker.uk/changelog#2026-12-01-nemotron-1b</link>
