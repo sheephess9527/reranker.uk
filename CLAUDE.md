@@ -357,3 +357,4 @@ Grok 刚改完首页。先读完这一份，再读 [README.md](README.md) 的 Bu
 
 模型表支持勾选与分享最多三个候选。并排展示分数须符合 comparable 协议标记、相同协议与评测语言；单独的来源和候选集见展开项。
 2026-12-02：评测指南新增中文客服检索实测。复跑脚本及完整自拟样本见 examples/chinese-kb-rerank.py。
+2026-12-02 巡检：补充 NVIDIA 官方 1B NVFP4 权重和图片接口。候选与依据见 docs/changes/2026-12-02-patrol.md。

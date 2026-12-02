@@ -1,4 +1,7 @@
 window.I18N_PAGE = { zh: {
+  "2 Dec 2026 — NVIDIA 1B NVFP4 deployment": "2026 年 12 月 2 日 —— NVIDIA 1B NVFP4 部署说明",
+  "Added the official 1B NVFP4 weights and the documented image request endpoint to the NVIDIA guide.": "NVIDIA 指南补充官方 1B NVFP4 权重与模型卡指定的图片请求接口。",
+
   "2 Dec 2026 — Chinese support retrieval experiment": "2026 年 12 月 2 日 —— 中文客服检索对照实验",
   "The evaluation guide includes all eight query outcomes, the BM25 baseline, reranking time and a reproducible CPU script.": "评测指南新增八条查询的逐条结果、BM25 基线、重排耗时及可复跑的 CPU 脚本。",
 
