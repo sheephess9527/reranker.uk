@@ -28,6 +28,14 @@ window.I18N_PAGE = {
     "models.tableCaption": "重排序模型对比：架构、类型、适用场景、支持语言、延迟、价格与评测证据",
   },
   zh: {
+  "Apache 2.0 with component terms": "Apache 2.0，第三方组件另有条款",
+  "Instruction-aware Chinese and English text ranking; pruned dense Qwen3, {{fact:yuanbao-v15-2b.params}} parameters": "支持指令的中英文文本重排；稠密 Qwen3 剪枝模型，参数量 {{fact:yuanbao-v15-2b.params}}",
+  "English, Chinese; multilingual tag": "英语、中文；标注为多语言",
+  "BF16 Transformers; checkpoint latency unreported": "BF16 Transformers；未公布此权重的实测延迟",
+  "Publisher evaluation (five panels)": "厂商评测（五组任务）",
+  "<a href=\"https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B/blob/main/LICENSE\">Apache 2.0 with component terms</a>": "<a href=\"https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B/blob/main/LICENSE\">Apache 2.0，第三方组件另有条款</a>",
+  "<a href=\"https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B#evaluation\">Publisher evaluation (five panels)</a>": "<a href=\"https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B#evaluation\">厂商评测（五组任务）</a>",
+
     "Released 30 Nov 2026: {{fact:nemotron-3.5-rerank-1b.params}}, text, page images or both; {{fact:nemotron-3.5-rerank-1b.context_tokens}} tokens, OpenMDW-1.1": "发布于 2026 年 11 月 30 日：{{fact:nemotron-3.5-rerank-1b.params}}，文本、页面图片或两者组合；{{fact:nemotron-3.5-rerank-1b.context_tokens}} token，OpenMDW-1.1",
     "{{fact:nemotron-3.5-rerank-1b.text_languages}} text / {{fact:nemotron-3.5-rerank-1b.image_languages}} image languages evaluated": "文本评测 {{fact:nemotron-3.5-rerank-1b.text_languages}} 种 / 图片评测 {{fact:nemotron-3.5-rerank-1b.image_languages}} 种语言",
     "NVIDIA report ViDoRe V3 and MIRACL-VISION, not BEIR. See the model page for input modes and the candidate protocol.": "NVIDIA 公布的是 ViDoRe V3 与 MIRACL-VISION，不是 BEIR。输入方式和候选协议见模型详情页。",

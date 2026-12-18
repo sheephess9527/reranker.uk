@@ -1,4 +1,7 @@
 window.I18N_PAGE = { zh: {
+  "18 Dec 2026 — Add Tencent Yuanbao v1.5-2B and update NIM deployment": "2026 年 12 月 18 日 —— 收录腾讯元宝 v1.5-2B，更新 NIM 部署说明",
+  "The comparison table now includes Tencent’s open-weight text reranker. The NVIDIA guide identifies the default NIM model and how to select another supported checkpoint.": "模型对比表新增腾讯开放权重的文本重排模型。NVIDIA 指南补充 NIM 默认模型及切换受支持权重的方法。",
+
   "2 Dec 2026 — NVIDIA 1B NVFP4 deployment": "2026 年 12 月 2 日 —— NVIDIA 1B NVFP4 部署说明",
   "Added the official 1B NVFP4 weights and the documented image request endpoint to the NVIDIA guide.": "NVIDIA 指南补充官方 1B NVFP4 权重与模型卡指定的图片请求接口。",
 
