@@ -137,7 +137,7 @@ for (const [path, lang] of [["/models/", "en"], ["/zh/models/", "zh"]]) {
     const task = page.locator("#models-task-filter");
     const language = page.locator("#models-language-filter");
     const count = page.locator("#models-count");
-    expect(await visible(page)).toHaveLength(40);
+    expect(await visible(page)).toHaveLength(41);
     await expect(task).toHaveAccessibleName(lang === "zh" ? "基准任务" : "Benchmark task");
     await expect(language).toHaveAccessibleName(lang === "zh" ? "评测语言" : "Evaluation language");
     await task.selectOption("mteb-r");
@@ -177,7 +177,7 @@ for (const [path, lang] of [["/models/", "en"], ["/zh/models/", "zh"]]) {
     await page.selectOption("#models-license-filter", "noncommercial");
     expect(await visible(page)).toEqual([]);
     await page.locator("#models-clear-filters").click();
-    expect(await visible(page)).toHaveLength(40);
+    expect(await visible(page)).toHaveLength(41);
     await task.selectOption("cmteb-rerank");
     await expect(page.locator("#models-benchmark-help a")).toHaveAttribute(
       "href", lang === "zh" ? "/zh/models/bge-reranker#cmteb-directions" : "/models/bge-reranker#cmteb-directions",
@@ -237,7 +237,7 @@ for (const locale of ["", "/zh"]) {
     await page.selectOption("#models-task-filter", "beir");
     expect(await visible(page)).toEqual([]);
     await page.locator("#models-clear-filters").click();
-    expect(await visible(page)).toHaveLength(40);
+    expect(await visible(page)).toHaveLength(41);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
