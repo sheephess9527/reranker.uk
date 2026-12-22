@@ -35,8 +35,8 @@ window.I18N_PAGE = { zh: {
     "<strong>Cohere 的模型跑在 Azure AI 上</strong>，Pinecone 说这类请求可能在美国以外处理。这正是上面说的“你的段落会经过另一家厂商”的具体例子。",
   "pinecone-rerank-v0’s {{fact:pinecone-rerank.v0_max_tokens}}-token limit counts the query and the document together, and by default anything longer is cut at the limit without an error, so chunk documents to fit. bge-reranker-v2-m3 defaults the other way and returns an error instead.":
     "pinecone-rerank-v0 的 {{fact:pinecone-rerank.v0_max_tokens}} token 上限是查询和文档合起来算的，超出部分默认直接截断、不报错，所以要先把文档切成合适的块。bge-reranker-v2-m3 的默认做法相反：超长时返回错误。",
-  "_title": "为 pgvector、Qdrant、Elasticsearch 加上重排序 | reranker.uk",
-  "_desc": "如何在向量数据库之上加一层重排序。「宽召回—打分—截断」模式，含 pgvector、Qdrant 与 Elasticsearch 的可用代码，以及 HNSW ef_search、过滤顺序等让重排序看起来没用的坑。",
+  "_title": "为 pgvector、Qdrant 与 Elasticsearch 加重排 | reranker.uk",
+  "_desc": "在向量数据库上加一层重排序：pgvector、Qdrant 与 Elasticsearch 宽召回精排代码，以及 HNSW ef_search 与过滤顺序等常见排坑。",
 
   "<a href=\"/\">Home</a><span>/</span><a href=\"/guides/\">Guides</a><span>/</span>Rerank on a vector database":
     "<a href=\"/\">首页</a><span>/</span><a href=\"/guides/\">指南</a><span>/</span>在向量数据库上做重排序",

@@ -1,8 +1,6 @@
 window.I18N_PAGE = { zh: {
-  "_title":
-    "Contextual AI Rerank v2：能跟随指令的重排序模型 | reranker.uk",
-  "_desc":
-    "Contextual AI Rerank v2 评测（2026 年 10 月）：能跟随指令的重排序模型，有非商用的开源权重（1B、2B、6B）和付费托管 API；怎么写指令、API 价格和限制，以及为什么这里没有可引用的分数。",
+  "_title": "Contextual AI Rerank v2：指令跟随重排序评测 | reranker.uk",
+  "_desc": "Contextual AI Rerank v2：支持任务指令的重排序模型，提供非商用权重（1B/2B/6B）与托管 API；附指令写法、定价限制与无公开分数说明。",
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>Contextual AI Rerank":
     "<a href=\"/\">首页</a><span>/</span><a href=\"/models/\">模型对比</a><span>/</span>Contextual AI Rerank",
   "Open weights + hosted API · Contextual AI · <time datetime=\"2026-10-16\">Updated 16 Oct 2026</time>":

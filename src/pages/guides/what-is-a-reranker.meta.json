@@ -1,6 +1,6 @@
 {
-  "title": "What is a reranker? A plain-English guide to rerank models | reranker.uk",
-  "description": "What is a reranker? A reranker (rerank model) re-scores retrieved candidates by relevance, usually as a second stage after fast retrieval. Learn how rerankers work, why they boost search and RAG quality, and when to use one.",
+  "title": "What Is a Reranker? Plain-English RAG Guide | reranker.uk",
+  "description": "A reranker re-scores retrieved candidates by relevance as a second stage after fast search. Learn how rerank models boost RAG accuracy and when to use one.",
   "canonical": "https://reranker.uk/guides/what-is-a-reranker.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

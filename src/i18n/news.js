@@ -21,10 +21,8 @@ window.I18N_PAGE = { zh: {
     "reranker 厂商的新发布、调价和下线。每条一小段，以厂商自己的页面为出处。不含本站的维护记录，那些在<a href=\"/changelog.html\">更新日志</a>里。",
   "<strong>How this page is kept.</strong> Every morning a script checks Hugging Face and each vendor’s model, pricing and deprecation pages for changes. A person reads the vendor’s own page before anything is written here, and figures are re-checked against it daily. Follow it by <a href=\"/news.rss\">RSS</a>.":
     "<strong>这一页怎么维护。</strong>每天早上有脚本检查 Hugging Face 和各厂商的模型、价格、弃用页面有没有变化。写到这里之前，都先读过厂商自己的页面，数字每天再和它核对一次。可以用 <a href=\"/news.rss\">RSS</a> 订阅。",
-  "_title":
-    "重排序动态：新模型、调价与下线 | reranker.uk",
-  "_desc":
-    "reranker 厂商的新发布、调价和下线：Cohere、Voyage、NVIDIA、Pinecone 等。每条都以厂商自己的页面为出处，可用 RSS 订阅。",
+  "_title": "重排序动态：新模型、调价与下线记录 | reranker.uk",
+  "_desc": "跟踪 Cohere、Voyage、NVIDIA、Qwen、Jina 与 Pinecone 的重排序新发布、调价与下线，每条直链官方一手出处，支持 RSS 订阅。",
   "11 Nov 2026 — sentence-transformers 6.3.0":
     "2026 年 11 月 11 日 —— sentence-transformers 6.3.0",
   "The library most people use to run open rerankers shipped 6.3.0. The release is mostly about multi-vector (ColBERT-style) training; nothing changes for scoring with <code>CrossEncoder</code>. We ran this site’s self-hosting quick start, the GTE and mxbai examples and the ColBERT snippet on it, unchanged.":

@@ -5,7 +5,7 @@ import fs from "fs";
 // This sandbox pre-installs Chromium at a fixed path instead of letting
 // Playwright manage its own download; CI environments don't have that path
 // and run `playwright install` instead, so only pin it when it exists.
-const pinnedChromium = "/opt/pw-browsers/chromium";
+const pinnedChromium = process.env.CHROME_PATH || "/opt/pw-browsers/chromium";
 const executablePath = fs.existsSync(pinnedChromium) ? pinnedChromium : undefined;
 
 export default defineConfig({

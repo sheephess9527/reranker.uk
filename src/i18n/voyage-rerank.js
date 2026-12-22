@@ -59,8 +59,8 @@ window.I18N_PAGE = { zh: {
     "打 67 折",
   "32K token context — great for long documents":
     "32K token 上下文 —— 很适合长文档",
-  "_title": "Voyage rerank-3：按 token 计费的重排序 API 评测 | reranker.uk",
-  "_desc": "Voyage rerank-3 评测（2026 年 10 月）：rerank-3 与 rerank-3-lite，32K 上下文，按 token 计费并各送 2 亿免费 token；旧版 rerank-2.5 有何不同，Python 用法，以及为 RAG 加重排序的优缺点。",
+  "_title": "Voyage rerank-3：按 Token 计费 API 与评测 | reranker.uk",
+  "_desc": "Voyage rerank-3 与 lite 评测：32K 上下文、按 token 计费并送 2 亿免费 token，对比旧版 rerank-2.5、Python 用法与 RAG 取舍。",
 
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>Voyage Rerank": "<a href=\"/\">首页</a><span>/</span><a href=\"/models/\">模型对比</a><span>/</span>Voyage Rerank",
   "Voyage Rerank": "Voyage Rerank",

@@ -25,8 +25,8 @@ window.I18N_PAGE = { zh: {
     "下面这个直接调用的接口配合开源的 v2 权重，是 Mixedbread 到 2026 年为止文档里的用法。SDK 是 <code>mixedbread</code>（旧的 <code>mixedbread_ai</code> 包属于 v1 时代）：",
   "Hosted reranking through Mixedbread Search, now with a listwise, instruction-following model":
     "可通过 Mixedbread Search 使用托管重排序，现在用的是能跟随指令的列表式模型",
-  "_title": "mxbai-rerank：mixedbread-ai 开源重排序模型评测（v1 与 v2）| reranker.uk",
-  "_desc": "mxbai-rerank 评测：mixedbread-ai 的开源权重重排序器，两代都覆盖。v1（DeBERTa-v3，仅英文，浏览器可跑 xsmall）与 v2（基于 Qwen2.5，支持 100+ 种语言含中文）。基准、Python 用法、托管 API。",
+  "_title": "mxbai-rerank (v1/v2)：开源基准与 Python 代码 | reranker.uk",
+  "_desc": "mixedbread-ai mxbai-rerank 两代评测：v1（DeBERTa-v3，xsmall 可跑浏览器）与 v2（Qwen2.5，100+ 语言含中文），附基准、Python 与 API。",
 
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>mxbai-rerank": "<a href=\"/\">首页</a><span>/</span><a href=\"/models/\">模型对比</a><span>/</span>mxbai-rerank",
   "mxbai-rerank": "mxbai-rerank",

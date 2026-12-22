@@ -87,8 +87,6 @@ window.I18N_PAGE = { zh: {
     "然后验证",
   "A suggestion is where to start, not the answer. Line the candidates up in the <a href=\"/guides/compare-rerankers.html\">comparison guide</a> or the <a href=\"/models/\">models table</a>, then <a href=\"/guides/evaluate-reranker.html\">evaluate</a> two of them on fifty of your own queries. The <a href=\"/guides/choose-reranker-scenario.html\">scenario guide</a> explains the reasoning behind each pick.":
     "建议只是起点，不是答案。先在<a href=\"/guides/compare-rerankers.html\">横向对比指南</a>或<a href=\"/models/\">模型对比表</a>里把候选并排看一遍，再拿你自己的五十条查询<a href=\"/guides/evaluate-reranker.html\">评测</a>其中两个。每个推荐背后的理由在<a href=\"/guides/choose-reranker-scenario.html\">场景指南</a>里。",
-  "_title":
-    "reranker 选型向导：我该用哪个 reranker？ | reranker.uk",
-  "_desc":
-    "回答四个问题：排序什么内容、在哪里运行、哪些语言、要不要指令，得到一个 reranker 起点：Cohere、Voyage、Qwen3、bge、GTE、视觉 reranker，或国内的托管 API。",
+  "_title": "Reranker 选型向导：4 步选出合适重排序模型 | reranker.uk",
+  "_desc": "回答 4 个问题（内容模态、部署方式、语言、是否需指令），快速在 Qwen3、bge、GTE、Cohere、Voyage、视觉重排与国内 API 中确定起点。",
 }};

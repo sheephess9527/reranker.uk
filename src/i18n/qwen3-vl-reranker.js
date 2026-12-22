@@ -1,8 +1,6 @@
 window.I18N_PAGE = { zh: {
-  "_title":
-    "Qwen3-VL-Reranker：给图片、截图和视频重排序 | reranker.uk",
-  "_desc":
-    "Qwen3-VL-Reranker 评测（2026 年 10 月）：面向页面图片、截图和视频的 2B 与 8B 多模态重排序模型，Qwen 自己公布的 MMEB-v2、JinaVDR、ViDoRe v3 分数及与 jina-reranker-m0 的对比，sentence-transformers 快速上手，以及托管选项。",
+  "_title": "Qwen3-VL-Reranker (2B/8B)：图片与视频重排序 | reranker.uk",
+  "_desc": "Qwen3-VL-Reranker 2B 与 8B（Apache 2.0）：免 OCR 给页面图片、截图与视频重排序。含 ViDoRe v3 对比 jina-reranker-m0、Python 代码与托管选项。",
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>Qwen3-VL-Reranker":
     "<a href=\"/\">首页</a><span>/</span><a href=\"/models/\">模型对比</a><span>/</span>Qwen3-VL-Reranker",
   "Open weights · Qwen, Alibaba · <time datetime=\"2026-10-15\">Updated 15 Oct 2026</time>":

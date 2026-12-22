@@ -1,6 +1,6 @@
 {
-  "title": "zerank-2: ZeroEntropy’s 4B reranker, Apache 2.0 weights | reranker.uk",
-  "description": "zerank-2 review (Nov 2026): ZeroEntropy’s 4B reranker on Qwen3-4B, Apache 2.0 on Hugging Face, why its hosted API closed in September 2026, ZeroEntropy’s own scores against Cohere rerank-3.5, and a sentence-transformers quick start.",
+  "title": "zerank-2: ZeroEntropy 4B Apache 2.0 Reranker | reranker.uk",
+  "description": "ZeroEntropy zerank-2 (4B on Qwen3-4B, Apache 2.0): Hugging Face weights, why its hosted API closed in Sep 2026, scores vs Cohere 3.5 & Python code.",
   "canonical": "https://reranker.uk/models/zerank.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

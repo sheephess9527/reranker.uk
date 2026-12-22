@@ -1,6 +1,6 @@
 {
-  "title": "Instruction-following rerankers — Contextual AI & task-shaped ranking | reranker.uk",
-  "description": "What instruction-following rerankers add over classic cross-encoders: task instructions, when to use Contextual AI-style APIs, and how to evaluate them on your own labels.",
+  "title": "Instruction-Following Rerankers: Guide & Eval | reranker.uk",
+  "description": "What instruction-following rerankers (Qwen3, Contextual AI) add over classic cross-encoders: writing task prompts, trade-offs & evaluating on your labels.",
   "canonical": "https://reranker.uk/guides/instruction-reranker.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

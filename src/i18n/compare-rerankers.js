@@ -194,8 +194,6 @@ window.I18N_PAGE = { zh: {
     "成本计算器",
   "Per-token and per-search pricing side by side.":
     "按 token 和按次计费的价格并排对比。",
-  "_title":
-    "2026 年最好的 reranker：Qwen3、bge、mxbai、Jina、GTE、Cohere 横向对比 | reranker.uk",
-  "_desc":
-    "在同一评测下横向对比 reranker，而不是各家厂商自己的表：Qwen3-Reranker 对比 bge-reranker-v2-m3，mxbai 和 Jina 的同一次评测，以及规模、许可证、托管 API 价格和选型方法。",
+  "_title": "2026 最佳 Reranker：Qwen3 vs bge/Jina/Cohere | reranker.uk",
+  "_desc": "同一评测口径横评 reranker：Qwen3-Reranker 对比 bge-v2-m3、mxbai、Jina 与 Cohere，附模型体积、开源许可、托管 API 价格与选型路线。",
 }};

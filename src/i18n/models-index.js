@@ -367,8 +367,8 @@ window.I18N_PAGE = {
     "Jina Reranker v3",
   "Voyage rerank-2.5":
     "Voyage rerank-2.5",
-  "_title": "重排序模型对比：cross-encoder、ColBERT、Qwen3 等 | reranker.uk",
-  "_desc": "rerank 模型横向对比：五大成熟家族 + Qwen3-Reranker、Contextual AI、ColBERTv2 等 2026 方向。架构、质量、延迟、语言与成本一览。",
+  "_title": "2026 重排序模型对比：Qwen3、bge、Jina 与 API | reranker.uk",
+  "_desc": "2026 主流 rerank 模型横向对比：Qwen3-Reranker、bge-v2-m3、Jina v3.5、mxbai、Cohere、Voyage、GTE、NVIDIA 与 ColBERT，架构、分数与价格一览。",
 
   "Rerank model comparison": "重排序模型对比",
   "Production stacks mix <strong>cross-encoders</strong>, <strong>listwise</strong> models, <strong>late-interaction</strong>, and instruction APIs. This table puts <strong>2026 open SOTA candidates (Qwen3)</strong> next to proven families (bge, mxbai, Cohere, Jina v3) — architecture, latency, languages, cost, with honest footnotes when score protocols differ.": "生产栈混合 <strong>cross-encoder</strong>、<strong>listwise</strong>、<strong>late-interaction</strong> 与指令 API。本表把 <strong>2026 开源 SOTA 候选（Qwen3）</strong> 与成熟家族（bge、mxbai、Cohere、Jina v3）并列 —— 架构、延迟、语言、成本；分数协议不同时脚注标明。",

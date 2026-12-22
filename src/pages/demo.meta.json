@@ -1,6 +1,6 @@
 {
-  "title": "Live reranker demo — cross-encoder reranking in your browser | reranker.uk",
-  "description": "Try a rerank model live in your browser. Paste a query and candidate passages and a cross-encoder scores and reorders them in real time — 100% client-side with transformers.js, no API key and no cost.",
+  "title": "Live Reranker Demo — Free In-Browser Scoring | reranker.uk",
+  "description": "Test a cross-encoder reranker live in your browser: paste a query and passages to score and reorder in real time via transformers.js — free, no API key.",
   "canonical": "https://reranker.uk/demo.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "website",

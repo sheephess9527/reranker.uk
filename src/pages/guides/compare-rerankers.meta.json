@@ -1,6 +1,6 @@
 {
-  "title": "Best reranker 2026: Qwen3, bge, mxbai, Jina, GTE, Cohere compared | reranker.uk",
-  "description": "Rerankers compared on the same benchmarks, not each vendor's own table: Qwen3-Reranker vs bge-reranker-v2-m3, mxbai and Jina on one run, plus size, licence, hosted API prices and how to decide.",
+  "title": "Best Reranker 2026: Qwen3 vs bge, Jina, Cohere | reranker.uk",
+  "description": "Rerankers compared on shared runs, not vendor cherry-picks: Qwen3-Reranker vs bge-v2-m3, mxbai, Jina & Cohere, with size, licence & API prices.",
   "canonical": "https://reranker.uk/guides/compare-rerankers.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

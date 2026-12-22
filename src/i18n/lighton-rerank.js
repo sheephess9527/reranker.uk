@@ -1,8 +1,6 @@
 window.I18N_PAGE = { zh: {
-  "_title":
-    "LightOn-rerank：文本和页面图片共用一个重排序模型 | reranker.uk",
-  "_desc":
-    "LightOn-rerank 评测（2026 年 10 月）：六个 Apache 2.0 重排序模型（0.8B、2B、4B，各有逐点和列表式两种），能给文本和文档页面图片打分；LightOn 在 ViDoRe V3 和 BEIR 上对比 Qwen3-VL-Reranker 与 jina-reranker-m0 的结果，以及使用方法。",
+  "_title": "LightOn-rerank：文本与页面图片双模态重排序 | reranker.uk",
+  "_desc": "LightOn-rerank（Apache 2.0，0.8B/2B/4B，逐点与列表式）：文本与文档页图合一，含 ViDoRe V3 与 BEIR 对比 Qwen3-VL、jina-m0 及代码。",
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>LightOn-rerank":
     "<a href=\"/\">首页</a><span>/</span><a href=\"/models/\">模型对比</a><span>/</span>LightOn-rerank",
   "Open weights · LightOn · <time datetime=\"2026-10-16\">Updated 16 Oct 2026</time>":

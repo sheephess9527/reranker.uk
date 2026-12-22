@@ -1,6 +1,6 @@
 {
-  "title": "bge-reranker: BAAI open-weight rerank models review | reranker.uk",
-  "description": "bge-reranker review: BAAI's open-weight cross-encoder rerankers. Covers bge-reranker-base, bge-reranker-large, and the multilingual bge-reranker-v2-m3. Benchmarks, Python usage, pros and cons.",
+  "title": "bge-reranker-v2-m3 & Large: Benchmarks & Code | reranker.uk",
+  "description": "Compare BAAI bge-reranker-base, large, v2-m3 (BEIR {{fact:bge-reranker-v2-m3.beir}}, CPU-ready) & v2-gemma ({{fact:bge-reranker-v2-gemma.beir}}): scores, Python code & vs Qwen3.",
   "canonical": "https://reranker.uk/models/bge-reranker.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

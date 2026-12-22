@@ -1,4 +1,7 @@
 window.I18N_PAGE = { zh: {
+  "22 Dec 2026 — Tighten search titles, descriptions and social cards across all 72 pages": "2026 年 12 月 22 日 —— 收紧全站 72 页搜索标题、摘要与社交卡片",
+  "Shortened English and Chinese page titles (≤60 display width) and meta descriptions (≤160) across all 36 page pairs so key model names, sourced benchmarks and Python examples are no longer truncated in search snippets, regenerated social preview cards, and added an automated <code>check:meta</code> gate.": "全面收紧全站 36 组中英文页面的搜索标题（显示宽度 ≤60）与摘要（≤160），让核心模型名、有出处基准分数与 Python 示例不再被搜索引擎截断；同步重新生成社交预览卡片，并新增 <code>check:meta</code> 自动校验门禁。",
+
   "18 Dec 2026 — Add Tencent Yuanbao v1.5-2B and update NIM deployment": "2026 年 12 月 18 日 —— 收录腾讯元宝 v1.5-2B，更新 NIM 部署说明",
   "The comparison table now includes Tencent’s open-weight text reranker. The NVIDIA guide identifies the default NIM model and how to select another supported checkpoint.": "模型对比表新增腾讯开放权重的文本重排模型。NVIDIA 指南补充 NIM 默认模型及切换受支持权重的方法。",
 
@@ -467,7 +470,7 @@ window.I18N_PAGE = { zh: {
     "<strong>Qwen3 行如实修正</strong> —— 移除 8B 无法核实的「~75+」数字；有报告显示 4B 反而略优于它",
   "<strong>Design refresh</strong> — fluid type scale, a real elevation ramp, and one focus-visible treatment site-wide":
     "<strong>视觉改版</strong> —— 流体字号阶梯、成体系的层次阴影，以及全站统一的键盘聚焦样式",
-  "_title": "更新日志 — reranker.uk 版本记录 | reranker.uk",
+  "_title": "更新日志与版本记录 | reranker.uk",
   "_desc": "reranker.uk 发布说明：Demo 功能、新指南、模型对比更新与站点改进。",
 
   "Changelog": "更新日志",

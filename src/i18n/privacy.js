@@ -1,5 +1,5 @@
 window.I18N_PAGE = { zh: {
-  "_title": "隐私说明 — reranker.uk | reranker.uk",
+  "_title": "隐私说明 | reranker.uk",
   "_desc": "reranker.uk 如何处理你的数据：静态页面、不用 cookie 的 Cloudflare Web Analytics、浏览器内 Demo 处理、第三方 CDN 与分享链接。",
 
   "Privacy": "隐私说明",

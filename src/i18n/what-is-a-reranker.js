@@ -3,8 +3,8 @@ window.I18N_PAGE = { zh: {
     "继续阅读",
   "Fundamentals · ~7 min read · <time datetime=\"2026-06-21\">Updated 21 Jun 2026</time>":
     "基础 · 约 7 分钟阅读 · <time datetime=\"2026-06-21\">更新于 2026 年 6 月 21 日</time>",
-  "_title": "什么是 reranker？rerank 模型通俗指南 | reranker.uk",
-  "_desc": "什么是 reranker？重排序器（rerank 模型）会按相关性对检索到的候选重新打分，通常作为快速检索之后的第二阶段。了解 reranker 的工作原理、它如何提升搜索与 RAG 质量，以及何时该用它。",
+  "_title": "什么是 Reranker？RAG 重排序模型通俗指南 | reranker.uk",
+  "_desc": "重排序器（reranker）作为快速检索后的第二阶段，按相关性重新打分。通俗讲清 rerank 原理、为何能提升搜索与 RAG 质量，以及适用场景。",
 
   "<a href=\"/\">Home</a><span>/</span><a href=\"/guides/what-is-a-reranker.html\">Guides</a><span>/</span>What is a reranker": "<a href=\"/\">首页</a><span>/</span><a href=\"/guides/what-is-a-reranker.html\">指南</a><span>/</span>什么是 reranker",
   "What is a reranker?": "什么是 reranker？",

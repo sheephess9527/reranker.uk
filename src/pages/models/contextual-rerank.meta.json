@@ -1,6 +1,6 @@
 {
-  "title": "Contextual AI Rerank v2: instruction-following reranker | reranker.uk",
-  "description": "Contextual AI Rerank v2 review (Oct 2026): an instruction-following reranker as non-commercial open weights (1B, 2B, 6B) or a paid hosted API, how to write instructions, API prices and limits, and why there are no scores to cite.",
+  "title": "Contextual AI Rerank v2: Instruction Reranker | reranker.uk",
+  "description": "Contextual AI Rerank v2: instruction-following reranker as non-commercial weights (1B/2B/6B) or paid API. Prompt tips, pricing, limits & benchmark notes.",
   "canonical": "https://reranker.uk/models/contextual-rerank.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

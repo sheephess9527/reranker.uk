@@ -1,6 +1,6 @@
 {
-  "title": "How to self-host a reranker — sentence-transformers, GPU, serving | reranker.uk",
-  "description": "Practical guide to self-hosting cross-encoder rerankers: model choice (bge, mxbai, Jina), sentence-transformers quick start, FastAPI serving, and production ops.",
+  "title": "Self-Host a Reranker: GPU, FastAPI & Python | reranker.uk",
+  "description": "Practical guide to self-hosting rerankers: pick between bge, Qwen3, mxbai & GTE, load with sentence-transformers, serve via FastAPI & size GPU memory.",
   "canonical": "https://reranker.uk/guides/self-host-reranker.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

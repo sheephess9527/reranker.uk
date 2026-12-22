@@ -1,6 +1,6 @@
 {
-  "title": "Jina Reranker v3.5: listwise, licence and pricing review | reranker.uk",
-  "description": "Jina Reranker review (Oct 2026): jina-reranker-v3.5 is a 0.6B listwise model scoring 63.20 nDCG@10 on BEIR in Jina's own test. Note the v2, v3 and v3.5 weights are CC BY-NC 4.0, non-commercial. Benchmarks, API usage and the browser tiny model.",
+  "title": "Jina Reranker v3.5: Listwise, Licence & Prices | reranker.uk",
+  "description": "Jina Reranker v3.5 (0.6B listwise, BEIR {{fact:jina-reranker-v3.5.jina2026_beir}}): CC BY-NC 4.0 non-commercial weights warning, benchmarks, API usage & browser tiny model.",
   "canonical": "https://reranker.uk/models/jina-reranker.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

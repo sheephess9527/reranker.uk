@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" >
   <meta name="viewport" content="width=device-width, initial-scale=1.0" >
-  <title>更新日志 — reranker.uk 版本记录 | reranker.uk</title>
+  <title>更新日志与版本记录 | reranker.uk</title>
   <meta name="description" content="reranker.uk 发布说明：Demo 功能、新指南、模型对比更新与站点改进。" >
   <link rel="canonical" href="https://reranker.uk/zh/changelog" >
   <link rel="alternate" hreflang="en" href="https://reranker.uk/changelog" >
@@ -17,7 +17,7 @@
   <link rel="manifest" href="/site.webmanifest" >
   <link rel="alternate" type="application/rss+xml" title="reranker.uk changelog" href="https://reranker.uk/changelog.rss" >
   <meta property="og:type" content="website" >
-  <meta property="og:title" content="更新日志 — reranker.uk 版本记录 | reranker.uk" >
+  <meta property="og:title" content="更新日志与版本记录 | reranker.uk" >
   <meta property="og:description" content="reranker.uk 发布说明：Demo 功能、新指南、模型对比更新与站点改进。" >
   <meta property="og:url" content="https://reranker.uk/zh/changelog" >
   <meta property="og:site_name" content="reranker.uk" >
@@ -27,13 +27,13 @@
   <meta property="og:image" content="https://reranker.uk/assets/og/zh/changelog.jpg?v=bd81e0c8c5" >
   <meta property="og:image:width" content="1200" >
   <meta property="og:image:height" content="630" >
-  <meta property="og:image:alt" content="更新日志 — reranker.uk 版本记录 | reranker.uk" >
+  <meta property="og:image:alt" content="更新日志与版本记录 | reranker.uk" >
   <meta name="twitter:image" content="https://reranker.uk/assets/og/zh/changelog.jpg?v=bd81e0c8c5" >
   <script>var t=null;try{t=localStorage.getItem("rr_theme");}catch(e){}if(t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light";</script>
   <link rel="preload" href="/assets/css/style.css?v=867a1699b1" as="style" >
   <link rel="stylesheet" href="/assets/css/style.css?v=867a1699b1" >
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://reranker.uk/zh/"},{"@type":"ListItem","position":2,"name":"更新日志","item":"https://reranker.uk/zh/changelog"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://reranker.uk/zh/"},{"@type":"ListItem","position":2,"name":"更新日志与版本记录","item":"https://reranker.uk/zh/changelog"}]}</script>
 
 </head>
 <body>
@@ -77,6 +77,7 @@
     </section>
 
     <section class="section container narrow">
+      <article class="changelog-entry"><h2 id="2026-12-22-serp-meta">2026 年 12 月 22 日 —— 收紧全站 72 页搜索标题、摘要与社交卡片</h2><p>全面收紧全站 36 组中英文页面的搜索标题（显示宽度 ≤60）与摘要（≤160），让核心模型名、有出处基准分数与 Python 示例不再被搜索引擎截断；同步重新生成社交预览卡片，并新增 <code>check:meta</code> 自动校验门禁。</p></article>
       <article class="changelog-entry"><h2 id="2026-12-18-yuanbao-nim">2026 年 12 月 18 日 —— 收录腾讯元宝 v1.5-2B，更新 NIM 部署说明</h2><p>模型对比表新增腾讯开放权重的文本重排模型。NVIDIA 指南补充 NIM 默认模型及切换受支持权重的方法。</p></article>
       <article class="changelog-entry"><h2 id="2026-12-02-nvfp4">2026 年 12 月 2 日 —— NVIDIA 1B NVFP4 部署说明</h2><p>NVIDIA 指南补充官方 1B NVFP4 权重与模型卡指定的图片请求接口。</p></article>
       <article class="changelog-entry"><h2 id="2026-12-02-chinese-kb">2026 年 12 月 2 日 —— 中文客服检索对照实验</h2><p>评测指南新增八条查询的逐条结果、BM25 基线、重排耗时及可复跑的 CPU 脚本。</p></article>
@@ -98,11 +99,11 @@
         <h2 id="2026-11-22-generated-pages">2026 年 11 月 22 日 —— 发布评测筛选页面并补录 Horizon-Labs small</h2>
         <p>基准任务与评测语言筛选已在源码中实现，但线上模型表仍缺少这些控件。现已重新构建中英文页面，包括可展开的评测依据和 BGE 详情页。CI 增加了生成页面与已提交文件的一致性检查，避免测试通过却仍发布旧文件。另补录 Horizon-Labs multilingual-reranker-small 作为 CPU 候选，规模、训练长度和独立的 MIRACL 抽样协议均有来源。这是旧模型补录，不是新发布。</p>
       </article>
-      <article class="changelog-entry">
+<details class="changelog-month"><summary>2026 年 11 月更早的更新（19 条）</summary><article class="changelog-entry">
         <h2 id="2026-11-22-benchmark-filters">2026 年 11 月 22 日 —— 模型对比表新增评测筛选</h2>
         <p><a href="/zh/models/">模型对比表</a>可按基准任务和评测语言筛选。展开成绩可查看来源、数据集、评测口径和核验日期。中→英与英→中可分别筛选。</p>
       </article>
-<details class="changelog-month"><summary>2026 年 11 月更早的更新（18 条）</summary><article class="changelog-entry">
+<article class="changelog-entry">
         <h2 id="2026-11-22-cost-comparison">2026 年 11 月 22 日 —— 成本计算器优先显示当前报价</h2>
         <p><a href="/zh/rerank-cost-calculator">成本计算器</a>把历史报价列在当前报价下方，且不计入最低成本估算。中文版结果中的链接现在会打开中文页面。点击链接后返回时，会按恢复的输入重新计算。</p>
       </article>
@@ -661,6 +662,7 @@
         </ul>
       </article></details>
 
+      
 
 
 

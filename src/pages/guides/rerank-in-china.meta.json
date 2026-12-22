@@ -1,6 +1,6 @@
 {
-  "title": "Reranking in mainland China — Alibaba Cloud, SiliconFlow or self-host | reranker.uk",
-  "description": "How to add a reranker from mainland China: Alibaba Cloud Model Studio (qwen3-rerank), SiliconFlow (hosted bge-reranker-v2-m3 and Qwen3-Reranker) or self-hosting via hf-mirror and ModelScope — prices in yuan, Chinese benchmark scores and code.",
+  "title": "Reranking in China: Bailian, SiliconFlow, GPU | reranker.uk",
+  "description": "Add reranking from mainland China: Alibaba Bailian (qwen3-rerank), SiliconFlow (bge-v2-m3, Qwen3) or self-host via hf-mirror/ModelScope. CNY prices & code.",
   "canonical": "https://reranker.uk/guides/rerank-in-china.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

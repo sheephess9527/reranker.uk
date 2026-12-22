@@ -1,6 +1,6 @@
 {
-  "title": "Choose a reranker by scenario — RAG, support, legal, code | reranker.uk",
-  "description": "Decision guide: which rerank model fits RAG pipelines, customer support, legal search, or code retrieval. Scenario matrix with model recommendations and demo presets.",
+  "title": "Choose a Reranker: RAG, Support, Legal & Code | reranker.uk",
+  "description": "Match the right rerank model to your workload: RAG, customer support, legal search, or code retrieval. Includes a scenario matrix, model picks & demo presets.",
   "canonical": "https://reranker.uk/guides/choose-reranker-scenario.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

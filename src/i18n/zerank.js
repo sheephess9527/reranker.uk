@@ -1,10 +1,8 @@
 window.I18N_PAGE = { zh: {
   "Deciding between them? <a href=\"/guides/compare-rerankers.html\">Compare the rerankers on the same benchmarks →</a>":
     "正在几个模型之间犹豫？<a href=\"/guides/compare-rerankers.html\">在同一评测下对比这些 reranker →</a>",
-  "_title":
-    "zerank-2：ZeroEntropy 的 4B 重排序模型，Apache 2.0 权重 | reranker.uk",
-  "_desc":
-    "zerank-2 评测（2026 年 11 月）：基于 Qwen3-4B 的 ZeroEntropy 4B 重排序模型，Hugging Face 上的 Apache 2.0 权重，托管 API 随公司并入 Notion 于 2026 年 9 月 4 日关停，ZeroEntropy 自己对比 Cohere rerank-3.5 的分数，以及 sentence-transformers 快速上手。",
+  "_title": "zerank-2：ZeroEntropy 4B Apache 2.0 重排序 | reranker.uk",
+  "_desc": "ZeroEntropy zerank-2（基于 Qwen3-4B，Apache 2.0）：HF 权重、托管 API 随并入 Notion 关停始末、对比 Cohere 3.5 分数与 Python 代码。",
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>zerank-2":
     "<a href=\"/\">首页</a><span>/</span><a href=\"/models/\">模型对比</a><span>/</span>zerank-2",
   "Open weights · ZeroEntropy, now part of Notion · <time datetime=\"2026-11-20\">Updated 20 Nov 2026</time>":

@@ -1,6 +1,6 @@
 {
-  "title": "Reranking didn't improve results — 7 reasons why | reranker.uk",
-  "description": "Added a reranker and saw no improvement? The usual causes are retrieval recall, too small a candidate pool, silent truncation at the model's token limit, oversized chunks, language mismatch, and misreading uncalibrated scores. A diagnostic walkthrough with a checklist.",
+  "title": "Reranker Didn't Help? 7 Causes & Checklist | reranker.uk",
+  "description": "Added a reranker and saw no lift? Check 7 real causes: weak recall, tiny top-k, silent token truncation, oversized chunks, language mismatch & score scaling.",
   "canonical": "https://reranker.uk/guides/reranking-not-working.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

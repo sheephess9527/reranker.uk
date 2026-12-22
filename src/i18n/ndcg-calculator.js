@@ -69,8 +69,6 @@ window.I18N_PAGE = { zh: {
     "重排序没起作用",
   "What to check when the numbers don’t move.":
     "数字没有变化时该检查什么。",
-  "_title":
-    "NDCG 与 MRR 计算器：重排序有没有用？ | reranker.uk",
-  "_desc":
-    "粘贴每条查询候选的相关度标签（重排序前后各一份），在浏览器里算出 NDCG@k、MRR 和 Hit@1，不上传任何数据。",
+  "_title": "NDCG 与 MRR 计算器：验证重排序是否有效 | reranker.uk",
+  "_desc": "粘贴重排序前后的候选相关度标签，直接在浏览器计算 NDCG@k、MRR 与 Hit@1，量化 reranker 收益，数据全程不上传。",
 }};

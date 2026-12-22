@@ -17,8 +17,8 @@ window.I18N_PAGE = {
     "pipeline.caption": "返回 50–100 个候选的是检索器。把这份名单砍到前 5 个、再送给 LLM 的，是重排序器。",
   },
   zh: {
-  "_title": "Reranker 是什么？浏览器内免费体验重排序模型 | reranker.uk",
-  "_desc": "免费在浏览器里体验 Reranker（重排序模型）。纯客户端运行，无需 API Key，保护隐私。学习 reranker 原理，对比开源与托管模型，测算成本与 NDCG 提升。",
+  "_title": "Reranker 重排序指南：模型对比与浏览器 Demo | reranker.uk",
+  "_desc": "实用的 RAG 重排序指南：在同口径基准下对比 Qwen3、bge-v2-m3、Jina、Cohere 与 Voyage，估算 API 成本，并直接在浏览器里免费体验 Demo。",
 
   "Reranker · rerank model · rerank for RAG": "Reranker · rerank 模型 · 为 RAG 重排序",
   "Understand rerankers. Then watch one run in your browser.": "读懂 reranker，再亲眼看它在你的浏览器里运行。",

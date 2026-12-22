@@ -73,8 +73,8 @@ window.I18N_PAGE = { zh: {
     "32,000 token 上下文窗口",
   "Consistent quality across 100+ languages":
     "在 100+ 语言上质量稳定",
-  "_title": "Cohere Rerank 5：托管重排序 API 评测 | reranker.uk",
-  "_desc": "Cohere Rerank 5 评测（2026 年 10 月）：rerank-v5.0-pro 与 rerank-v5.0-fast、校准过的分数和 Context Focus、相比 Rerank 4 有什么变化、价格、Python 与 Node SDK 用法，以及为 RAG 选型的优缺点。",
+  "_title": "Cohere Rerank 5：定价、SDK 与 RAG 评测 | reranker.uk",
+  "_desc": "Cohere Rerank 5（pro/fast）评测：校准分数、Context Focus、相对 Rerank 4 的变化、按 token 计费、Python/Node SDK 代码与 RAG 优缺点。",
 
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>Cohere Rerank": "<a href=\"/\">首页</a><span>/</span><a href=\"/models/\">模型对比</a><span>/</span>Cohere Rerank",
   "Cohere Rerank": "Cohere Rerank",

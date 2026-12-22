@@ -8,53 +8,53 @@ Benchmark figures carry their protocol: rows marked with an asterisk on /models/
 
 ## Guides
 
-- [Choose a reranker by scenario — RAG, support, legal, code](https://reranker.uk/guides/choose-reranker-scenario): Decision guide: which rerank model fits RAG pipelines, customer support, legal search, or code retrieval.
-- [Best reranker 2026: Qwen3, bge, mxbai, Jina, GTE, Cohere compared](https://reranker.uk/guides/compare-rerankers): Rerankers compared on the same benchmarks, not each vendor's own table: Qwen3-Reranker vs bge-reranker-v2-m3, mxbai and Jina on one run, plus size, licence, hosted API prices and how to decide.
-- [Cross-encoder vs bi-encoder: the difference, with examples](https://reranker.uk/guides/cross-encoder-vs-bi-encoder): Cross-encoder vs bi-encoder explained: bi-encoders embed query and document separately (fast, scalable retrieval); cross-encoders score the pair together (accurate reranking).
-- [How to evaluate rerankers — NDCG, MRR, and labelled queries](https://reranker.uk/guides/evaluate-reranker): Practical guide to evaluating rerank models: build a labelled query set, measure NDCG@k and MRR, compare before/after reranking, and regression-test pipeline changes.
-- [Hybrid retrieval + reranking — BM25, vectors, then rerank](https://reranker.uk/guides/hybrid-retrieval-rerank): How to combine BM25 and vector search for better recall, then use a cross-encoder reranker to fix ordering.
-- [Instruction-following rerankers — Contextual AI & task-shaped ranking](https://reranker.uk/guides/instruction-reranker): What instruction-following rerankers add over classic cross-encoders: task instructions, when to use Contextual AI-style APIs, and how to evaluate them on your own labels.
-- [Late-interaction reranking — ColBERTv2 & when to skip cross-encoders](https://reranker.uk/guides/late-interaction-rerank): Guide to late-interaction rerankers (ColBERTv2): how they differ from cross-encoders and bi-encoders, when to skip reranking, and how to combine architectures in 2026 stacks.
-- [Reranking in mainland China — Alibaba Cloud, SiliconFlow or self-host](https://reranker.uk/guides/rerank-in-china): How to add a reranker from mainland China: Alibaba Cloud Model Studio (qwen3-rerank), SiliconFlow (hosted bge-reranker-v2-m3 and Qwen3-Reranker) or self-hosting via hf-mirror and ModelScope — price…
-- [How to add reranking to your RAG pipeline — practical guide](https://reranker.uk/guides/rerank-rag): Step-by-step guide to adding a rerank model to RAG: retrieve 50–100 candidates with vector search, rerank with a cross-encoder, keep the top 5 for the prompt.
-- [Add a reranker to pgvector, Qdrant or Elasticsearch](https://reranker.uk/guides/rerank-vector-database): How to add a rerank stage on top of a vector database. The retrieve-wide-then-rerank pattern with working code for pgvector, Qdrant and Elasticsearch, plus HNSW ef_search, filtering order, and the…
-- [Reranking didn't improve results — 7 reasons why](https://reranker.uk/guides/reranking-not-working): Added a reranker and saw no improvement? The usual causes are retrieval recall, too small a candidate pool, silent truncation at the model's token limit, oversized chunks, language mismatch, and mi…
-- [How to self-host a reranker — sentence-transformers, GPU, serving](https://reranker.uk/guides/self-host-reranker): Practical guide to self-hosting cross-encoder rerankers: model choice (bge, mxbai, Jina), sentence-transformers quick start, FastAPI serving, and production ops.
-- [What is a reranker? A plain-English guide to rerank models](https://reranker.uk/guides/what-is-a-reranker): What is a reranker? A reranker (rerank model) re-scores retrieved candidates by relevance, usually as a second stage after fast retrieval.
+- [Choose a Reranker: RAG, Support, Legal & Code](https://reranker.uk/guides/choose-reranker-scenario): Match the right rerank model to your workload: RAG, customer support, legal search, or code retrieval.
+- [Best Reranker 2026: Qwen3 vs bge, Jina, Cohere](https://reranker.uk/guides/compare-rerankers): Rerankers compared on shared runs, not vendor cherry-picks: Qwen3-Reranker vs bge-v2-m3, mxbai, Jina & Cohere, with size, licence & API prices.
+- [Cross-Encoder vs Bi-Encoder: Examples & Guide](https://reranker.uk/guides/cross-encoder-vs-bi-encoder): Bi-encoders embed query and docs separately for fast recall; cross-encoders score pairs jointly for high precision.
+- [How to Evaluate Rerankers: NDCG, MRR & Labels](https://reranker.uk/guides/evaluate-reranker): Evaluate rerank models on your own queries: build a labelled set, measure NDCG@k & MRR before/after reranking, and regression-test RAG pipeline changes.
+- [Hybrid Retrieval + Reranking: BM25 & Vectors](https://reranker.uk/guides/hybrid-retrieval-rerank): Combine BM25 and vector search for high recall, then apply a cross-encoder reranker to fix ordering.
+- [Instruction-Following Rerankers: Guide & Eval](https://reranker.uk/guides/instruction-reranker): What instruction-following rerankers (Qwen3, Contextual AI) add over classic cross-encoders: writing task prompts, trade-offs & evaluating on your labels.
+- [Late-Interaction Reranking: ColBERTv2 Guide](https://reranker.uk/guides/late-interaction-rerank): Guide to late-interaction models (ColBERTv2 & BreadBowl): how MaxSim differs from cross-encoders & bi-encoders, when to skip reranking & hybrid 2026 stacks.
+- [Reranking in China: Bailian, SiliconFlow, GPU](https://reranker.uk/guides/rerank-in-china): Add reranking from mainland China: Alibaba Bailian (qwen3-rerank), SiliconFlow (bge-v2-m3, Qwen3) or self-host via hf-mirror/ModelScope.
+- [How to Add a Reranker to RAG (Python Guide)](https://reranker.uk/guides/rerank-rag): Add reranking to RAG step by step: retrieve top 50–100 with vector search, rerank to top 5 with a cross-encoder.
+- [Add a Reranker to pgvector, Qdrant & Elastic](https://reranker.uk/guides/rerank-vector-database): Add a rerank stage on top of pgvector, Qdrant or Elasticsearch: retrieve-wide-then-rerank code, HNSW ef_search tuning, filter order & common recall traps.
+- [Reranker Didn't Help? 7 Causes & Checklist](https://reranker.uk/guides/reranking-not-working): Added a reranker and saw no lift? Check 7 real causes: weak recall, tiny top-k, silent token truncation, oversized chunks, language mismatch & score scaling.
+- [Self-Host a Reranker: GPU, FastAPI & Python](https://reranker.uk/guides/self-host-reranker): Practical guide to self-hosting rerankers: pick between bge, Qwen3, mxbai & GTE, load with sentence-transformers, serve via FastAPI & size GPU memory.
+- [What Is a Reranker? Plain-English RAG Guide](https://reranker.uk/guides/what-is-a-reranker): A reranker re-scores retrieved candidates by relevance as a second stage after fast search.
 
 ## Model reviews
 
-- [bge-reranker: BAAI open-weight rerank models review](https://reranker.uk/models/bge-reranker): bge-reranker review: BAAI's open-weight cross-encoder rerankers. Covers bge-reranker-base, bge-reranker-large, and the multilingual bge-reranker-v2-m3.
-- [Cohere Rerank 5: hosted rerank API review](https://reranker.uk/models/cohere-rerank): Cohere Rerank 5 review (Oct 2026): rerank-v5.0-pro and rerank-v5.0-fast, calibrated scores and Context Focus, what changed from Rerank 4, pricing, Python and Node SDK usage, pros and cons for RAG.
-- [Contextual AI Rerank v2: instruction-following reranker](https://reranker.uk/models/contextual-rerank): Contextual AI Rerank v2 review (Oct 2026): an instruction-following reranker as non-commercial open weights (1B, 2B, 6B) or a paid hosted API, how to write instructions, API prices and limits, and…
-- [GTE rerankers: small Apache 2.0 cross-encoders from Alibaba](https://reranker.uk/models/gte-reranker): GTE reranker review (Oct 2026): gte-reranker-modernbert-base (149M, English) and gte-multilingual-reranker-base (306M, 70+ languages), both 8,192 tokens and Apache 2.0, their scores and whose they…
-- [Jina Reranker v3.5: listwise, licence and pricing review](https://reranker.uk/models/jina-reranker): Jina Reranker review (Oct 2026): jina-reranker-v3.5 is a 0.6B listwise model scoring 63.20 nDCG@10 on BEIR in Jina's own test.
-- [LightOn-rerank: one reranker for text and page images](https://reranker.uk/models/lighton-rerank): LightOn-rerank review (Oct 2026): six Apache 2.0 rerankers (0.8B, 2B, 4B, pointwise or listwise) that score text and document page images, LightOn's ViDoRe V3 and BEIR runs against Qwen3-VL-Reranke…
-- [mxbai-rerank: mixedbread-ai open-weight rerankers, v1 and v2](https://reranker.uk/models/mxbai-rerank): mxbai-rerank review: mixedbread-ai's open-weight rerankers, both generations. v1 (DeBERTa-v3, English-only, browser-runnable xsmall) and v2 (Qwen2.5-based, 100+ languages incl.
-- [NVIDIA Nemotron rerankers: Nemotron-3.5 1B, 8B and llama-nemotron](https://reranker.uk/models/nvidia-rerank): NVIDIA Nemotron-3.5 1B and 8B rerankers for text and page images, official 8B NVFP4 weights and older llama-nemotron models.
-- [Qwen3-Reranker: 0.6B / 4B / 8B open-weight review](https://reranker.uk/models/qwen-reranker): Qwen3-Reranker review (Oct 2026): when to use 0.6B, 4B or 8B, Qwen's own MTEB-R and other scores and how they were measured, task instructions, a sentence-transformers quick start, and trade-offs v…
-- [Qwen3-VL-Reranker: rerank images, screenshots and video](https://reranker.uk/models/qwen3-vl-reranker): Qwen3-VL-Reranker review (Oct 2026): the 2B and 8B multimodal rerankers for page images, screenshots and video, Qwen’s own MMEB-v2, JinaVDR and ViDoRe v3 scores against jina-reranker-m0, a sentence…
-- [Voyage rerank-3: per-token rerank API review](https://reranker.uk/models/voyage-rerank): Voyage rerank-3 review (Oct 2026): rerank-3 and rerank-3-lite, 32K context, per-token pricing with 200M free tokens, how the older rerank-2.5 differs, Python usage, pros and cons for RAG.
-- [zerank-2: ZeroEntropy’s 4B reranker, Apache 2.0 weights](https://reranker.uk/models/zerank): zerank-2 review (Nov 2026): ZeroEntropy’s 4B reranker on Qwen3-4B, Apache 2.0 on Hugging Face, why its hosted API closed in September 2026, ZeroEntropy’s own scores against Cohere rerank-3.5, and a…
+- [bge-reranker-v2-m3 & Large: Benchmarks & Code](https://reranker.uk/models/bge-reranker): Compare BAAI bge-reranker-base, large, v2-m3 (BEIR {{fact:bge-reranker-v2-m3.beir}}, CPU-ready) & v2-gemma ({{fact:bge-reranker-v2-gemma.beir}}): scores, Python code & vs Qwen3.
+- [Cohere Rerank 5: Pricing, API & RAG Review](https://reranker.uk/models/cohere-rerank): Cohere Rerank 5 (pro & fast): calibrated scores, Context Focus, changes from Rerank 4, per-token pricing, Python/Node SDK examples & RAG trade-offs.
+- [Contextual AI Rerank v2: Instruction Reranker](https://reranker.uk/models/contextual-rerank): Contextual AI Rerank v2: instruction-following reranker as non-commercial weights (1B/2B/6B) or paid API.
+- [GTE Rerankers (ModernBERT & Multilingual)](https://reranker.uk/models/gte-reranker): Alibaba GTE rerankers (Apache 2.0, 8K context): gte-reranker-modernbert-base (149M, EN) & multilingual-base (306M, 70+ langs).
+- [Jina Reranker v3.5: Listwise, Licence & Prices](https://reranker.uk/models/jina-reranker): Jina Reranker v3.5 (0.6B listwise, BEIR {{fact:jina-reranker-v3.5.jina2026_beir}}): CC BY-NC 4.0 non-commercial weights warning, benchmarks, API usage & browser tiny model.
+- [LightOn-rerank: Text & Page Image Rerankers](https://reranker.uk/models/lighton-rerank): LightOn-rerank (Apache 2.0, 0.8B/2B/4B, pointwise & listwise): one model for text & page images.
+- [mxbai-rerank (v1 & v2): Benchmarks & Python](https://reranker.uk/models/mxbai-rerank): mixedbread-ai mxbai-rerank v1 (DeBERTa-v3, browser-ready xsmall) & v2 (Qwen2.5, 100+ langs incl.
+- [NVIDIA Nemotron-3.5 Rerankers (1B, 8B, NVFP4)](https://reranker.uk/models/nvidia-rerank): NVIDIA Nemotron-3.5 1B & 8B rerankers for text & page images, official 8B/1B NVFP4 weights & llama-nemotron.
+- [Qwen3-Reranker (0.6B/4B/8B): Benchmarks & Code](https://reranker.uk/models/qwen-reranker): Why Qwen3-Reranker-4B beats 8B on English (MTEB-R {{fact:qwen3-reranker-4b.mteb_r}}) & FollowIR: 0.6B vs 4B vs 8B, scores vs bge-v2-m3, Python code.
+- [Qwen3-VL-Reranker (2B/8B): Image & Video Guide](https://reranker.uk/models/qwen3-vl-reranker): Qwen3-VL-Reranker 2B & 8B (Apache 2.0): rerank page images, screenshots & video without OCR.
+- [Voyage rerank-3: Per-Token API & RAG Review](https://reranker.uk/models/voyage-rerank): Voyage rerank-3 & rerank-3-lite: 32K context, per-token pricing with 200M free tokens, differences from rerank-2.5, Python SDK usage & RAG trade-offs.
+- [zerank-2: ZeroEntropy 4B Apache 2.0 Reranker](https://reranker.uk/models/zerank): ZeroEntropy zerank-2 (4B on Qwen3-4B, Apache 2.0): Hugging Face weights, why its hosted API closed in Sep 2026, scores vs Cohere 3.5 & Python code.
 
 ## Tools
 
-- [Live reranker demo — cross-encoder reranking in your browser](https://reranker.uk/demo): Try a rerank model live in your browser. Paste a query and candidate passages and a cross-encoder scores and reorders them in real time — 100% client-side with transformers.js, no API key and no cost.
-- [NDCG and MRR calculator: did your reranker help?](https://reranker.uk/ndcg-calculator): Paste the relevance labels of each query's candidates before and after reranking and read off NDCG@k, MRR and Hit@1.
-- [Rerank cost calculator — Cohere vs Voyage pricing](https://reranker.uk/rerank-cost-calculator): Estimate what reranking costs per month. Cohere Rerank 5 and Voyage rerank-3 bill per token; Cohere Rerank 4 bills per search, counting long documents once per 500 tokens.
-- [Which reranker should I use? A four-question picker](https://reranker.uk/reranker-picker): Answer four questions (what you rank, where it runs, which languages, whether you need instructions) and get a starting point: Cohere, Voyage, Qwen3, bge, GTE, a visual reranker, or a hosted API in…
+- [Live Reranker Demo — Free In-Browser Scoring](https://reranker.uk/demo): Test a cross-encoder reranker live in your browser: paste a query and passages to score and reorder in real time via transformers.js — free, no API key.
+- [NDCG & MRR Calculator: Test Your Reranker](https://reranker.uk/ndcg-calculator): Paste relevance labels before and after reranking to compute NDCG@k, MRR & Hit@1 instantly.
+- [Rerank Cost Calculator: Cohere vs Voyage API](https://reranker.uk/rerank-cost-calculator): Estimate monthly reranking API cost: compare Cohere Rerank 5 & Voyage rerank-3 (per-token) against Cohere Rerank 4 (per-search) at your query volume.
+- [Reranker Picker: Which Rerank Model Fits You?](https://reranker.uk/reranker-picker): Answer 4 questions (modality, self-host vs API, languages, instructions) to pick between Qwen3, bge, GTE, Cohere, Voyage, visual rerankers & China APIs.
 
 ## Index pages
 
-- [Reranker guides — fundamentals to production](https://reranker.uk/guides/): All reranker.uk guides: what is a reranker, cross-encoder vs bi-encoder, RAG integration, hybrid retrieval, and how to evaluate rerank models.
-- [Reranker — what it is, how it works, and a live in-browser demo](https://reranker.uk/): A practical guide to rerankers for search and RAG: what a rerank model is, cross-encoder vs bi-encoder, how to add reranking to RAG, model comparisons (bge, Cohere, Jina, Voyage), and a free demo t…
-- [Rerank model comparison 2026: Qwen3, Jina v3.5, bge, mxbai](https://reranker.uk/models/): 2026 reranker comparison: Qwen3-Reranker 0.6B/4B/8B, Jina v3.5 listwise, bge, mxbai, Cohere, Voyage, GTE ModernBERT, NVIDIA, ColBERT, instruction APIs.
+- [Reranker Guides — Fundamentals to Production](https://reranker.uk/guides/): All reranker.uk guides: what is a reranker, cross-encoder vs bi-encoder, RAG integration, hybrid retrieval, self-hosting, and evaluation.
+- [Rerankers for RAG: Benchmarks, Guides & Demo](https://reranker.uk/): Practical RAG reranker guide: compare Qwen3, bge-v2-m3, Jina, Cohere & Voyage on shared benchmarks, estimate API costs, and run a browser demo.
+- [Reranker Models 2026: Qwen3, bge, Jina & APIs](https://reranker.uk/models/): 2026 reranker comparison: Qwen3-Reranker 0.6B/4B/8B, Jina v3.5 listwise, bge, mxbai, Cohere, Voyage, GTE ModernBERT, NVIDIA, ColBERT, instruction APIs.
 
 ## About
 
-- [Changelog — reranker.uk updates](https://reranker.uk/changelog): Release notes for reranker.uk: demo features, new guides, model comparison updates, and site improvements.
-- [Reranker news: new models, price changes, deprecations](https://reranker.uk/news): New reranker releases, price changes and retirements from Cohere, Voyage, NVIDIA, Pinecone and others.
-- [Privacy — reranker.uk](https://reranker.uk/privacy): How reranker.uk handles your data: static pages, cookie-free Cloudflare Web Analytics, in-browser demo processing, third-party CDNs, and share links.
+- [Changelog & Site Updates](https://reranker.uk/changelog): Release notes for reranker.uk: demo features, new guides, model comparison updates, and site improvements.
+- [Reranker News: Releases, Pricing & Retirements](https://reranker.uk/news): Verified reranker releases, API price changes & model retirements from Cohere, Voyage, NVIDIA, Qwen, Jina & Pinecone.
+- [Privacy Policy](https://reranker.uk/privacy): How reranker.uk handles your data: static pages, cookie-free Cloudflare Web Analytics, in-browser demo processing, third-party CDNs, and share links.
 
 ## Also
 

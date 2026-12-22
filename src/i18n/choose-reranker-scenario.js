@@ -57,8 +57,8 @@ window.I18N_PAGE = { zh: {
     "在一张表里对比所有模型和托管 API，一键跳转到 Demo。",
   "Decision guide · ~8 min read · <time datetime=\"2026-10-12\">Updated 12 Oct 2026</time>":
     "决策指南 · 约 8 分钟阅读 · <time datetime=\"2026-10-12\">更新于 2026 年 10 月 12 日</time>",
-  "_title": "按场景选择 reranker — RAG、客服、法律、代码 | reranker.uk",
-  "_desc": "决策指南：RAG 流水线、客服工单、法律检索、代码搜索分别适合哪种 rerank 模型。含场景矩阵、模型推荐与 Demo 预设对照。",
+  "_title": "按场景选 Reranker：RAG、客服、法律与代码 | reranker.uk",
+  "_desc": "决策指南：RAG、客服工单、法律检索、代码搜索分别适合哪种 rerank 模型。含场景矩阵、模型推荐与可交互 Demo 预设。",
 
   "<a href=\"/\">Home</a><span>/</span><a href=\"/guides/\">Guides</a><span>/</span>Choose by scenario": "<a href=\"/\">首页</a><span>/</span><a href=\"/guides/\">指南</a><span>/</span>按场景选型",
   "Which reranker fits your scenario?": "哪种 reranker 适合你的场景？",

@@ -1,6 +1,6 @@
 {
-  "title": "NVIDIA Nemotron rerankers: Nemotron-3.5 1B, 8B and llama-nemotron | reranker.uk",
-  "description": "NVIDIA Nemotron-3.5 1B and 8B rerankers for text and page images, official 8B NVFP4 weights and older llama-nemotron models. Licences, publisher protocols, deployment and limits.",
+  "title": "NVIDIA Nemotron-3.5 Rerankers (1B, 8B, NVFP4) | reranker.uk",
+  "description": "NVIDIA Nemotron-3.5 1B & 8B rerankers for text & page images, official 8B/1B NVFP4 weights & llama-nemotron. Licences, NIM deployment, scores & limits.",
   "canonical": "https://reranker.uk/models/nvidia-rerank.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

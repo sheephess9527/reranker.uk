@@ -1,6 +1,6 @@
 {
-  "title": "Reranker — what it is, how it works, and a live in-browser demo | reranker.uk",
-  "description": "A practical guide to rerankers for search and RAG: what a rerank model is, cross-encoder vs bi-encoder, how to add reranking to RAG, model comparisons (bge, Cohere, Jina, Voyage), and a free demo that runs entirely in your browser.",
+  "title": "Rerankers for RAG: Benchmarks, Guides & Demo | reranker.uk",
+  "description": "Practical RAG reranker guide: compare Qwen3, bge-v2-m3, Jina, Cohere & Voyage on shared benchmarks, estimate API costs, and run a browser demo.",
   "canonical": "https://reranker.uk/",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "website",

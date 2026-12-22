@@ -1,6 +1,6 @@
 {
-  "title": "LightOn-rerank: one reranker for text and page images | reranker.uk",
-  "description": "LightOn-rerank review (Oct 2026): six Apache 2.0 rerankers (0.8B, 2B, 4B, pointwise or listwise) that score text and document page images, LightOn's ViDoRe V3 and BEIR runs against Qwen3-VL-Reranker and jina-reranker-m0, and how to run them.",
+  "title": "LightOn-rerank: Text & Page Image Rerankers | reranker.uk",
+  "description": "LightOn-rerank (Apache 2.0, 0.8B/2B/4B, pointwise & listwise): one model for text & page images. ViDoRe V3 & BEIR vs Qwen3-VL & jina-m0, plus code.",
   "canonical": "https://reranker.uk/models/lighton-rerank.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

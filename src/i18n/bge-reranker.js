@@ -10,8 +10,8 @@ window.I18N_PAGE = {
     "正在几个模型之间犹豫？<a href=\"/guides/compare-rerankers.html\">在同一评测下对比这些 reranker →</a>",
   "Open weights · BAAI · free to self-host · <time datetime=\"2026-10-12\">Updated 12 Oct 2026</time>":
     "开源权重 · 智源 BAAI · 可免费自建 · <time datetime=\"2026-10-12\">更新于 2026 年 10 月 12 日</time>",
-  "_title": "bge-reranker：智源 BAAI 开源重排序模型评测 | reranker.uk",
-  "_desc": "bge-reranker 评测：智源（BAAI）的开源 cross-encoder 重排序器。涵盖 bge-reranker-base、bge-reranker-large 与多语言的 bge-reranker-v2-m3。基准、Python 用法、优缺点。",
+  "_title": "bge-reranker-v2-m3 与 Large/Base：基准与代码 | reranker.uk",
+  "_desc": "智源 BAAI bge-reranker 全系对比：base、large、v2-m3（BEIR {{fact:bge-reranker-v2-m3.beir}}，可跑 CPU）与 v2-gemma（{{fact:bge-reranker-v2-gemma.beir}}），附 Python 代码。",
 
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>bge-reranker": "<a href=\"/\">首页</a><span>/</span><a href=\"/models/\">模型对比</a><span>/</span>bge-reranker",
   "bge-reranker": "bge-reranker",

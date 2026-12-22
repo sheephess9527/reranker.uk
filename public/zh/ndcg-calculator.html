@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" >
   <meta name="viewport" content="width=device-width, initial-scale=1.0" >
-  <title>NDCG 与 MRR 计算器：重排序有没有用？ | reranker.uk</title>
-  <meta name="description" content="粘贴每条查询候选的相关度标签（重排序前后各一份），在浏览器里算出 NDCG@k、MRR 和 Hit@1，不上传任何数据。" >
+  <title>NDCG 与 MRR 计算器：验证重排序是否有效 | reranker.uk</title>
+  <meta name="description" content="粘贴重排序前后的候选相关度标签，直接在浏览器计算 NDCG@k、MRR 与 Hit@1，量化 reranker 收益，数据全程不上传。" >
   <link rel="canonical" href="https://reranker.uk/zh/ndcg-calculator" >
   <link rel="alternate" hreflang="en" href="https://reranker.uk/ndcg-calculator" >
   <link rel="alternate" hreflang="zh-Hans" href="https://reranker.uk/zh/ndcg-calculator" >
@@ -17,23 +17,23 @@
   <link rel="manifest" href="/site.webmanifest" >
   <link rel="alternate" type="application/rss+xml" title="reranker.uk changelog" href="https://reranker.uk/changelog.rss" >
   <meta property="og:type" content="website" >
-  <meta property="og:title" content="NDCG 与 MRR 计算器：重排序有没有用？ | reranker.uk" >
-  <meta property="og:description" content="粘贴每条查询候选的相关度标签（重排序前后各一份），在浏览器里算出 NDCG@k、MRR 和 Hit@1，不上传任何数据。" >
+  <meta property="og:title" content="NDCG 与 MRR 计算器：验证重排序是否有效 | reranker.uk" >
+  <meta property="og:description" content="粘贴重排序前后的候选相关度标签，直接在浏览器计算 NDCG@k、MRR 与 Hit@1，量化 reranker 收益，数据全程不上传。" >
   <meta property="og:url" content="https://reranker.uk/zh/ndcg-calculator" >
   <meta property="og:site_name" content="reranker.uk" >
   <meta property="og:locale" content="zh_CN" >
   <meta property="og:locale:alternate" content="en_GB" >
   <meta name="twitter:card" content="summary_large_image" >
-  <meta property="og:image" content="https://reranker.uk/assets/og/zh/ndcg-calculator.jpg?v=debcb4e983" >
+  <meta property="og:image" content="https://reranker.uk/assets/og/zh/ndcg-calculator.jpg?v=3b32c856f1" >
   <meta property="og:image:width" content="1200" >
   <meta property="og:image:height" content="630" >
-  <meta property="og:image:alt" content="NDCG 与 MRR 计算器：重排序有没有用？ | reranker.uk" >
-  <meta name="twitter:image" content="https://reranker.uk/assets/og/zh/ndcg-calculator.jpg?v=debcb4e983" >
+  <meta property="og:image:alt" content="NDCG 与 MRR 计算器：验证重排序是否有效 | reranker.uk" >
+  <meta name="twitter:image" content="https://reranker.uk/assets/og/zh/ndcg-calculator.jpg?v=3b32c856f1" >
   <script>var t=null;try{t=localStorage.getItem("rr_theme");}catch(e){}if(t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light";</script>
   <link rel="preload" href="/assets/css/style.css?v=867a1699b1" as="style" >
   <link rel="stylesheet" href="/assets/css/style.css?v=867a1699b1" >
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NDCG 与 MRR 计算器：重排序有没有用？","url":"https://reranker.uk/zh/ndcg-calculator","applicationCategory":"DeveloperApplication","operatingSystem":"Any browser","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"粘贴每条查询候选的相关度标签（重排序前后各一份），在浏览器里算出 NDCG@k、MRR 和 Hit@1，不上传任何数据。","inLanguage":"zh-Hans"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://reranker.uk/zh/"},{"@type":"ListItem","position":2,"name":"NDCG 与 MRR 计算器：重排序有没有用？","item":"https://reranker.uk/zh/ndcg-calculator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NDCG 与 MRR 计算器：验证重排序是否有效","url":"https://reranker.uk/zh/ndcg-calculator","applicationCategory":"DeveloperApplication","operatingSystem":"Any browser","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"粘贴重排序前后的候选相关度标签，直接在浏览器计算 NDCG@k、MRR 与 Hit@1，量化 reranker 收益，数据全程不上传。","inLanguage":"zh-Hans"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://reranker.uk/zh/"},{"@type":"ListItem","position":2,"name":"NDCG 与 MRR 计算器：验证重排序是否有效","item":"https://reranker.uk/zh/ndcg-calculator"}]}</script>
 
 </head>
 <body>

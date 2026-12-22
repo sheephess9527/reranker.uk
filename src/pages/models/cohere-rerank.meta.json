@@ -1,6 +1,6 @@
 {
-  "title": "Cohere Rerank 5: hosted rerank API review | reranker.uk",
-  "description": "Cohere Rerank 5 review (Oct 2026): rerank-v5.0-pro and rerank-v5.0-fast, calibrated scores and Context Focus, what changed from Rerank 4, pricing, Python and Node SDK usage, pros and cons for RAG.",
+  "title": "Cohere Rerank 5: Pricing, API & RAG Review | reranker.uk",
+  "description": "Cohere Rerank 5 (pro & fast): calibrated scores, Context Focus, changes from Rerank 4, per-token pricing, Python/Node SDK examples & RAG trade-offs.",
   "canonical": "https://reranker.uk/models/cohere-rerank.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

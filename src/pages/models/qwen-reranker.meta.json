@@ -1,6 +1,6 @@
 {
-  "title": "Qwen3-Reranker: 0.6B / 4B / 8B open-weight review | reranker.uk",
-  "description": "Qwen3-Reranker review (Oct 2026): when to use 0.6B, 4B or 8B, Qwen's own MTEB-R and other scores and how they were measured, task instructions, a sentence-transformers quick start, and trade-offs vs bge and hosted APIs.",
+  "title": "Qwen3-Reranker (0.6B/4B/8B): Benchmarks & Code | reranker.uk",
+  "description": "Why Qwen3-Reranker-4B beats 8B on English (MTEB-R {{fact:qwen3-reranker-4b.mteb_r}}) & FollowIR: 0.6B vs 4B vs 8B, scores vs bge-v2-m3, Python code.",
   "canonical": "https://reranker.uk/models/qwen-reranker.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

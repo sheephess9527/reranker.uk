@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" >
   <meta name="viewport" content="width=device-width, initial-scale=1.0" >
-  <title>bge-reranker: BAAI open-weight rerank models review | reranker.uk</title>
-  <meta name="description" content="bge-reranker review: BAAI's open-weight cross-encoder rerankers. Covers bge-reranker-base, bge-reranker-large, and the multilingual bge-reranker-v2-m3. Benchmarks, Python usage, pros and cons." >
+  <title>bge-reranker-v2-m3 & Large: Benchmarks & Code | reranker.uk</title>
+  <meta name="description" content="Compare BAAI bge-reranker-base, large, v2-m3 (BEIR 55.36*, CPU-ready) & v2-gemma (60.71*): scores, Python code & vs Qwen3." >
   <link rel="canonical" href="https://reranker.uk/models/bge-reranker" >
   <link rel="alternate" hreflang="en" href="https://reranker.uk/models/bge-reranker" >
   <link rel="alternate" hreflang="zh-Hans" href="https://reranker.uk/zh/models/bge-reranker" >
@@ -24,16 +24,16 @@
   <meta property="og:locale" content="en_GB" >
   <meta property="og:locale:alternate" content="zh_CN" >
   <meta name="twitter:card" content="summary_large_image" >
-  <meta property="og:image" content="https://reranker.uk/assets/og/models/bge-reranker.jpg?v=301a9456bc" >
+  <meta property="og:image" content="https://reranker.uk/assets/og/models/bge-reranker.jpg?v=ab473174d9" >
   <meta property="og:image:width" content="1200" >
   <meta property="og:image:height" content="630" >
   <meta property="og:image:alt" content="bge-reranker: open-weight rerankers from BAAI" >
-  <meta name="twitter:image" content="https://reranker.uk/assets/og/models/bge-reranker.jpg?v=301a9456bc" >
+  <meta name="twitter:image" content="https://reranker.uk/assets/og/models/bge-reranker.jpg?v=ab473174d9" >
   <script>var t=null;try{t=localStorage.getItem("rr_theme");}catch(e){}if(t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light";</script>
   <link rel="preload" href="/assets/css/style.css?v=867a1699b1" as="style" >
   <link rel="stylesheet" href="/assets/css/style.css?v=867a1699b1" >
   <!-- seo:jsonld -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://reranker.uk/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://reranker.uk/models/"},{"@type":"ListItem","position":3,"name":"bge-reranker","item":"https://reranker.uk/models/bge-reranker"}]},{"@type":"Article","headline":"bge-reranker: open-weight rerankers from BAAI","description":"bge-reranker review: BAAI's open-weight cross-encoder rerankers. Covers bge-reranker-base, bge-reranker-large, and the multilingual bge-reranker-v2-m3. Benchmarks, Python usage, pros and cons.","image":"https://reranker.uk/assets/img/og-cover.png","inLanguage":"en","datePublished":"2026-06-20","dateModified":"2026-10-12","author":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/"},"publisher":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/","logo":{"@type":"ImageObject","url":"https://reranker.uk/assets/img/icon-512.png"}},"isPartOf":{"@type":"WebSite","name":"reranker.uk","url":"https://reranker.uk/"},"mainEntityOfPage":"https://reranker.uk/models/bge-reranker","about":{"@type":"Thing","name":"bge-reranker reranker model"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://reranker.uk/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://reranker.uk/models/"},{"@type":"ListItem","position":3,"name":"bge-reranker","item":"https://reranker.uk/models/bge-reranker"}]},{"@type":"Article","headline":"bge-reranker: open-weight rerankers from BAAI","description":"Compare BAAI bge-reranker-base, large, v2-m3 (BEIR 55.36*, CPU-ready) & v2-gemma (60.71*): scores, Python code & vs Qwen3.","image":"https://reranker.uk/assets/img/og-cover.png","inLanguage":"en","datePublished":"2026-06-20","dateModified":"2026-10-12","author":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/"},"publisher":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/","logo":{"@type":"ImageObject","url":"https://reranker.uk/assets/img/icon-512.png"}},"isPartOf":{"@type":"WebSite","name":"reranker.uk","url":"https://reranker.uk/"},"mainEntityOfPage":"https://reranker.uk/models/bge-reranker","about":{"@type":"Thing","name":"bge-reranker reranker model"}}]}</script>
   <link rel="stylesheet" href="/assets/css/benchmark-evidence.css?v=d10111c64a">
 
 </head>

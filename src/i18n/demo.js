@@ -35,8 +35,8 @@ window.I18N_PAGE = {
     "Retry": "重试",
     "Try the smallest model (23 MB)": "换成最小的模型（23 MB）",
     "See a result with no download": "查看无需下载的结果",
-  "_title": "在线重排序 Demo — 浏览器里的 cross-encoder 重排序 | reranker.uk",
-  "_desc": "在浏览器里实时体验 rerank 模型。粘贴查询和候选段落，cross-encoder 会实时打分并重新排序 —— 100% 在客户端用 transformers.js 运行，无需 API 密钥、零成本。",
+  "_title": "在线 Reranker Demo：浏览器免费体验重排序 | reranker.uk",
+  "_desc": "在浏览器里免费体验 cross-encoder 重排序：粘贴查询与候选段落即可实时打分重排，基于 transformers.js 纯本地运行，无需 API 密钥。",
 
   "100% in your browser": "100% 在你的浏览器中运行",
   "Live reranking demo": "在线重排序 Demo",

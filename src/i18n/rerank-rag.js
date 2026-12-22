@@ -57,8 +57,8 @@ window.I18N_PAGE = { zh: {
     "reranker（第 2 阶段）是快速检索与 LLM 之间负责精度的一步。",
   "Practical · ~10 min read · <time datetime=\"2026-06-21\">Updated 21 Jun 2026</time>":
     "实践 · 约 10 分钟阅读 · <time datetime=\"2026-06-21\">更新于 2026 年 6 月 21 日</time>",
-  "_title": "如何为 RAG 流水线加重排序 —— 实操指南 | reranker.uk",
-  "_desc": "为 RAG 加 rerank 模型的分步指南：用向量搜索召回 50–100 个候选，用 cross-encoder 重排序，保留前 5 个进 prompt。含 Python 代码、top-k 建议、延迟取舍与模型选择。",
+  "_title": "如何给 RAG 流水线加重排序（Python 实战）| reranker.uk",
+  "_desc": "分步为 RAG 接入 reranker：向量检索召回 50–100 条候选，cross-encoder 重排保留前 5 条进 prompt。附 Python 代码、top-k 与延迟建议。",
 
   "<a href=\"/\">Home</a><span>/</span><a href=\"/guides/what-is-a-reranker.html\">Guides</a><span>/</span>Rerank for RAG": "<a href=\"/\">首页</a><span>/</span><a href=\"/guides/what-is-a-reranker.html\">指南</a><span>/</span>为 RAG 加重排序",
   "How to add reranking to your RAG pipeline": "如何为你的 RAG 流水线加重排序",

@@ -1,10 +1,8 @@
 window.I18N_PAGE = { zh: {
   "Deciding between them? <a href=\"/guides/compare-rerankers.html\">Compare the rerankers on the same benchmarks →</a>":
     "正在几个模型之间犹豫？<a href=\"/guides/compare-rerankers.html\">在同一评测下对比这些 reranker →</a>",
-  "_title":
-    "GTE 重排序模型：阿里巴巴的小型 Apache 2.0 交叉编码器 | reranker.uk",
-  "_desc":
-    "GTE 重排序模型评测（2026 年 10 月）：gte-reranker-modernbert-base（149M，英文）和 gte-multilingual-reranker-base（306M，70 多种语言），都支持 8,192 token、Apache 2.0；分数及其出处，以及在 CPU、GPU 或浏览器里运行的方法。",
+  "_title": "GTE 重排序模型：ModernBERT 与多语言评测 | reranker.uk",
+  "_desc": "阿里 GTE 开源重排序（Apache 2.0，8K 上下文）：149M 英文 ModernBERT 与 306M 多语言版（70+ 语言），含基准出处与 CPU/GPU/浏览器部署。",
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>GTE rerankers":
     "<a href=\"/\">首页</a><span>/</span><a href=\"/models/\">模型对比</a><span>/</span>GTE 重排序模型",
   "GTE rerankers":

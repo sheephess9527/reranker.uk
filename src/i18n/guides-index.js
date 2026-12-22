@@ -1,6 +1,6 @@
 window.I18N_PAGE = { zh: {
   "_title": "Reranker 指南 — 从入门到生产 | reranker.uk",
-  "_desc": "reranker.uk 全部指南与工具：什么是 reranker、cross-encoder vs bi-encoder、RAG 集成、混合检索、自托管、场景选型，以及选型向导、成本与 NDCG 计算器。",
+  "_desc": "reranker.uk 全部指南与工具：什么是 reranker、cross-encoder vs bi-encoder、RAG 集成、混合检索、自托管、场景选型，以及选型与计算工具。",
   "Guides": "指南",
   "Guides &amp; tools": "指南与工具",
   "From “what is a reranker?” to hybrid retrieval pipelines, evaluation and interactive calculators — pick a starting point or read straight through.": "从「什么是 reranker？」到混合检索、评测与交互式计算工具 —— 选一个起点，或按顺序读完。",

@@ -1,6 +1,6 @@
 {
-  "title": "Reranker news: new models, price changes, deprecations | reranker.uk",
-  "description": "New reranker releases, price changes and retirements from Cohere, Voyage, NVIDIA, Pinecone and others. Short entries, each sourced to the vendor's own page. RSS feed available.",
+  "title": "Reranker News: Releases, Pricing & Retirements | reranker.uk",
+  "description": "Verified reranker releases, API price changes & model retirements from Cohere, Voyage, NVIDIA, Qwen, Jina & Pinecone. Primary-sourced, with RSS feed.",
   "canonical": "https://reranker.uk/news.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "website",

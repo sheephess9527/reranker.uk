@@ -1,6 +1,6 @@
 {
-  "title": "mxbai-rerank: mixedbread-ai open-weight rerankers, v1 and v2 | reranker.uk",
-  "description": "mxbai-rerank review: mixedbread-ai's open-weight rerankers, both generations. v1 (DeBERTa-v3, English-only, browser-runnable xsmall) and v2 (Qwen2.5-based, 100+ languages incl. Chinese). Benchmarks, Python usage, hosted API.",
+  "title": "mxbai-rerank (v1 & v2): Benchmarks & Python | reranker.uk",
+  "description": "mixedbread-ai mxbai-rerank v1 (DeBERTa-v3, browser-ready xsmall) & v2 (Qwen2.5, 100+ langs incl. Chinese): BEIR benchmarks, Python code & hosted API.",
   "canonical": "https://reranker.uk/models/mxbai-rerank.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

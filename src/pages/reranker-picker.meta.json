@@ -1,6 +1,6 @@
 {
-  "title": "Which reranker should I use? A four-question picker | reranker.uk",
-  "description": "Answer four questions (what you rank, where it runs, which languages, whether you need instructions) and get a starting point: Cohere, Voyage, Qwen3, bge, GTE, a visual reranker, or a hosted API in China.",
+  "title": "Reranker Picker: Which Rerank Model Fits You? | reranker.uk",
+  "description": "Answer 4 questions (modality, self-host vs API, languages, instructions) to pick between Qwen3, bge, GTE, Cohere, Voyage, visual rerankers & China APIs.",
   "canonical": "https://reranker.uk/reranker-picker.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "website",

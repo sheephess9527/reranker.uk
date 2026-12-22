@@ -86,8 +86,8 @@ window.I18N_PAGE = { keys: {
     "<strong>Voyage rerank-2.5</strong> —— 每 100 万 token $0.05，<code>rerank-2.5-lite</code> 每 100 万 token $0.02。计费 token 是「查询按每篇文档各计一次」再加上你发送的每篇文档本身的 token —— 也就是说 50 个候选意味着查询被计费 50 次，而不是 1 次。rerank-2.5 发布时带的那 2 亿免费 token 额度，后来已经转移到了更新的 <code>rerank-3</code> 预览版；rerank-2.5/2.5-lite 现在不再享有首批免费额度。Batch API 有 33% 折扣，上表未计入。",
   "Rates verified September 2026. Check <a href=\"https://docs.cohere.com/docs/rerank-overview\" rel=\"noopener noreferrer\">Cohere</a> and <a href=\"https://docs.voyageai.com/docs/pricing\" rel=\"noopener noreferrer\">Voyage</a> for current pricing before committing to a budget.":
     "价格核对于 2026 年 9 月。做预算前请以 <a href=\"https://docs.cohere.com/docs/rerank-overview\" rel=\"noopener noreferrer\">Cohere</a> 与 <a href=\"https://docs.voyageai.com/docs/pricing\" rel=\"noopener noreferrer\">Voyage</a> 的最新价格为准。",
-  "_title": "重排序成本计算器 —— Cohere 与 Voyage 价格对比 | reranker.uk",
-  "_desc": "估算重排序每月要花多少钱。Cohere Rerank 5 和 Voyage rerank-3 按 token 计费；Cohere Rerank 4 按次检索计费，长文档每 500 token 算一篇。输入你自己的量级来对比。",
+  "_title": "重排序成本计算器：Cohere vs Voyage API | reranker.uk",
+  "_desc": "按实际查询量估算每月重排序 API 费用：对比按 token 计费的 Cohere Rerank 5、Voyage rerank-3 与按次计费的 Cohere Rerank 4。",
 
   "<a href=\"/\">Home</a><span>/</span>Rerank cost calculator":
     "<a href=\"/\">首页</a><span>/</span>重排序成本计算器",

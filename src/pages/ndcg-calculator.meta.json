@@ -1,6 +1,6 @@
 {
-  "title": "NDCG and MRR calculator: did your reranker help? | reranker.uk",
-  "description": "Paste the relevance labels of each query's candidates before and after reranking and read off NDCG@k, MRR and Hit@1. Runs in your browser; nothing is uploaded.",
+  "title": "NDCG & MRR Calculator: Test Your Reranker | reranker.uk",
+  "description": "Paste relevance labels before and after reranking to compute NDCG@k, MRR & Hit@1 instantly. Runs 100% in your browser; nothing is uploaded.",
   "canonical": "https://reranker.uk/ndcg-calculator.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "website",

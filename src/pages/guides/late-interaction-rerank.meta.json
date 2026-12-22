@@ -1,6 +1,6 @@
 {
-  "title": "Late-interaction reranking — ColBERTv2 & when to skip cross-encoders | reranker.uk",
-  "description": "Guide to late-interaction rerankers (ColBERTv2): how they differ from cross-encoders and bi-encoders, when to skip reranking, and how to combine architectures in 2026 stacks.",
+  "title": "Late-Interaction Reranking: ColBERTv2 Guide | reranker.uk",
+  "description": "Guide to late-interaction models (ColBERTv2 & BreadBowl): how MaxSim differs from cross-encoders & bi-encoders, when to skip reranking & hybrid 2026 stacks.",
   "canonical": "https://reranker.uk/guides/late-interaction-rerank.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

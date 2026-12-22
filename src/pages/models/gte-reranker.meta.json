@@ -1,6 +1,6 @@
 {
-  "title": "GTE rerankers: small Apache 2.0 cross-encoders from Alibaba | reranker.uk",
-  "description": "GTE reranker review (Oct 2026): gte-reranker-modernbert-base (149M, English) and gte-multilingual-reranker-base (306M, 70+ languages), both 8,192 tokens and Apache 2.0, their scores and whose they are, and serving on CPU, GPU or in the browser.",
+  "title": "GTE Rerankers (ModernBERT & Multilingual) | reranker.uk",
+  "description": "Alibaba GTE rerankers (Apache 2.0, 8K context): gte-reranker-modernbert-base (149M, EN) & multilingual-base (306M, 70+ langs). Scores, CPU/GPU & browser.",
   "canonical": "https://reranker.uk/models/gte-reranker.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

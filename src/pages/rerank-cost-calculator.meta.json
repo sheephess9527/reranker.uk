@@ -1,6 +1,6 @@
 {
-  "title": "Rerank cost calculator — Cohere vs Voyage pricing | reranker.uk",
-  "description": "Estimate what reranking costs per month. Cohere Rerank 5 and Voyage rerank-3 bill per token; Cohere Rerank 4 bills per search, counting long documents once per 500 tokens. Enter your own volume and compare.",
+  "title": "Rerank Cost Calculator: Cohere vs Voyage API | reranker.uk",
+  "description": "Estimate monthly reranking API cost: compare Cohere Rerank 5 & Voyage rerank-3 (per-token) against Cohere Rerank 4 (per-search) at your query volume.",
   "canonical": "https://reranker.uk/rerank-cost-calculator.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "website",

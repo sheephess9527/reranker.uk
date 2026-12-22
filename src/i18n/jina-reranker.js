@@ -207,10 +207,8 @@ window.I18N_PAGE = { zh: {
     "Listwise 调用对全部候选的总长度有上限（131K token）",
   "API prices aren’t published as plain text — check before you budget":
     "API 价格没有以文字形式公开 —— 做预算前请先确认",
-  "_title":
-    "Jina Reranker v3.5：listwise、许可证与价格 | reranker.uk",
-  "_desc":
-    "Jina Reranker 评测（2026 年 10 月）：jina-reranker-v3.5 是 0.6B 的 listwise 模型，在 Jina 自己的测试里 BEIR nDCG@10 为 {{fact:jina-reranker-v3.5.jina2026_beir}}。注意 v2、v3、v3.5 权重为 CC BY-NC 4.0 非商用许可。另含评测对比、API 用法与浏览器 tiny 模型。",
+  "_title": "Jina Reranker v3.5：Listwise、许可与价格 | reranker.uk",
+  "_desc": "Jina Reranker v3.5（0.6B listwise，BEIR {{fact:jina-reranker-v3.5.jina2026_beir}}）：注意 v2/v3/v3.5 权重为 CC BY-NC 4.0 非商用许可，含评测、API 与 tiny 模型。",
 
   // Oct 2026: jina-reranker-v3.5, licences
   "The <code>v1-tiny</code> model (33M parameters) runs in the browser via transformers.js. On a 4-vCPU GitHub Actions runner, the demo’s first run — download plus scoring 10 passages — took {{fact:jina-reranker-v1-tiny-en.browser_cold_s}} s, and later runs scored 10 passages in {{fact:jina-reranker-v1-tiny-en.browser_ms_10}} ms and 30 in {{fact:jina-reranker-v1-tiny-en.browser_ms_30}} ms. That is with the demo page cross-origin isolated, which lets ONNX Runtime score on several threads; a browser that doesn’t support the isolation header runs single-threaded, about half as fast. A phone or older laptop will be slower too; the demo shows the time for each run on your own device. This is what powers it:":

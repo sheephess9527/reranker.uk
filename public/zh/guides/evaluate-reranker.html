@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" >
   <meta name="viewport" content="width=device-width, initial-scale=1.0" >
-  <title>如何评测 reranker — NDCG、MRR 与标注查询 | reranker.uk</title>
-  <meta name="description" content="评测重排序模型的实用指南：构建标注查询集、衡量 NDCG@k 与 MRR、对比重排前后效果，并对流水线变更做回归测试。" >
+  <title>如何评测 Reranker：NDCG、MRR 与标注集指南 | reranker.uk</title>
+  <meta name="description" content="评测重排序模型的实用指南：构建标注查询集、衡量 NDCG@k 与 MRR、对比重排前后效果，并对 RAG 流水线变更做回归测试。" >
   <link rel="canonical" href="https://reranker.uk/zh/guides/evaluate-reranker" >
   <link rel="alternate" hreflang="en" href="https://reranker.uk/guides/evaluate-reranker" >
   <link rel="alternate" hreflang="zh-Hans" href="https://reranker.uk/zh/guides/evaluate-reranker" >
@@ -17,23 +17,23 @@
   <link rel="manifest" href="/site.webmanifest" >
   <link rel="alternate" type="application/rss+xml" title="reranker.uk changelog" href="https://reranker.uk/changelog.rss" >
   <meta property="og:type" content="article" >
-  <meta property="og:title" content="如何评测 reranker — NDCG、MRR 与标注查询 | reranker.uk" >
-  <meta property="og:description" content="评测重排序模型的实用指南：构建标注查询集、衡量 NDCG@k 与 MRR、对比重排前后效果，并对流水线变更做回归测试。" >
+  <meta property="og:title" content="如何评测 Reranker：NDCG、MRR 与标注集指南 | reranker.uk" >
+  <meta property="og:description" content="评测重排序模型的实用指南：构建标注查询集、衡量 NDCG@k 与 MRR、对比重排前后效果，并对 RAG 流水线变更做回归测试。" >
   <meta property="og:url" content="https://reranker.uk/zh/guides/evaluate-reranker" >
   <meta property="og:site_name" content="reranker.uk" >
   <meta property="og:locale" content="zh_CN" >
   <meta property="og:locale:alternate" content="en_GB" >
   <meta name="twitter:card" content="summary_large_image" >
-  <meta property="og:image" content="https://reranker.uk/assets/og/zh/guides/evaluate-reranker.jpg?v=3315e67461" >
+  <meta property="og:image" content="https://reranker.uk/assets/og/zh/guides/evaluate-reranker.jpg?v=c57082077b" >
   <meta property="og:image:width" content="1200" >
   <meta property="og:image:height" content="630" >
-  <meta property="og:image:alt" content="如何评测 reranker — NDCG、MRR 与标注查询 | reranker.uk" >
-  <meta name="twitter:image" content="https://reranker.uk/assets/og/zh/guides/evaluate-reranker.jpg?v=3315e67461" >
+  <meta property="og:image:alt" content="如何评测 Reranker：NDCG、MRR 与标注集指南 | reranker.uk" >
+  <meta name="twitter:image" content="https://reranker.uk/assets/og/zh/guides/evaluate-reranker.jpg?v=c57082077b" >
   <script>var t=null;try{t=localStorage.getItem("rr_theme");}catch(e){}if(t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light";</script>
   <link rel="preload" href="/assets/css/style.css?v=867a1699b1" as="style" >
   <link rel="stylesheet" href="/assets/css/style.css?v=867a1699b1" >
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何评测 reranker — NDCG、MRR 与标注查询","datePublished":"2026-06-23","dateModified":"2026-12-02","author":{"@type":"Organization","name":"reranker.uk"},"mainEntityOfPage":"https://reranker.uk/zh/guides/evaluate-reranker","description":"评测重排序模型的实用指南：构建标注查询集、衡量 NDCG@k 与 MRR、对比重排前后效果，并对流水线变更做回归测试。","inLanguage":"zh-Hans"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://reranker.uk/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://reranker.uk/zh/guides/"},{"@type":"ListItem","position":3,"name":"如何评测 reranker","item":"https://reranker.uk/zh/guides/evaluate-reranker"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何评测 Reranker：NDCG、MRR 与标注集指南","datePublished":"2026-06-23","dateModified":"2026-12-02","author":{"@type":"Organization","name":"reranker.uk"},"mainEntityOfPage":"https://reranker.uk/zh/guides/evaluate-reranker","description":"评测重排序模型的实用指南：构建标注查询集、衡量 NDCG@k 与 MRR、对比重排前后效果，并对 RAG 流水线变更做回归测试。","inLanguage":"zh-Hans"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://reranker.uk/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://reranker.uk/zh/guides/"},{"@type":"ListItem","position":3,"name":"如何评测 Reranker：NDCG、MRR 与标注集指南","item":"https://reranker.uk/zh/guides/evaluate-reranker"}]}</script>
 
 </head>
 <body>

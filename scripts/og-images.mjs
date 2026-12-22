@@ -108,7 +108,7 @@ if (CHECK) {
 
 if (todo.length) {
   const { chromium } = await import("@playwright/test");
-  const pinned = "/opt/pw-browsers/chromium";
+  const pinned = process.env.CHROME_PATH || "/opt/pw-browsers/chromium";
   const browser = await chromium.launch(fs.existsSync(pinned) ? { executablePath: pinned } : {});
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const c of todo) {

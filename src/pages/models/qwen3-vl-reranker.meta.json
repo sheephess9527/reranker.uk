@@ -1,6 +1,6 @@
 {
-  "title": "Qwen3-VL-Reranker: rerank images, screenshots and video | reranker.uk",
-  "description": "Qwen3-VL-Reranker review (Oct 2026): the 2B and 8B multimodal rerankers for page images, screenshots and video, Qwen’s own MMEB-v2, JinaVDR and ViDoRe v3 scores against jina-reranker-m0, a sentence-transformers quick start, and hosted options.",
+  "title": "Qwen3-VL-Reranker (2B/8B): Image & Video Guide | reranker.uk",
+  "description": "Qwen3-VL-Reranker 2B & 8B (Apache 2.0): rerank page images, screenshots & video without OCR. ViDoRe v3 scores vs jina-m0, Python code & APIs.",
   "canonical": "https://reranker.uk/models/qwen3-vl-reranker.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

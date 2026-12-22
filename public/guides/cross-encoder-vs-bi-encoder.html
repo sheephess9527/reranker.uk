@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" >
   <meta name="viewport" content="width=device-width, initial-scale=1.0" >
-  <title>Cross-encoder vs bi-encoder: the difference, with examples | reranker.uk</title>
-  <meta name="description" content="Cross-encoder vs bi-encoder explained: bi-encoders embed query and document separately (fast, scalable retrieval); cross-encoders score the pair together (accurate reranking). When to use each, and how they combine in a two-stage pipeline." >
+  <title>Cross-Encoder vs Bi-Encoder: Examples & Guide | reranker.uk</title>
+  <meta name="description" content="Bi-encoders embed query and docs separately for fast recall; cross-encoders score pairs jointly for high precision. Learn when to use each in two-stage RAG." >
   <link rel="canonical" href="https://reranker.uk/guides/cross-encoder-vs-bi-encoder" >
   <link rel="alternate" hreflang="en" href="https://reranker.uk/guides/cross-encoder-vs-bi-encoder" >
   <link rel="alternate" hreflang="zh-Hans" href="https://reranker.uk/zh/guides/cross-encoder-vs-bi-encoder" >
@@ -24,15 +24,15 @@
   <meta property="og:locale" content="en_GB" >
   <meta property="og:locale:alternate" content="zh_CN" >
   <meta name="twitter:card" content="summary_large_image" >
-  <meta property="og:image" content="https://reranker.uk/assets/og/guides/cross-encoder-vs-bi-encoder.jpg?v=189088949a" >
+  <meta property="og:image" content="https://reranker.uk/assets/og/guides/cross-encoder-vs-bi-encoder.jpg?v=c433e1bd4c" >
   <meta property="og:image:width" content="1200" >
   <meta property="og:image:height" content="630" >
   <meta property="og:image:alt" content="Cross-encoder vs bi-encoder" >
-  <meta name="twitter:image" content="https://reranker.uk/assets/og/guides/cross-encoder-vs-bi-encoder.jpg?v=189088949a" >
+  <meta name="twitter:image" content="https://reranker.uk/assets/og/guides/cross-encoder-vs-bi-encoder.jpg?v=c433e1bd4c" >
   <script>var t=null;try{t=localStorage.getItem("rr_theme");}catch(e){}if(t==="light"||(t!=="dark"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light";</script>
   <link rel="preload" href="/assets/css/style.css?v=867a1699b1" as="style" >
   <link rel="stylesheet" href="/assets/css/style.css?v=867a1699b1" >
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cross-encoder vs bi-encoder","description":"Cross-encoder vs bi-encoder explained: bi-encoders embed query and document separately (fast, scalable retrieval); cross-encoders score the pair together (accurate reranking). When to use each, and how they combine in a two-stage pipeline.","image":"https://reranker.uk/assets/img/og-cover.png","inLanguage":"en","datePublished":"2026-06-20","dateModified":"2026-06-21","author":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/"},"publisher":{"@type":"Organization","name":"reranker.uk","logo":{"@type":"ImageObject","url":"https://reranker.uk/assets/img/icon-512.png"}},"mainEntityOfPage":"https://reranker.uk/guides/cross-encoder-vs-bi-encoder"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cross-encoder vs bi-encoder","description":"Bi-encoders embed query and docs separately for fast recall; cross-encoders score pairs jointly for high precision. Learn when to use each in two-stage RAG.","image":"https://reranker.uk/assets/img/og-cover.png","inLanguage":"en","datePublished":"2026-06-20","dateModified":"2026-06-21","author":{"@type":"Organization","name":"reranker.uk","url":"https://reranker.uk/"},"publisher":{"@type":"Organization","name":"reranker.uk","logo":{"@type":"ImageObject","url":"https://reranker.uk/assets/img/icon-512.png"}},"mainEntityOfPage":"https://reranker.uk/guides/cross-encoder-vs-bi-encoder"}</script>
   <!-- seo:jsonld -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://reranker.uk/"},{"@type":"ListItem","position":2,"name":"Cross-encoder vs bi-encoder","item":"https://reranker.uk/guides/cross-encoder-vs-bi-encoder"}]}]}</script>
 

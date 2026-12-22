@@ -1,6 +1,6 @@
 {
-  "title": "Voyage rerank-3: per-token rerank API review | reranker.uk",
-  "description": "Voyage rerank-3 review (Oct 2026): rerank-3 and rerank-3-lite, 32K context, per-token pricing with 200M free tokens, how the older rerank-2.5 differs, Python usage, pros and cons for RAG.",
+  "title": "Voyage rerank-3: Per-Token API & RAG Review | reranker.uk",
+  "description": "Voyage rerank-3 & rerank-3-lite: 32K context, per-token pricing with 200M free tokens, differences from rerank-2.5, Python SDK usage & RAG trade-offs.",
   "canonical": "https://reranker.uk/models/voyage-rerank.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",

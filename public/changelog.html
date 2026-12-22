@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" >
   <meta name="viewport" content="width=device-width, initial-scale=1.0" >
-  <title>Changelog — reranker.uk updates | reranker.uk</title>
+  <title>Changelog & Site Updates | reranker.uk</title>
   <meta name="description" content="Release notes for reranker.uk: demo features, new guides, model comparison updates, and site improvements." >
   <link rel="canonical" href="https://reranker.uk/changelog" >
   <link rel="alternate" hreflang="en" href="https://reranker.uk/changelog" >
@@ -33,7 +33,7 @@
   <link rel="preload" href="/assets/css/style.css?v=867a1699b1" as="style" >
   <link rel="stylesheet" href="/assets/css/style.css?v=867a1699b1" >
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://reranker.uk/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://reranker.uk/changelog"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://reranker.uk/"},{"@type":"ListItem","position":2,"name":"Changelog & Site Updates","item":"https://reranker.uk/changelog"}]}</script>
 
 </head>
 <body>
@@ -77,6 +77,7 @@
     </section>
 
     <section class="section container narrow">
+      <article class="changelog-entry"><h2 id="2026-12-22-serp-meta">22 Dec 2026 — Tighten search titles, descriptions and social cards across all 72 pages</h2><p>Shortened English and Chinese page titles (≤60 display width) and meta descriptions (≤160) across all 36 page pairs so key model names, sourced benchmarks and Python examples are no longer truncated in search snippets, regenerated social preview cards, and added an automated <code>check:meta</code> gate.</p></article>
       <article class="changelog-entry"><h2 id="2026-12-18-yuanbao-nim">18 Dec 2026 — Add Tencent Yuanbao v1.5-2B and update NIM deployment</h2><p>The comparison table now includes Tencent’s open-weight text reranker. The NVIDIA guide identifies the default NIM model and how to select another supported checkpoint.</p></article>
       <article class="changelog-entry"><h2 id="2026-12-02-nvfp4">2 Dec 2026 — NVIDIA 1B NVFP4 deployment</h2><p>Added the official 1B NVFP4 weights and the documented image request endpoint to the NVIDIA guide.</p></article>
       <article class="changelog-entry"><h2 id="2026-12-02-chinese-kb">2 Dec 2026 — Chinese support retrieval experiment</h2><p>The evaluation guide includes all eight query outcomes, the BM25 baseline, reranking time and a reproducible CPU script.</p></article>
@@ -98,11 +99,11 @@
         <h2 id="2026-11-22-generated-pages">22 Nov 2026 — Publish benchmark filters and add Horizon-Labs small</h2>
         <p>The benchmark-task and evaluation-language filters were in the source but missing from the deployed model table. Rebuilt the English and Chinese pages, including their expandable benchmark evidence and the BGE detail page. CI now checks that committed generated pages match the source build, so passing tests cannot hide stale deployment files. Also added Horizon-Labs multilingual-reranker-small as a CPU candidate with sourced size, training length and its own sampled MIRACL protocol. This is older-model coverage catch-up, not a new release.</p>
       </article>
-      <article class="changelog-entry">
+<details class="changelog-month"><summary>Earlier in November 2026 (19 entries)</summary><article class="changelog-entry">
         <h2 id="2026-11-22-benchmark-filters">22 Nov 2026 — Benchmark filters on the models table</h2>
         <p>Filter the <a href="/models/">models table</a> by benchmark and evaluation language. Expand a result to see its source, dataset, protocol and verification date. Chinese → English and English → Chinese have separate filters.</p>
       </article>
-<details class="changelog-month"><summary>Earlier in November 2026 (18 entries)</summary><article class="changelog-entry">
+<article class="changelog-entry">
         <h2 id="2026-11-22-cost-comparison">22 Nov 2026 — Current rates first in the cost calculator</h2>
         <p>The <a href="/rerank-cost-calculator">cost calculator</a> keeps historical rates below current rates and leaves them out of the cheapest estimate. Links in the Chinese results now open Chinese pages. Going back from a link recalculates the estimate using the restored inputs.</p>
       </article>
@@ -661,6 +662,7 @@
         </ul>
       </article></details>
 
+      
 
 
 

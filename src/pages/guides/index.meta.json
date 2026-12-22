@@ -1,6 +1,6 @@
 {
-  "title": "Reranker guides — fundamentals to production | reranker.uk",
-  "description": "All reranker.uk guides: what is a reranker, cross-encoder vs bi-encoder, RAG integration, hybrid retrieval, and how to evaluate rerank models.",
+  "title": "Reranker Guides — Fundamentals to Production | reranker.uk",
+  "description": "All reranker.uk guides: what is a reranker, cross-encoder vs bi-encoder, RAG integration, hybrid retrieval, self-hosting, and evaluation.",
   "canonical": "https://reranker.uk/guides/",
   "robots": "index, follow",
   "og_type": "website",

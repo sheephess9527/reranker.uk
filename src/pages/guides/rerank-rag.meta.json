@@ -1,6 +1,6 @@
 {
-  "title": "How to add reranking to your RAG pipeline — practical guide | reranker.uk",
-  "description": "Step-by-step guide to adding a rerank model to RAG: retrieve 50–100 candidates with vector search, rerank with a cross-encoder, keep the top 5 for the prompt. Includes Python code, top-k tips, latency trade-offs, and model choices.",
+  "title": "How to Add a Reranker to RAG (Python Guide) | reranker.uk",
+  "description": "Add reranking to RAG step by step: retrieve top 50–100 with vector search, rerank to top 5 with a cross-encoder. Python code, latency tips & model picks.",
   "canonical": "https://reranker.uk/guides/rerank-rag.html",
   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   "og_type": "article",
