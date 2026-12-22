@@ -1,0 +1,13 @@
+ZeroEntropy — ZeroEntropy is Joining Notion
+Announcement dated July 24, 2026. Excerpts verified December 22, 2026.
+
+“All of our models are now fully open-source under Apache 2.0.”
+“All ZeroEntropy products remain fully supported until September 4th, 2026, after which they will be sunset.”
+
+中文译文
+所有模型现已按 Apache 2.0 开源。所有 ZeroEntropy 产品将获得完整支持至 2026 年 9 月 4 日，此后停止服务。
+
+Original announcement
+https://zeroentropy.dev/articles/zeroentropy-is-joining-notion/
+Archived July 27, 2026
+https://web.archive.org/web/20260727091207if_/https://zeroentropy.dev/articles/zeroentropy-is-joining-notion/
