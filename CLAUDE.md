@@ -360,3 +360,4 @@ Grok 刚改完首页。先读完这一份，再读 [README.md](README.md) 的 Bu
 2026-12-02 巡检：补充 NVIDIA 官方 1B NVFP4 权重和图片接口。候选与依据见 docs/changes/2026-12-02-patrol.md。
 2026-12-18：加入腾讯元宝 v1.5-2B，更新 NVIDIA NIM 默认权重与配置说明。详见 docs/changes/2026-12-18-patrol.md。
 2026-12-22：全站 36 组（72 页）中英文搜索标题（≤60 宽）与摘要（≤160 宽）收紧改写，重点提升 `qwen-reranker`、`bge-reranker`、`qwen3-vl-reranker`、`compare-rerankers`、`models/` 等高展示低点击页 CTR，修复 `privacy` 重复域名后缀，新增 `scripts/check-meta.mjs`（纳入 `npm run check`）并重生成社交预览卡片。详见 docs/changes/2026-12-22-serp-metadata-cleanup.md。
+2026-12-22 巡检：ZeroEntropy 公告增加经存档核实的双语摘录，保留原链监测，见 docs/changes/2026-12-22-patrol.md。

@@ -1,4 +1,5 @@
 window.I18N_PAGE = { zh: {
+  "<a href=\"/assets/sources/zeroentropy-notice.txt\">Read the two sentences on licensing and shutdown</a>.": "<a href=\"/assets/sources/zeroentropy-notice.txt\">查看公告中关于许可和停服的两句原文及中译</a>。",
   "18 Dec 2026 — Yuanbao v1.5 weights and NVIDIA NIM support verified": "2026 年 12 月 18 日 —— 核实元宝 v1.5 权重与 NVIDIA NIM 支持",
   "Tencent documents instruction-based text scoring in its <a href=\"https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B\">Yuanbao v1.5-2B model card</a>. Its latency comparison used a different checkpoint of the same shape. The <a href=\"https://docs.nvidia.com/nim/nemo-retriever/text-reranking/latest/support-matrix.html\" rel=\"noopener noreferrer\">NVIDIA support matrix</a> now lists Nemotron 3.5 1B BF16 as the default and includes the 1B and 8B NVFP4 formats.": "腾讯在<a href=\"https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B\">元宝 v1.5-2B 模型卡</a>中说明了如何按指令给文本打分。卡片中的延迟对比采用另一组同形状权重。<a href=\"https://docs.nvidia.com/nim/nemo-retriever/text-reranking/latest/support-matrix.html\" rel=\"noopener noreferrer\">NVIDIA 支持矩阵</a>现将 Nemotron 3.5 1B BF16 列为默认权重，并列出 1B 和 8B NVFP4 格式。",
 

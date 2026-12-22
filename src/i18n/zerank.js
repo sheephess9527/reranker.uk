@@ -1,4 +1,5 @@
 window.I18N_PAGE = { zh: {
+  "<a href=\"/assets/sources/zeroentropy-notice.txt\">Read the two sentences on licensing and shutdown</a>.": "<a href=\"/assets/sources/zeroentropy-notice.txt\">查看公告中关于许可和停服的两句原文及中译</a>。",
   "Deciding between them? <a href=\"/guides/compare-rerankers.html\">Compare the rerankers on the same benchmarks →</a>":
     "正在几个模型之间犹豫？<a href=\"/guides/compare-rerankers.html\">在同一评测下对比这些 reranker →</a>",
   "_title": "zerank-2：ZeroEntropy 4B Apache 2.0 重排序 | reranker.uk",

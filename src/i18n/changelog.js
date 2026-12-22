@@ -1,4 +1,6 @@
 window.I18N_PAGE = { zh: {
+  "22 Dec 2026 — Preserve the ZeroEntropy shutdown notice": "2026 年 12 月 22 日 —— 补存 ZeroEntropy 停服公告摘录",
+  "The news and zerank-2 pages now include a bilingual excerpt from the original licensing and shutdown notice.": "新闻和 zerank-2 模型页增加了公告中关于许可和停服的原文摘录及中译。",
   "22 Dec 2026 — Tighten search titles, descriptions and social cards across all 72 pages": "2026 年 12 月 22 日 —— 收紧全站 72 页搜索标题、摘要与社交卡片",
   "Shortened English and Chinese page titles (≤60 display width) and meta descriptions (≤160) across all 36 page pairs so key model names, sourced benchmarks and Python examples are no longer truncated in search snippets, regenerated social preview cards, and added an automated <code>check:meta</code> gate.": "全面收紧全站 36 组中英文页面的搜索标题（显示宽度 ≤60）与摘要（≤160），让核心模型名、有出处基准分数与 Python 示例不再被搜索引擎截断；同步重新生成社交预览卡片，并新增 <code>check:meta</code> 自动校验门禁。",
 
