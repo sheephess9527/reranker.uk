@@ -77,6 +77,7 @@
     </section>
 
     <section class="section container narrow">
+      <article class="changelog-entry"><h2 id="2026-12-22-zeroentropy-source">22 Dec 2026 — Restore the ZeroEntropy announcement link</h2><p>The news and zerank-2 pages link to a readable replay of the original acquisition and service shutdown notice.</p></article>
       <article class="changelog-entry"><h2 id="2026-12-22-serp-meta">22 Dec 2026 — Tighten search titles, descriptions and social cards across all 72 pages</h2><p>Shortened English and Chinese page titles (≤60 display width) and meta descriptions (≤160) across all 36 page pairs so key model names, sourced benchmarks and Python examples are no longer truncated in search snippets, regenerated social preview cards, and added an automated <code>check:meta</code> gate.</p></article>
       <article class="changelog-entry"><h2 id="2026-12-18-yuanbao-nim">18 Dec 2026 — Add Tencent Yuanbao v1.5-2B and update NIM deployment</h2><p>The comparison table now includes Tencent’s open-weight text reranker. The NVIDIA guide identifies the default NIM model and how to select another supported checkpoint.</p></article>
       <article class="changelog-entry"><h2 id="2026-12-02-nvfp4">2 Dec 2026 — NVIDIA 1B NVFP4 deployment</h2><p>Added the official 1B NVFP4 weights and the documented image request endpoint to the NVIDIA guide.</p></article>
@@ -95,11 +96,11 @@
         <h2 id="2026-11-27-redesign">27 Nov 2026 — Fog-white &amp; dimmed-slate themes, two-column reading layout, and direct tool access</h2>
         <p>Replaced the near-black indigo palette with a glare-free fog-white and deep-sapphire light theme alongside a dimmed-slate dark theme, with an Auto control in the header to return to your system setting. The <a href="/">homepage</a> now puts the two-stage pipeline diagram in the first screen next to a four-tool bench (<a href="/demo">live demo</a>, <a href="/reranker-picker">reranker picker</a>, <a href="/rerank-cost-calculator">cost calculator</a> and <a href="/ndcg-calculator">NDCG calculator</a>) and recent <a href="/news">vendor news</a>. Every guide and model review now keeps a sticky table of contents in a second column on wide screens, and the header and four-column footer link directly to the picker, cost calculator and news feed.</p>
       </article>
-      <article class="changelog-entry">
+<details class="changelog-month"><summary>Earlier in November 2026 (20 entries)</summary><article class="changelog-entry">
         <h2 id="2026-11-22-generated-pages">22 Nov 2026 — Publish benchmark filters and add Horizon-Labs small</h2>
         <p>The benchmark-task and evaluation-language filters were in the source but missing from the deployed model table. Rebuilt the English and Chinese pages, including their expandable benchmark evidence and the BGE detail page. CI now checks that committed generated pages match the source build, so passing tests cannot hide stale deployment files. Also added Horizon-Labs multilingual-reranker-small as a CPU candidate with sourced size, training length and its own sampled MIRACL protocol. This is older-model coverage catch-up, not a new release.</p>
       </article>
-<details class="changelog-month"><summary>Earlier in November 2026 (19 entries)</summary><article class="changelog-entry">
+<article class="changelog-entry">
         <h2 id="2026-11-22-benchmark-filters">22 Nov 2026 — Benchmark filters on the models table</h2>
         <p>Filter the <a href="/models/">models table</a> by benchmark and evaluation language. Expand a result to see its source, dataset, protocol and verification date. Chinese → English and English → Chinese have separate filters.</p>
       </article>
@@ -663,6 +664,7 @@
       </article></details>
 
       
+
 
 
 
