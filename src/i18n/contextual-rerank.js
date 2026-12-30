@@ -1,4 +1,5 @@
 window.I18N_PAGE = { zh: {
+  "On 30 December 2026 the Contextual AI pricing and API documentation links redirected to its contact page. The quoted API rates and request limits are the last documented figures. Confirm current terms with the provider before budgeting.": "2026 年 12 月 30 日，Contextual AI 的定价与接口文档链接均跳转到联系页。这里引用的 API 价格和请求限制为此前公布的数值，做预算前请向厂商确认现行条款。",
   "_title": "Contextual AI Rerank v2：指令跟随重排序评测 | reranker.uk",
   "_desc": "Contextual AI Rerank v2：支持任务指令的重排序模型，提供非商用权重（1B/2B/6B）与托管 API；附指令写法、定价限制与无公开分数说明。",
   "<a href=\"/\">Home</a><span>/</span><a href=\"/models/\">Models</a><span>/</span>Contextual AI Rerank":

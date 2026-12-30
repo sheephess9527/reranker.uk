@@ -28,6 +28,7 @@ window.I18N_PAGE = {
     "models.tableCaption": "重排序模型对比：架构、类型、适用场景、支持语言、延迟、价格与评测证据",
   },
   zh: {
+  "On 30 December 2026 the Contextual AI pricing and API documentation links redirected to its contact page. The quoted API rates and request limits are the last documented figures. Confirm current terms with the provider before budgeting.": "2026 年 12 月 30 日，Contextual AI 的定价与接口文档链接均跳转到联系页。这里引用的 API 价格和请求限制为此前公布的数值，做预算前请向厂商确认现行条款。",
   "Apache 2.0 with component terms": "Apache 2.0，第三方组件另有条款",
   "Instruction-aware Chinese and English text ranking; pruned dense Qwen3, {{fact:yuanbao-v15-2b.params}} parameters": "支持指令的中英文文本重排；稠密 Qwen3 剪枝模型，参数量 {{fact:yuanbao-v15-2b.params}}",
   "English, Chinese; multilingual tag": "英语、中文；标注为多语言",
