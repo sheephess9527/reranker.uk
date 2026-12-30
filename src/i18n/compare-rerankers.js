@@ -158,6 +158,14 @@ window.I18N_PAGE = { zh: {
     "{{fact:voyage-rerank-3.context_tokens}} token",
   "Voyage’s own evaluations only":
     "仅有 Voyage 自己的评测",
+  "<a href=\"https://greenpt.com/models/green-rerank\" rel=\"noopener noreferrer\">GreenPT green-rerank</a> (Qwen3-Reranker-4B)":
+    "<a href=\"https://greenpt.com/models/green-rerank\" rel=\"noopener noreferrer\">GreenPT green-rerank</a> (Qwen3-Reranker-4B)",
+  "€{{fact:green-rerank.eur_per_m_input_tokens}} (input, excl. VAT)":
+    "€{{fact:green-rerank.eur_per_m_input_tokens}}（输入，不含增值税）",
+  "{{fact:green-rerank.context_tokens}} tokens":
+    "{{fact:green-rerank.context_tokens}} token",
+  "<a href=\"#qwen-run\">Base model results</a> only":
+    "仅有<a href=\"#qwen-run\">基础模型的评测结果</a>",
   "<a href=\"/models/zerank.html\">zerank-2</a> (last listed)":
     "<a href=\"/models/zerank.html\">zerank-2</a>（最后公布价）",
   "{{fact:zerank-2.context_tokens}} tokens":

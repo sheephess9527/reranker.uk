@@ -1259,6 +1259,22 @@
       "verified_on": "2026-10-01"
     }
   },
+  "green-rerank": {
+    "eur_per_m_input_tokens": {
+      "value": "0.12",
+      "source_url": "https://greenpt.com/models/green-rerank",
+      "check_pattern": "green-rerank \\S+ Price €{value} per 1M tokens",
+      "check_hint": "green-rerank",
+      "verified_on": "2026-12-27"
+    },
+    "context_tokens": {
+      "value": "32K",
+      "source_url": "https://greenpt.com/models/green-rerank",
+      "check_pattern": "Context window {value} tokens",
+      "check_hint": "green-rerank",
+      "verified_on": "2026-12-27"
+    }
+  },
   "voyage-rerank-3": {
     "price_per_m_tokens": {
       "value": "0.05",
