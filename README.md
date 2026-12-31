@@ -166,6 +166,22 @@ real-network workflow, not on PRs. A figure that only exists in an image is
 marked `check: "manual"` with a `check_note` saying where to look; the script
 prints it on every run so the skip is never silent.
 
+**When a vendor withdraws a published figure.** On 30 December 2026
+`contextual.ai/pricing` and `docs.contextual.ai/api-reference/rerank/rerank`
+began redirecting to a contact-only page at `contextual.ai` (HTTP 307, no
+prices or documentation; re-checked 31 December 2026) and
+`api.contextual.ai/v1/rerank` answered 503. No vendor announcement was found,
+so current terms are unconfirmed and the site makes no shutdown claim. The
+four `contextual-rerank-api` facts (v2 and v2-mini rates, 8,000
+tokens for the query, instruction and document combined, 400,000 request
+tokens) are `check: "manual"` with a `check_note`, and
+their `source_url` is the Wayback copy that still shows the figure — the
+pricing page (8 December 2026) or the API reference (6 November 2026). The
+model guide, comparison table and cost calculator show a bilingual notice
+that these are the last documented figures. Keep them manual until the
+vendor publishes a live page again; do not point the machine check at the
+redirecting URLs.
+
 Every number in the `/models/` BEIR column now comes from here (as of Oct
 2026). Other hand-typed figures elsewhere on the site still follow the
 quarterly-review process above.
@@ -511,4 +527,4 @@ Open educational resource · not affiliated with any model vendor.
 
 ### Scheduled maintenance records
 
-Source checks, reviewed candidates and deployment evidence for scheduled reranker patrols are recorded in `docs/changes/YYYY-MM-DD-patrol.md`. The [16 November 2026 patrol](docs/changes/2026-11-16-patrol.md) adds the previously missed Ettin 17M English CPU option; it is not a new November model release.
+Source checks, reviewed candidates and deployment evidence for scheduled reranker patrols are recorded in `docs/changes/YYYY-MM-DD-patrol.md`. The [16 November 2026 patrol](docs/changes/2026-11-16-patrol.md) adds the previously missed Ettin 17M English CPU option; it is not a new November model release. The [30 December 2026 patrol](docs/changes/2026-12-30-patrol.md) records the withdrawn Contextual AI pricing and documentation pages; its four `contextual-rerank-api` facts are manual against archived copies (see above).

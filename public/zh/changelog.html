@@ -77,6 +77,7 @@
     </section>
 
     <section class="section container narrow">
+      <article class="changelog-entry"><h2 id="2026-12-31-contextual-manual">2026 年 12 月 31 日 —— Contextual AI 的费率与上限保留为最后公布数值</h2><p>Contextual AI 的定价页和接口文档现在跳转到只留联系方式的页面，所以<a href="/zh/models/contextual-rerank">Rerank v2 模型页</a>、<a href="/zh/models/">模型对比表</a>和<a href="/zh/rerank-cost-calculator">成本计算器</a>都注明：所列费率（每 100 万 token $0.05 和 $0.02）与限制（查询、指令与文档合计 8,000 token，每次请求 400,000 token）是最后公布的数值。每日来源核对将其列为人工项，引用定价页与接口文档的存档副本；现行条款尚未确认。</p></article>
       <article class="changelog-entry"><h2 id="2026-12-22-zeroentropy-source">2026 年 12 月 22 日 —— 补存 ZeroEntropy 停服公告摘录</h2><p>新闻和 zerank-2 模型页增加了公告中关于许可和停服的原文摘录及中译。</p></article>
       <article class="changelog-entry"><h2 id="2026-12-22-serp-meta">2026 年 12 月 22 日 —— 收紧全站 72 页搜索标题、摘要与社交卡片</h2><p>全面收紧全站 36 组中英文页面的搜索标题（显示宽度 ≤60）与摘要（≤160），让核心模型名、有出处基准分数与 Python 示例不再被搜索引擎截断；同步重新生成社交预览卡片，并新增 <code>check:meta</code> 自动校验门禁。</p></article>
       <article class="changelog-entry"><h2 id="2026-12-18-yuanbao-nim">2026 年 12 月 18 日 —— 收录腾讯元宝 v1.5-2B，更新 NIM 部署说明</h2><p>模型对比表新增腾讯开放权重的文本重排模型。NVIDIA 指南补充 NIM 默认模型及切换受支持权重的方法。</p></article>
@@ -92,11 +93,11 @@
         <h2 id="2026-11-29-breadbowl">2026 年 11 月 29 日 —— 架构选型增加 BreadBowl 研究方案</h2>
         <p>在架构指南中将 <a href="/zh/guides/late-interaction-rerank#breadbowl">BreadBowl-Embed v1.3</a> 放到 ColBERT 旁，并在对比与场景选型指南增加入口。它适合可重建索引的英文语料研究；重排阶段耗时、端到端耗时和 int4 向量存储分开说明，附原始来源及工具库、训练数据与评测限制。既有模型表的分数和延迟列未改。</p>
       </article>
-      <article class="changelog-entry">
+<details class="changelog-month"><summary>2026 年 11 月更早的更新（21 条）</summary><article class="changelog-entry">
         <h2 id="2026-11-27-redesign">2026 年 11 月 27 日 —— 雾白皇家深蓝与柔和炭灰双主题、双栏吸顶目录与全站工具直达</h2>
         <p>告别近纯黑与蓝紫渐变配色：白天采用清爽雾白配皇家深海蓝主题，夜间升级为柔和不刺眼的炭灰蓝暗色主题，并在顶部导航新增「自动」按钮随时恢复跟随系统。重构<a href="/zh/">首页</a>版式：首屏直接并排展示两阶段重排序流水线图，第二屏集中铺开四大交互工具（<a href="/zh/demo">实时 Demo</a>、<a href="/zh/reranker-picker">选型向导</a>、<a href="/zh/rerank-cost-calculator">成本计算器</a>、<a href="/zh/ndcg-calculator">NDCG 计算器</a>），底部新增<a href="/zh/news">厂商动态</a>速览。全部指南与模型评测页在宽屏下升级为右侧吸顶目录双栏排版，顶部导航与四栏页脚补齐工具与动态直达入口。</p>
       </article>
-<details class="changelog-month"><summary>2026 年 11 月更早的更新（20 条）</summary><article class="changelog-entry">
+<article class="changelog-entry">
         <h2 id="2026-11-22-generated-pages">2026 年 11 月 22 日 —— 发布评测筛选页面并补录 Horizon-Labs small</h2>
         <p>基准任务与评测语言筛选已在源码中实现，但线上模型表仍缺少这些控件。现已重新构建中英文页面，包括可展开的评测依据和 BGE 详情页。CI 增加了生成页面与已提交文件的一致性检查，避免测试通过却仍发布旧文件。另补录 Horizon-Labs multilingual-reranker-small 作为 CPU 候选，规模、训练长度和独立的 MIRACL 抽样协议均有来源。这是旧模型补录，不是新发布。</p>
       </article>
@@ -663,6 +664,7 @@
         </ul>
       </article></details>
 
+      
       
 
 
