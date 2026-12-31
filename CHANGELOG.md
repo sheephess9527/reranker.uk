@@ -3,6 +3,10 @@
 Repository and tooling changes. Site-facing data updates live on the public
 changelog page (src/pages/changelog.html).
 
+## 2026-12-31
+
+- Contextual AI's pricing page and API documentation were withdrawn: by 30 December 2026 `contextual.ai/pricing` and `docs.contextual.ai/api-reference/rerank/rerank` redirected (HTTP 307) to a contact-only page, with no prices or documentation; `api.contextual.ai/v1/rerank` answered 503 on 31 December. The four `contextual-rerank-api` facts (v2 and v2-mini USD per 1M tokens, 8,000 tokens for the query, instruction and document combined, 400,000 request tokens) keep their last documented values and are now `check: "manual"` with a `check_note`; their `source_url` points to the Wayback copies of the pricing page (8 Dec 2026) and API reference (6 Nov 2026). No vendor announcement was found and no shutdown is claimed. The model guide, comparison table and cost calculator carry the bilingual notice added in #103; README, site changelog and `docs/changes/2026-12-30-patrol.md` record the source treatment.
+
 ## 2026-12-01
 
 - Cost calculator: both languages use one per-query feasibility assessment for monthly quotes, cheapest badges, paid CNY recommendations and self-host break-even. Client batches have a separate price when the billing rule is known. A missing quote is never zero. Self-host equipment, electricity, indexing, rebuilding and capacity formulas are unchanged.
